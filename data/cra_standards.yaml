@@ -1,8 +1,14 @@
 # CRA standards tracker (content/cra-standards.md). Edit this file to update the page.
 # stage: drafting | enquiry | approval | published | cited
 # item: line in standardization request M/606 (Commission Implementing Decision C(2025) 618)
+# target: key in adoption_targets; a group default applies only to rows with an M/606 item
 # oj: false when the CEN-CENELEC project page or the committee says no citation in the Official Journal is expected
-as_of: "2026-11-11"
+# Baseline: CRA Route src/data/{standards,changes,deadlines}.yaml (reviewed 2026-11-28), with later public-source checks.
+as_of: "2026-12-02"
+adoption_targets:
+  risk_and_vulnerability: "2026-11-30"
+  product_specific: "2027-01-31"
+  generic: "2027-10-30"
 
 # label: the stage pill; desc: its line in the stage key above the tables
 stages:
@@ -11,10 +17,10 @@ stages:
     desc: The committee is writing the draft. It has not reached public enquiry or a formal vote.
   enquiry:
     label: Enquiry
-    desc: The draft is out for public enquiry, where national standards bodies comment on it, or the comments are being resolved.
+    desc: The draft is out for public enquiry or is being revised or assessed after enquiry, before final approval. ETSI may label this post-enquiry work "Approval Stage" in its work program.
   approval:
     label: Approval
-    desc: The draft is in its final approval step. In CEN-CENELEC this is the formal vote; ETSI runs a combined enquiry and vote, followed by final approval. A standard that has been approved but is not yet published stays in this stage.
+    desc: CEN or CENELEC records the draft as under approval, or ETSI records the final approval step underway. A planned vote is not enough on its own. Approved but unpublished standards remain here.
   published:
     label: Published
     desc: The standards body has published the standard, and it is available from the national standards bodies. Until it is cited in the Official Journal, it gives no presumption of conformity.
@@ -25,6 +31,12 @@ stages:
 # Recent changes: one entry per re-check, newest first; the page shows the latest three.
 # Name what moved and to which stage, with the event date where the source gives one.
 changes:
+  - date: "2026-12-02"
+    items:
+      - The industrial OT series now has seven separate profiles. The original Part 1 is [split](https://www.dke.de/resource/blob/2435170/215c8695b21563a904c94beeb62214e9/normungsprojekte-zum-cra-data.pdf#page=5) into **prEN 50770-1-1** (firewalls) and **prEN 50770-1-2** (intrusion detection and prevention), both in Drafting.
+      - CEN still records **FprEN 40000-1-3:2026** as Under Approval, with no ratification or availability date listed. Its amended M/606 adoption target was November 30, 2026.
+      - ETSI drafts in post-enquiry review or pre-vote assessment are shown as **Enquiry** here, not final Approval. M/606 adoption targets are shown separately from work-item milestones.
+      - The CEN record names the smart meter gateway draft **prEN 40000-9-1**. CENELEC still lists **prEN 40002-3** at Enquiry, without a confirmed formal-vote date.
   - date: "2026-11-19"
     items:
       - CEN and CENELEC [announced](https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-11-19-cra-standards-en-40000-1-1-and-en-40000-1-2/) the publication of EN 40000-1-1 and EN 40000-1-2 on November 19, 2026. Both are now **Published**; no citation in the Official Journal is expected for either.
@@ -32,7 +44,7 @@ changes:
     items:
       - EN 40000-1-1 and EN 40000-1-2 were ratified on November 2, 2026, after their formal vote. Publication is planned for November 2026.
       - prEN 40000-1-3 has been submitted for formal vote and is now in **Approval**.
-      - ETSI closed the enquiry and vote for EN 304 625 on November 2 and for EN 304 617, 620, 621, 622 and 626 on November 5, 2026. They are now in **Approval** while comments are resolved.
+      - ETSI closed the enquiry and vote for EN 304 625 on November 2 and for EN 304 617, 620, 621, 622 and 626 on November 5, 2026. The drafts moved to post-enquiry review.
 
 groups:
   - id: horizontal
@@ -44,213 +56,246 @@ groups:
         item: "–"
         oj: false
         stage: published
-        note: Ratified November 2, 2026; published November 2026. Supporting standard, not requested by M/606.
+        note: Ratified November 2, 2026; made available November 18. Supporting vocabulary standard with no dedicated M/606 line.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:82349,25&cs=16635E5B87CB4221D8FFC1A74EC94EC6B
       - ref: EN 40000-1-2
         title: Principles, product risk management and lifecycle activities
         item: "#1"
+        target: risk_and_vulnerability
         oj: false
         stage: published
-        note: Ratified November 2, 2026; published November 2026.
+        note: Ratified November 2, 2026; made available November 18.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:81335,25&cs=12AE5EC727F6FE08205C3342F485FB073
-      - ref: prEN 40000-1-3
+      - ref: "FprEN 40000-1-3:2026"
         title: Vulnerability handling
         item: "#15"
+        target: risk_and_vulnerability
         stage: approval
-        note: Submitted for formal vote.
+        note: Final draft submitted for formal vote. CEN lists no ratification date.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:81343,25&cs=15781C8F1FFD5C2E76320E51B347858F5
       - ref: prEN 40000-1-4
         title: Generic security requirements (Annex I, Part I)
         item: "#2–14"
+        target: generic
         oj: false
         stage: drafting
-        note: Draft completed; publication planned for June 2027. M/606 deadline October 30, 2027.
+        note: CEN lists the project as Under Drafting.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:81344,25&cs=1A90D9968817B7D255241F6840183BB3A
 
   - id: class-1
     title: Important products, Class I
     intro: Vertical standards for the Annex III Class I categories. With a cited harmonized standard fully applied, these products can use internal control (module A).
+    target: product_specific
     standards:
       - ref: prEN 40000-10
         title: Identity management and privileged access management, including access control readers
         item: "#16"
         stage: approval
-        note: CEN/TC 224 WG 17. Formal vote was planned for October 31, 2026; no result published yet.
+        note: CEN lists the draft as Under Approval, with no ratification date.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:82625,25&cs=18CD440E618B2A3F433698A3151057EDE
       - ref: EN 304 617
         title: Browsers
         item: "#17"
-        stage: approval
-        note: Enquiry and vote closed November 5, 2026; comments being resolved.
+        stage: enquiry
+        note: ETSI records post-enquiry draft review on November 19, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74408
       - ref: EN 304 618
         title: Password managers
         item: "#18"
-        stage: approval
-        note: Final approval planned January 4, 2027.
+        stage: enquiry
+        note: ETSI records post-enquiry draft review on November 19, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74410
       - ref: EN 304 619
         title: Software that searches for, removes or quarantines malicious software
         item: "#19"
-        stage: approval
-        note: Final approval planned January 4, 2027.
+        stage: enquiry
+        note: ETSI received the Commission assessment ahead of the vote on November 27, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74411
       - ref: EN 304 620
         title: Virtual private networks (VPN)
         item: "#20"
-        stage: approval
-        note: Enquiry and vote closed November 5, 2026; comments being resolved.
+        stage: enquiry
+        note: ETSI records post-enquiry draft review on November 19, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74409
       - ref: EN 304 621
         title: Network management systems
         item: "#21"
-        stage: approval
-        note: Enquiry and vote closed November 5, 2026; comments being resolved.
+        stage: enquiry
+        note: ETSI records post-enquiry draft review on November 27, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74412
       - ref: EN 304 622
         title: Security information and event management (SIEM) systems
         item: "#22"
-        stage: approval
-        note: Enquiry and vote closed November 5, 2026; comments being resolved.
+        stage: enquiry
+        note: ETSI requested a Commission assessment ahead of the vote on December 1, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74413
       - ref: EN 304 623
         title: Boot managers
         item: "#23"
-        stage: approval
-        note: Final approval planned January 11, 2027.
+        stage: enquiry
+        note: ETSI requested a Commission assessment ahead of the vote on December 1, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74414
       - ref: EN 304 624
         title: Public key infrastructure and digital certificate issuance software
         item: "#24"
-        stage: approval
-        note: Final approval planned February 11, 2027.
+        stage: enquiry
+        note: In post-enquiry review.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74837
       - ref: EN 304 625
         title: Physical and virtual network interfaces
         item: "#25"
-        stage: approval
-        note: Enquiry and vote closed November 2, 2026; comments being resolved.
+        stage: enquiry
+        note: In post-enquiry review.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74860
       - ref: EN 304 626
         title: Operating systems
         item: "#26"
-        stage: approval
-        note: Enquiry and vote closed November 5, 2026; comments being resolved.
+        stage: enquiry
+        note: ETSI records post-enquiry draft review on November 19, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74415
       - ref: EN 304 627
         title: Routers, modems intended for connection to the internet, and switches
         item: "#27"
-        stage: approval
-        note: Final approval planned January 4, 2027.
+        stage: enquiry
+        note: ETSI records post-enquiry draft review on November 19, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74416
       - ref: prEN 40001-3
         title: Microprocessors and microcontrollers with security-related functionalities
         item: "#28–29"
         stage: enquiry
-        note: CLC/TC 47X. Still at the enquiry stage; the formal vote was planned for August 13, 2026.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:80923,25&cs=1BE07E7766E803B7642999CE50FBA4C77
       - ref: prEN 40004-3
         title: ASICs and FPGAs with security-related functionalities
         item: "#30"
         stage: enquiry
-        note: CLC/TC 47X. Enquiry closes December 18, 2026.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:82281,25&cs=1D7E3770D00EFD31481EA8824DEA044C0
       - ref: EN 304 631
         title: Smart home general purpose virtual assistants
         item: "#31"
-        stage: approval
-        note: Final approval planned January 18, 2027.
+        stage: enquiry
+        note: In post-enquiry review.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74420
       - ref: EN 304 632
         title: Smart home products with security functionalities (door locks, cameras, baby monitors, alarms)
         item: "#32"
-        stage: approval
-        note: Final approval planned January 18, 2027.
+        stage: enquiry
+        note: ETSI records post-enquiry draft review on November 19, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74417
       - ref: EN 304 633
         title: Internet-connected toys with social interactive or location tracking features
         item: "#33"
-        stage: approval
-        note: Final approval planned January 18, 2027.
+        stage: enquiry
+        note: In post-enquiry review.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74418
       - ref: EN 304 634
         title: Personal wearables for health monitoring and children's wearables
         item: "#34"
-        stage: approval
-        note: Final approval planned January 18, 2027.
+        stage: enquiry
+        note: In post-enquiry review.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74419
 
   - id: class-2
     title: Important products, Class II
     intro: Vertical standards for the Annex III Class II categories. These products need third-party assessment (modules B+C or H) or a certification scheme.
+    target: product_specific
     standards:
       - ref: EN 304 635
         title: Hypervisors and container runtime systems
         item: "#35"
-        stage: approval
-        note: Final approval planned January 18, 2027.
+        stage: enquiry
+        note: In post-enquiry review.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74858
       - ref: EN 304 636
         title: Firewalls, intrusion detection and prevention systems
         item: "#36"
-        stage: approval
-        note: Final approval planned February 11, 2027.
+        stage: enquiry
+        note: In post-enquiry review.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74859
       - ref: prEN 40002-3
         title: Tamper-resistant microprocessors and microcontrollers
         item: "#37–38"
         stage: enquiry
-        note: CLC/TC 47X. Still at the enquiry stage; the formal vote was planned for August 13, 2026.
+        note: CENELEC lists the draft at enquiry, without a confirmed formal-vote date.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:80924,25&cs=1A4362DE1EF66B841BD1863326AB5EE79
 
   - id: critical
     title: Critical products
     intro: Vertical standards for the Annex IV categories. Drafted by CEN and CENELEC only.
+    target: product_specific
     standards:
       - ref: prEN 40000-11
         title: Hardware devices with security boxes
         item: "#39"
         stage: approval
-        note: CEN/TC 224 WG 17. Formal vote was planned for September 10, 2026; no result published yet.
+        note: CEN lists the draft as Under Approval, with no ratification date.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:82626,25&cs=1BA8AF15840EBEE89339B658BAD10283B
-      - ref: prEN 40000-9
+      - ref: prEN 40000-9-1
         title: Smart meter gateways
         item: "#40"
         stage: drafting
-        note: CEN-CLC/JTC 13 WG 6. Formal vote planned December 21, 2026.
+        note: CEN lists the project as Under Drafting.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:82350,25&cs=17FDA1F2F1BC1029EEFB5DEE59526A424
       - ref: prEN 18330
         title: Smartcards or similar devices, including secure elements (application layer)
         item: "#41"
         stage: approval
-        note: CEN/TC 224. Formal vote planned March 18, 2027.
+        note: CEN lists the draft as Under Approval, with no ratification date.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:82146,25&cs=1E0A2729381582B893FB6420C085CA5C9
       - ref: prEN 40003-3
         title: Platforms of smartcards and similar devices, including secure elements
         item: "#41"
         stage: enquiry
-        note: CLC/TC 47X. Still at the enquiry stage; the formal vote was planned for August 13, 2026.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:80922,25&cs=122828396F4D1FB64DC73578C02E69C47
 
   - id: ot
     title: Industrial automation (OT)
     intro: CENELEC TC 65X profiles and amendments based on IEC 62443, for OT versions of the Class I and II categories.
+    target: product_specific
     standards:
-      - ref: prEN 50770-1 to -6
-        title: OT security profiles for firewalls and IDS/IPS, network management, network interfaces, VPN, routers and switches, and SIEM
-        item: "#20–22, #25, #27, #36"
+      - ref: prEN 50770-1-1
+        title: OT security profile for firewalls
+        item: "#36"
         stage: drafting
-        note: Formal votes planned August 3, 2027.
+        note: CENELEC lists the new reference at committee stage but still shows the original combined scope. The split assigns intrusion detection and prevention to Part 1-2.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:81649,25&cs=13322EAD4BB9270452A937D8259179562
+      - ref: prEN 50770-1-2
+        title: OT security profile for intrusion detection and prevention systems
+        item: "#36"
+        stage: drafting
+        note: AFNOR lists the separate profile as in development.
+        url: https://norminfo.afnor.org/norme/pr-nf-en-50770-1-2/en-50770-1-2-security-profile-for-intrusion-detection-and-prevention-systems-based-on-iec-62443/323560
+      - ref: prEN 50770-2
+        title: OT security profile for network management systems
+        item: "#21"
+        stage: drafting
+        url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:81650,25&cs=104E404C05717FFC5BCCAD860A2799EC6
+      - ref: prEN 50770-3
+        title: OT security profile for physical and virtual network interfaces
+        item: "#25"
+        stage: drafting
+        url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:81651,25&cs=1837AABAB3786CCFE6D25A2AB9BB4C78D
+      - ref: prEN 50770-4
+        title: OT security profile for VPN products
+        item: "#20"
+        stage: drafting
+        url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:81652,25&cs=17583FCAF37D99F9A7028E7956E422300
+      - ref: prEN 50770-5
+        title: OT security profile for routers, internet-connected modems, and switches
+        item: "#27"
+        stage: drafting
+        url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:81653,25&cs=1942B619B9CF8CEF79834DF9A4E0D3234
+      - ref: prEN 50770-6
+        title: OT security profile for security information and event management (SIEM) systems
+        item: "#22"
+        stage: drafting
+        url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:81654,25&cs=1D9131DB1242FEC8D93BF297195E8A2A0
       - ref: EN IEC 62443-4-1/prAA
         title: Secure product development lifecycle, CRA amendment
         item: "–"
         stage: enquiry
-        note: At the enquiry stage; formal vote planned February 23, 2027.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:81487,25&cs=14F38BA6AE92BD8FF392D24ED5CD248BC
       - ref: EN IEC 62443-4-2/prAA
         title: Technical security requirements for IACS components, CRA amendment
         item: "–"
         stage: enquiry
-        note: At the enquiry stage; formal vote planned February 8, 2027.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:79973,25&cs=12EF1D4DEF8C65FA0FBFEA3BCA78DEE77

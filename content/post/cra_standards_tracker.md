@@ -9,7 +9,7 @@ description = "A new page on this site tracks where each harmonized standard for
 
 Following the harmonized standards for the [Cyber Resilience Act](<https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng>) means checking many sources: CEN-CENELEC project pages, ETSI work items and committee updates. The new [CRA Standards Tracker]({{< relref "cra-standards" >}}) brings them together on one page.
 
-The tracker lists 32 standards and amendments: the horizontal EN 40000-1 series, the vertical standards for important products in Class I and Class II and for critical products, and the IEC 62443-based standards for industrial automation (OT). For each one, it shows:
+At launch, the tracker listed 32 standards and amendments: the horizontal EN 40000-1 series, the vertical standards for important products in Class I and Class II and for critical products, and the IEC 62443-based standards for industrial automation (OT). For each one, it shows:
 
 -   Its stage, from drafting through enquiry and approval to citation in the Official Journal, with a key explaining each stage
 -   The line it answers in the standardization request M/606
