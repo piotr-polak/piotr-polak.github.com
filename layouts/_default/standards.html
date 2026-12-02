@@ -9,12 +9,12 @@
             {{ partial "page-label.html" .Params.pageLabel }}
             <h1>{{ .Title }}</h1>
             <small class="post-meta text-muted">
-                <span class="post-meta-date">Status as of <time datetime="{{ $data.as_of }}">{{ (time $data.as_of).Format "January 2, 2006" }}</time></span>
+                <span class="post-meta-date">Tracker updated <time datetime="{{ $data.as_of }}">{{ (time $data.as_of).Format "January 2, 2006" }}</time></span>
             </small>
         </div>
 
         <p class="tracker-summary">
-            Track {{ len $all }} standards, grouped by product type.
+            Track {{ len $all }} standards and amendments, grouped by product type.
             {{ if eq $cited 0 }}<strong>No CRA harmonized standard is cited in the Official Journal yet.</strong>
             {{ else }}<strong>{{ $cited }} {{ cond (eq $cited 1) "standard is" "standards are" }} marked as cited in the Official Journal.</strong>{{ end }}
         </p>
@@ -53,7 +53,7 @@
                 </ul>
             </details>
 
-            {{ range $data.groups }}
+            {{ range $group := $data.groups }}
             <h2 id="{{ .id }}">{{ .title }}</h2>
             <p>{{ .intro }}</p>
             <table class="standards-table">
@@ -70,7 +70,14 @@
                     <tr>
                         <th scope="row">
                             <a href="{{ .url }}" target="_blank">{{ .ref }}</a>
-                            <span class="d-block text-muted small">{{ if eq .item "–" }}Not in M/606{{ else }}M/606 {{ .item }}{{ end }}</span>
+                            {{ if eq .item "–" }}
+                            <span class="d-block text-muted small">No dedicated M/606 line</span>
+                            {{ else }}
+                            <span class="d-block text-muted small">M/606 {{ .item }}</span>
+                            {{ $target := index $data.adoption_targets (.target | default $group.target) }}
+                            {{ if not $target }}{{ errorf "data/cra_standards.yaml: %s has no valid adoption target" .ref }}{{ end }}
+                            <span class="d-block text-muted small">Adoption target: <time datetime="{{ $target }}">{{ (time $target).Format "January 2, 2006" }}</time></span>
+                            {{ end }}
                             {{ if and (isset . "oj") (not .oj) }}<span class="oj-tag">No OJ citation expected</span>{{ end }}
                         </th>
                         <td>{{ .title }}</td>
@@ -94,12 +101,12 @@
 
             <h2 id="sources">Sources</h2>
             <p>
-                Stages come from the public CEN-CENELEC and ETSI work programs; each standard links to its record.
+                Each row links to a public work-item record. See also the <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-standardisation">Commission's CRA standardization overview</a> and the <a href="https://portal.etsi.org/webapp/WorkProgram/Frame_WorkItemList.asp?includeNonActiveTB=FALSE&amp;qINCLUDE_SUB_TB=True&amp;qMandate_List=%27M%2F606%27&amp;qSTOP_FLG=N">ETSI work program for M/606</a>.
             </p>
             <p>
                 The Commission adopted <a href="https://ec.europa.eu/transparency/documents-register/api/files/C(2026)7861_0/de00000001090398">Decision C(2026)7861</a> on November 10, 2026, amending M/606.
-                Its <a href="https://ec.europa.eu/transparency/documents-register/api/files/C(2026)7861_1/de00000001090401">replacement Annex I</a> sets standards adoption deadlines of November 30, 2026, for items 1 and 15, January 31, 2027, for items 16 to 41, and October 30, 2027, for items 2 to 14.
-                These are adoption deadlines, not Official Journal citation dates.
+                The adoption targets shown in the tables come from its <a href="https://ec.europa.eu/transparency/documents-register/api/files/C(2026)7861_1/de00000001090401">replacement Annex I</a>.
+                These are deadlines for standards bodies, not forecast publication dates, Official Journal citation dates, or manufacturer compliance deadlines.
             </p>
             <p>
                 Under Article 2, the amendment ceases to apply if any of CEN, CENELEC or ETSI indicates that it does not accept the amendments within one month of receiving the decision; the original request would then continue to apply.
