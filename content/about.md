@@ -3,11 +3,8 @@ title = "About Piotr Polak"
 author = ["Piotr"]
 date = 2025-09-16
 draft = false
-layout = "about"
 description = "Piotr Polak helps manufacturers of connected products turn cybersecurity regulation into secure products, defensible compliance evidence, and workable engineering processes."
 +++
-
-**Product cybersecurity, conformity assessment and standards**
 
 I help manufacturers turn product-security requirements into practical engineering decisions and evidence for conformity assessment.
 
@@ -29,7 +26,9 @@ Identify gaps in cybersecurity risk assessments, technical documentation and the
 
 Technical talks and webinars that connect regulatory requirements with engineering practice, helping product, security and compliance teams understand what they need to do and why.
 
-**Have a product or question in mind?** Tell me what you are preparing, where you are blocked and your intended timescale. [Email me](mailto:contact@piotrpolak.com) or connect on [LinkedIn](https://linkedin.com/in/piotrpolak).
+{{< callout title="Have a product or question in mind?" >}}
+Tell me what you are preparing, where you are blocked and your intended timescale. [Email me](mailto:contact@piotrpolak.com) or connect on [LinkedIn](https://linkedin.com/in/piotrpolak).
+{{< /callout >}}
 
 ## Experience that connects engineering and compliance
 
