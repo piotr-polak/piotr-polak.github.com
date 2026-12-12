@@ -5,7 +5,7 @@ date = 2025-09-07
 lastmod = 2026-11-11
 categories = ["Regulations", "Cybersecurity"]
 draft = false
-description = "What the EU Cyber Resilience Act requires of products with digital elements: scope, product classes, conformity assessment, and manufacturer obligations, explained from a manufacturer's perspective."
+description = "What manufacturers must do before placing products with digital elements on the EU market: CRA scope, product classes, conformity assessment and obligations, from a manufacturer's perspective."
 +++
 
 The [Cyber Resilience Act](<https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng>) (CRA) sets EU cybersecurity requirements for products with digital elements. Manufacturers must address product security before placing products on the market and handle vulnerabilities throughout a defined support period.

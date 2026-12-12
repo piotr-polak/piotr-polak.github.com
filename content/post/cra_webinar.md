@@ -5,7 +5,7 @@ date = 2026-01-27T00:00:00+01:00
 lastmod = 2026-11-10
 categories = ["Cybersecurity", "Webinar"]
 draft = false
-description = "Past webinar: an overview of Cyber Resilience Act requirements from the manufacturer's perspective, held with The Lighting Industry Association on February 3, 2026."
+description = "What manufacturers need to do to achieve and maintain CRA compliance: a past webinar with The Lighting Industry Association, held on February 3, 2026."
 images = ["/images/cra_webinar.jpg"]
 +++
 

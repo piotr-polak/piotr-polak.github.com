@@ -1,0 +1,13 @@
+{{- /* One-sentence stage summary for the CRA guide, generated from data/cra_standards.yaml
+       like the home page card and the tracker, so the guide cannot drift from the tracker.
+       Usage, inside a paragraph: {{< cra-standards-status >}} */ -}}
+{{- $data := site.Data.cra_standards -}}
+{{- $all := slice -}}
+{{- range $data.groups }}{{ $all = $all | append .standards }}{{ end -}}
+{{- $words := dict "cited" "cited in the OJ" "published" "published" "approval" "in approval" "enquiry" "in enquiry" "drafting" "in drafting" -}}
+{{- $parts := slice -}}
+{{- range $stage := slice "cited" "published" "approval" "enquiry" "drafting" -}}
+    {{- with len (where $all "stage" $stage) }}{{ $parts = $parts | append (printf "%d %s" . (index $words $stage)) }}{{ end -}}
+{{- end -}}
+On <time datetime="{{ $data.as_of }}">{{ (time $data.as_of).Format "January 2, 2006" }}</time>, the tracker listed {{ len $all }} standards and amendments: {{ delimit $parts ", " " and " }}
+{{- if not (where $all "stage" "cited") }}, none of them cited in the Official Journal yet{{ end }}.

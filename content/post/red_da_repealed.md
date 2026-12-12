@@ -5,7 +5,7 @@ date = 2026-02-17T00:00:00+01:00
 lastmod = 2026-11-10
 categories = ["Regulations"]
 draft = false
-description = "Delegated Regulation (EU) 2026/339 repeals the RED cybersecurity Delegated Act from December 11, 2027. Earlier equipment remains subject to surveillance of the requirements that applied when it was placed on the market."
+description = "Radio equipment must keep meeting the RED cybersecurity requirements until December 11, 2027, when Delegated Regulation (EU) 2026/339 repeals them and the main CRA requirements apply."
 +++
 
 The European Commission adopted [Delegated Regulation (EU) 2026/339](<https://eur-lex.europa.eu/eli/reg_del/2026/339/oj/eng>) on **February 16, 2026**. Published in the Official Journal on April 29, 2026, it repeals the RED cybersecurity Delegated Act—Delegated Regulation (EU) 2022/30—with effect from **December 11, 2027**, when the main CRA requirements apply.

@@ -5,7 +5,7 @@ date = 2026-01-02T00:00:00+01:00
 lastmod = 2026-11-10
 categories = ["Regulations", "Cybersecurity"]
 draft = false
-description = "CRA reporting obligations from September 11, 2026: what to report, the 24-hour and 72-hour notifications, and the different final-report deadlines for vulnerabilities and severe incidents."
+description = "Since September 11, 2026, manufacturers must report actively exploited vulnerabilities and severe incidents: what to report, the 24-hour and 72-hour notifications, and the final-report deadlines."
 +++
 
 *Update (2 October 2026): the [CRA Single Reporting Platform](<https://portal.cra-srp.enisa.europa.eu/>) is now operational.*

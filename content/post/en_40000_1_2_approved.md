@@ -5,7 +5,7 @@ date = 2026-10-02T00:00:00+02:00
 lastmod = 2026-11-19
 categories = ["Regulations"]
 draft = false
-description = "EN 40000-1-2, the horizontal Cyber Resilience Act process standard covering cybersecurity principles, product risk management, and lifecycle activities, has been approved by the CEN-CENELEC formal vote with 100 percent of votes in favor."
+description = "The horizontal CRA process standard has cleared its formal vote: EN 40000-1-2, on principles, product risk management and lifecycle activities, was approved with 100 percent in favor."
 +++
 
 [EN 40000-1-2](<https://standards.cencenelec.eu/ords/f?p=CEN:110:::::FSP_PROJECT,FSP_ORG_ID:81335,2307986&cs=1D72BA048927BF4E6076BA309587EA01A>),

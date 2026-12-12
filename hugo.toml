@@ -107,3 +107,7 @@ copyright = "© 2026 Piotr Polak"
   [[related.indices]]
     name = "date"
     weight = 10
+
+# Block attributes, for example {.stack-table} on the line after a Markdown table (layouts/_markup/render-table.html)
+[markup.goldmark.parser.attribute]
+  block = true

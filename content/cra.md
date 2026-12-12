@@ -2,7 +2,7 @@
 title = "Cyber Resilience Act (CRA)"
 description = "A practical starting point for the EU Cyber Resilience Act: what it requires, key dates, and a reading guide to in-depth articles written from the manufacturer's perspective."
 date = 2026-10-02
-lastmod = 2026-11-11
+lastmod = 2026-12-12
 draft = false
 pageLabel = "CRA guide"
 +++
@@ -20,7 +20,9 @@ Under Article 69, products placed on the market before December 11, 2027, genera
 
 ## Standards
 
-Harmonized standards give a presumption of conformity once they are cited in the Official Journal of the EU. None is cited yet: the horizontal EN 40000-1 series is approved or in its formal vote, and most product-specific standards are in enquiry or approval. The [CRA Standards Tracker]({{< relref "cra-standards" >}}) shows where each of the requested standards stands.
+Harmonized standards give a presumption of conformity once they are cited in the Official Journal of the EU. {{< cra-standards-status >}}
+
+[Check each standard's stage and citation status]({{< relref "cra-standards" >}}) in the CRA Standards Tracker.
 
 ## Reading guide
 
