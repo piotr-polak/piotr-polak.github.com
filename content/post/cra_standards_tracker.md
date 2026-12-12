@@ -4,7 +4,7 @@ author = ["Piotr Polak"]
 date = 2026-11-11T00:00:00+01:00
 categories = ["Regulations"]
 draft = false
-description = "A new page on this site tracks where each harmonized standard for the EU Cyber Resilience Act stands, from drafting to citation in the Official Journal."
+description = "One page now shows where each CRA harmonized standard stands, from drafting to citation in the Official Journal, so readers no longer need to check CEN-CENELEC and ETSI sources one by one."
 +++
 
 Following the harmonized standards for the [Cyber Resilience Act](<https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng>) means checking many sources: CEN-CENELEC project pages, ETSI work items and committee updates. The new [CRA Standards Tracker]({{< relref "cra-standards" >}}) brings them together on one page.

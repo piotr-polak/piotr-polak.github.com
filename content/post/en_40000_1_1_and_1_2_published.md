@@ -4,7 +4,7 @@ author = ["Piotr Polak"]
 date = 2026-11-19T00:00:00+01:00
 categories = ["Regulations"]
 draft = false
-description = "CEN and CENELEC have published the first two standards of the EN 40000 series supporting the Cyber Resilience Act: EN 40000-1-1 on cybersecurity vocabulary and EN 40000-1-2 on principles, product risk management and lifecycle activities."
+description = "Manufacturers can now work from the published texts of the first two EN 40000 standards for the CRA: EN 40000-1-1 on vocabulary and EN 40000-1-2 on risk management and lifecycle activities."
 +++
 
 CEN and CENELEC have [announced](<https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-11-19-cra-standards-en-40000-1-1-and-en-40000-1-2/>) the publication of the first two European Standards in the EN 40000 series supporting the [Cyber Resilience Act]({{< relref "cra" >}}):

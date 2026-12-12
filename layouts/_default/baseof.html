@@ -2,10 +2,11 @@
 <html lang="{{ if .Site.LanguageCode }}{{ .Site.LanguageCode }}{{ else }}en{{ end }}">
     {{- partial "head.html" . -}}
     <body>
+        <a class="skip-link" href="#main">Skip to content</a>
         <div id="content" class="mx-auto">
             {{- partial "header.html" . -}}
             {{- if .Site.Params.floatingHeader }}{{ partial "floating-header.html" . }}{{ end -}}
-            <main class="container">
+            <main id="main" class="container" tabindex="-1">
                 {{- block "main" . }}{{- end }}
             </main>
         </div>

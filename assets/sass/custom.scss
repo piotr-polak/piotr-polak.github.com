@@ -112,6 +112,29 @@ a:hover {
     color: var(--link-hover);
 }
 
+/* Skip link: the first Tab stop, hidden until focused; it moves focus to <main id="main"> past the header links */
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1000;
+    padding: 0.5rem 0.85rem;
+    background: var(--bg);
+    color: var(--link);
+    font-weight: 600;
+    outline: 2px solid var(--link);
+    outline-offset: 0;
+    transform: translateY(calc(-100% - 1rem));
+
+    &:focus {
+        transform: none;
+    }
+}
+
+#main:focus {
+    outline: none;
+}
+
 /* Home page: a larger opening paragraph */
 .home-intro {
     > p:first-of-type {
@@ -122,6 +145,11 @@ a:hover {
     /* Keep the original home-card surface without changing cards on other pages. */
     .start-row {
         background: var(--rule);
+    }
+
+    /* The experience paragraph after the Start here cards */
+    .start-here + p {
+        margin-top: 1.25rem;
     }
 }
 
@@ -195,6 +223,19 @@ a:hover {
 
 .start-sep {
     color: var(--muted);
+}
+
+/* Phones: one fact per line, without the separator dot */
+@media (max-width: 575.98px) {
+    .start-facts {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .start-sep {
+        display: none;
+    }
 }
 
 .start-arrow {
@@ -292,6 +333,52 @@ article table {
 
     th {
         border-bottom: 2px solid var(--rule-strong);
+    }
+}
+
+/* Markdown tables marked {.stack-table}: below 576px each row stacks its cells under small visual column labels.
+   The labels are aria-hidden; the real column headers stay in the table, visually hidden, for assistive technology. */
+article table.stack-table {
+    .cell-label {
+        display: none;
+    }
+
+    @media (max-width: 575.98px) {
+        display: block;
+        border-top: 2px solid var(--rule-strong);
+
+        thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+        }
+
+        tbody,
+        tr,
+        td {
+            display: block;
+        }
+
+        tr {
+            padding: 0.75rem 0 0.5rem;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        td {
+            padding: 0 0 0.4rem;
+            border: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .cell-label {
+            display: block;
+            color: var(--muted);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
     }
 }
 
@@ -477,6 +564,14 @@ article table {
         -webkit-line-clamp: 2;
         line-clamp: 2;
     }
+
+    /* Phones: four lines, so the narrower column still shows most of each summary */
+    @media (max-width: 575.98px) {
+        .article-entry-desc {
+            -webkit-line-clamp: 4;
+            line-clamp: 4;
+        }
+    }
 }
 
 /* Article date line; on phones the two dates stack without the separator */
@@ -531,7 +626,9 @@ header.site-masthead {
         height: 80px;
         border-width: 2px;
         border-radius: 15%;
-        box-shadow: none;
+        /* A 1px accent outline separates the photo from the page, notably the jacket on dark pages;
+           the home page, hover and focus rules above still switch it to amber */
+        box-shadow: 0 0 0 1px var(--accent);
     }
 
     .masthead-text {
@@ -592,6 +689,12 @@ header.site-masthead {
         flex: none;
     }
 
+    @media (min-width: 768px) {
+        .masthead-theme-compact {
+            display: none;
+        }
+    }
+
     #nav-links {
         margin: 0;
         gap: 0 1.5rem;
@@ -618,18 +721,23 @@ header.site-masthead {
             gap: 0.75rem;
         }
 
+        /* Social links and the theme control share a row, wrapping on the narrowest screens */
         .masthead-utility {
+            flex-direction: row;
+            flex-wrap: wrap;
             align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem 1rem;
         }
 
-        #nav-social {
-            justify-content: center;
+        .masthead-theme-compact {
+            margin-left: auto;
         }
     }
 
     @media (max-width: 767.98px) {
-        .masthead-theme {
-            order: -1;
+        .masthead-theme-wide {
+            display: none;
         }
 
         .masthead-nav {
@@ -654,6 +762,10 @@ header.site-masthead {
 
         .masthead-name {
             font-size: 1.5rem;
+        }
+
+        .masthead-theme-compact {
+            --slider-step: 32px;
         }
 
         .masthead-nav {
@@ -740,9 +852,20 @@ header.site-masthead {
     justify-content: center;
     margin-bottom: 0.5rem;
 
+    /* --card-muted at rest keeps 4.5:1 on the grey fill; the pressed pill adds an inset accent ring */
     button {
         border: 0;
         background: var(--rule);
+        color: var(--card-muted);
+
+        &:hover {
+            color: var(--link);
+        }
+
+        &[aria-pressed="true"] {
+            color: var(--fg);
+            box-shadow: inset 0 0 0 2px var(--accent);
+        }
     }
 }
 
@@ -881,7 +1004,23 @@ header.site-masthead {
         }
     }
 
+    /* Return route from the end of each group to the contents list */
+    .toc-return {
+        margin: -0.25rem 0 0;
+        font-size: 0.875rem;
+    }
+
     @media (max-width: 575.98px) {
+        /* Adoption targets, stage notes and the OJ tag at 14px on phones */
+        .standards-table .small,
+        .oj-tag {
+            font-size: 0.875rem;
+        }
+
+        .oj-tag {
+            white-space: normal;
+        }
+
         .standards-table {
             thead {
                 position: absolute;
@@ -928,6 +1067,7 @@ header.site-masthead {
         font-size: 2.125rem;
         line-height: 1.2;
         letter-spacing: -0.015em;
+        text-wrap: balance;
 
         @media (max-width: 575.98px) {
             font-size: 1.75rem;

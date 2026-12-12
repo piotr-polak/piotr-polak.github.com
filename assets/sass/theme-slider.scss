@@ -29,7 +29,8 @@
         border: 0;
         border-radius: 50%;
         background: var(--bg);
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+        /* Inset accent ring marks the selected choice; the keyboard focus outline stays on the button */
+        box-shadow: inset 0 0 0 2px var(--accent), 0 1px 4px rgba(0, 0, 0, 0.16);
         transform: translateX(calc(var(--slider-position) * var(--slider-step)));
         transition: transform 180ms ease;
         pointer-events: none;

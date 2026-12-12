@@ -28,6 +28,9 @@
                         <li><a href="{{ .href | safeURL }}"{{ if hasPrefix .href "http" }} target="_blank" rel="noopener"{{ end }}>{{ $icon.Content | strings.TrimSpace | safeHTML }}{{ .name }}</a></li>
                     {{ end }}
                 </ul>
+                {{- /* Below 768px the theme control sits beside the social links, in reading order before the menu;
+                       from 768px the copy in the navigation row is shown instead. Only one is ever displayed. */}}
+                {{ partial "theme-choices.html" (dict "class" "masthead-theme masthead-theme-compact" "slider" .Site.Params.headerThemeSlider) }}
             </div>
         </div>
         <div class="masthead-nav">
@@ -40,7 +43,7 @@
                     {{ end }}
                 </ul>
             </nav>
-            {{ partial "theme-choices.html" (dict "class" "masthead-theme" "slider" .Site.Params.headerThemeSlider) }}
+            {{ partial "theme-choices.html" (dict "class" "masthead-theme masthead-theme-wide" "slider" .Site.Params.headerThemeSlider) }}
         </div>
     </div>
 </header>

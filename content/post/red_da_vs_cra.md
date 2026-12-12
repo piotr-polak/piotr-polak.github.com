@@ -5,7 +5,7 @@ date = 2025-12-17
 lastmod = 2026-11-10
 categories = ["Regulations", "Cybersecurity"]
 draft = false
-description = "RED Delegated Act vs Cyber Resilience Act: differences in scope, protected assets, process requirements, and product assessment, and what the transition means for manufacturers of connected products."
+description = "Manufacturers of connected radio products move from the RED Delegated Act to the CRA: differences in scope, protected assets, process requirements and product assessment, and what the transition means."
 +++
 
 The Radio Equipment Directive [cybersecurity Delegated Act](<https://eur-lex.europa.eu/eli/reg_del/2022/30/oj/eng>) (RED DA) and the [Cyber Resilience Act](<https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng>) (CRA) both address digital product security, but differ in scope and focus.
