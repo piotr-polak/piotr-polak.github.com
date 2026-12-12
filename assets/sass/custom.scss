@@ -1103,11 +1103,9 @@ header.site-masthead {
     line-height: 1.45;
 }
 
-/* Articles from 768px: 17px paragraphs and lists in a narrower column (about 72 characters a line); the lead, tables,
-   figures and the contents panel keep the full width */
+/* Articles from 768px: 17px paragraphs and lists */
 @media (min-width: 768px) {
     #content > main.container article.page-lead > :is(p:not(:first-of-type), ul, ol, dl) {
-        max-inline-size: 33.5em;
         font-size: 1.0625rem;
     }
 }
