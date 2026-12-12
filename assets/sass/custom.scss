@@ -4,18 +4,18 @@
     color-scheme: dark;
     --bg: #17191c;
     --fg: #e4e6e9;
-    --muted: #9aa3ab;
-    --card-muted: #a8b0b8;
+    --muted: #a6afb9;
+    --card-muted: #b6bfc7;
     --link: #8ab4f8;
     --link-hover: #aecbfa;
     --accent: #8ab4f8;
     --badge: #2b4166;
     --badge-fg: #e4e6e9;
-    --rule: #33383e;
+    --rule: #2b3036;
     --rule-strong: #454b52;
     --control-border: #6b737c;
-    --surface: #33383e;
-    --hr: #f0b44c;
+    --surface: #2b3036;
+    --hr: #bd9352;
     --signal: #f0b44c;
     --label: #f0b44c;
     --avatar-ring: #2a2e33;
@@ -29,19 +29,19 @@
     color-scheme: light;
     --bg: #f7f5f0;
     --fg: #212529;
-    --muted: #626b73;
-    --card-muted: #56616b;
+    --muted: #555e67;
+    --card-muted: #4d5862;
     --link: #1d4f91;
     --link-hover: #163d70;
     --accent: #1d3557;
     --badge: #1d3557;
     --badge-fg: #f5f5f5;
-    --rule: #dee2e6;
-    --rule-strong: #ced4da;
+    --rule: #e9e7e1;
+    --rule-strong: #cecac0;
     --control-border: #7d8791;
-    --surface: #eef1f3;
-    --hr: #b87a00;
-    --signal: #b87a00;
+    --surface: #f1efe9;
+    --hr: #99691b;
+    --signal: #ae7100;
     --label: #8a5c00;
     --avatar-ring: #ffffff;
     --figure-panel: transparent;
@@ -1046,6 +1046,22 @@ header.site-masthead {
             }
         }
     }
+
+    /* Wider screens: 13px notes and OJ tags, a wider reference column, and adoption dates kept on one line */
+    @media (min-width: 576px) {
+        .standards-table .small,
+        .oj-tag {
+            font-size: 0.8125rem;
+        }
+
+        .standards-table tbody th {
+            width: 33%;
+        }
+
+        .standards-table .small time {
+            white-space: nowrap;
+        }
+    }
 }
 
 /* Page title block: the page title is the largest heading, with room above it and an optional section label */
@@ -1077,6 +1093,7 @@ header.site-masthead {
     .post-meta {
         display: block;
         margin-top: 0.5rem;
+        font-size: 0.875rem;
     }
 }
 
@@ -1084,6 +1101,15 @@ header.site-masthead {
 #content > main.container .page-lead > p:first-of-type {
     font-size: 1.25rem;
     line-height: 1.45;
+}
+
+/* Articles from 768px: 17px paragraphs and lists in a narrower column (about 72 characters a line); the lead, tables,
+   figures and the contents panel keep the full width */
+@media (min-width: 768px) {
+    #content > main.container article.page-lead > :is(p:not(:first-of-type), ul, ol, dl) {
+        max-inline-size: 33.5em;
+        font-size: 1.0625rem;
+    }
 }
 
 /* Optional contents panel (params.tocPanel): a bordered box, top-level entries in two columns on wider screens */
