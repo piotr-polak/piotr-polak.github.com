@@ -1110,6 +1110,27 @@ header.site-masthead {
     }
 }
 
+/* About page portrait: floats beside the opening paragraph, centred above the text on small screens */
+#content > main.container .page-lead > figure.about-portrait {
+    float: right;
+    width: 240px;
+    margin: 0.35rem 0 1rem 1.75rem;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 15%;
+    }
+
+    @media (max-width: 575.98px) {
+        float: none;
+        width: 220px;
+        max-width: 70%;
+        margin: 0 auto 1.25rem;
+    }
+}
+
 /* Optional contents panel (params.tocPanel): a bordered box, top-level entries in two columns on wider screens */
 #content > main.container .toc-panel {
     padding: 1rem 1.25rem 0.75rem;
