@@ -32,11 +32,6 @@
             <span class="start-title">CRA standards tracker</span>
             <span class="start-desc">Follow {{ $count }} CRA standards and amendments, from first draft to citation in the Official Journal.</span>
             <span class="start-facts">
-                <span class="stage-bar" aria-hidden="true">
-                    {{- range $stage := slice "drafting" "enquiry" "approval" "published" "cited" }}
-                        {{- with index $stages $stage }}<i class="bar-{{ $stage }}" style="flex: {{ . }}"></i>{{ end }}
-                    {{- end -}}
-                </span>
                 {{- if eq $cited 0 }}
                 <span>{{ $published }} published, <strong>none cited in the OJ yet</strong></span>
                 {{- else }}
