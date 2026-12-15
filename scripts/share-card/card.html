@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Source of assets/images/share-card-base-fingerprint.png: the plain share card base with the masthead
+     fingerprint added top right. Rendered at 1200x630 by make-base.sh. -->
+<meta charset="utf-8">
+<style>
+    html, body { margin: 0; }
+    body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: url("../../assets/images/share-card-base.png") no-repeat;
+    }
+    /* Same drawing, crop, orientation and edge fades as the masthead print (assets/sass/custom.scss).
+       It starts under the amber strip, ends on the right content edge (x=1120, as the rule and the monogram do)
+       and fades out above the title, which Hugo draws from y=222. The ink is the light link blue, stronger than
+       on the site because feed thumbnails lose faint detail. */
+    body::before {
+        content: "";
+        position: absolute;
+        left: 752px;
+        top: 14px;
+        width: 368px;
+        height: 196px;
+        background: rgba(29, 79, 145, 0.32);
+        mask: url("../../static/images/fingerprint-quiet.svg") right 52% / cover no-repeat,
+            linear-gradient(to right, transparent, #000 18%, #000 92%, transparent),
+            linear-gradient(to bottom, #000 78%, transparent);
+        mask-composite: intersect;
+    }
+</style>

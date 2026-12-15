@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -70 530 600">
+  <title>Fingerprint</title>
+  <defs>
+    <!-- Written by scripts/fingerprint-fade/make_fade.py: 16 bands of 18.75 units, ink 1 - (k/16)^2.
+         Progressively larger holes turn the solid ridges into dots. -->
+    <pattern id="ridge-1" patternUnits="userSpaceOnUse" width="8.4853" height="8.4853"
+             patternTransform="translate(4 -2) rotate(45)">
+      <circle cx="4.24265" cy="4.24265" r="0.3" fill="black"/>
+    </pattern>
+    <pattern id="ridge-2" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="0.6" fill="black"/>
+    </pattern>
+    <pattern id="ridge-3" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="0.9" fill="black"/>
+    </pattern>
+    <pattern id="ridge-4" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="1.2" fill="black"/>
+    </pattern>
+    <pattern id="ridge-5" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="1.5" fill="black"/>
+    </pattern>
+    <pattern id="ridge-6" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="1.8" fill="black"/>
+    </pattern>
+    <pattern id="ridge-7" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="2.09" fill="black"/>
+    </pattern>
+    <pattern id="ridge-8" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="2.39" fill="black"/>
+    </pattern>
+    <pattern id="ridge-9" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="2.69" fill="black"/>
+    </pattern>
+    <pattern id="ridge-10" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="2.99" fill="black"/>
+    </pattern>
+    <pattern id="ridge-11" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="3.29" fill="black"/>
+    </pattern>
+    <pattern id="ridge-12" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="3.59" fill="black"/>
+    </pattern>
+    <pattern id="ridge-13" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="3.89" fill="black"/>
+    </pattern>
+    <pattern id="ridge-14" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="4.19" fill="black"/>
+    </pattern>
+    <pattern id="ridge-15" href="#ridge-1">
+      <circle cx="4.24265" cy="4.24265" r="4.62" fill="black"/>
+    </pattern>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="-120" y="-70" width="560" height="600">
+      <rect x="-120" y="-70" width="560" height="600" fill="white"/>
+      <!-- Staggered dots along the diagonal, from the top left to the bottom right. -->
+      <polygon points="280,-70 700,-70 700,530 -50,530" fill="url(#ridge-1)"/>
+      <polygon points="298.75,-70 700,-70 700,530 -31.25,530" fill="url(#ridge-2)"/>
+      <polygon points="317.5,-70 700,-70 700,530 -12.5,530" fill="url(#ridge-3)"/>
+      <polygon points="336.25,-70 700,-70 700,530 6.25,530" fill="url(#ridge-4)"/>
+      <polygon points="355,-70 700,-70 700,530 25,530" fill="url(#ridge-5)"/>
+      <polygon points="373.75,-70 700,-70 700,530 43.75,530" fill="url(#ridge-6)"/>
+      <polygon points="392.5,-70 700,-70 700,530 62.5,530" fill="url(#ridge-7)"/>
+      <polygon points="411.25,-70 700,-70 700,530 81.25,530" fill="url(#ridge-8)"/>
+      <polygon points="430,-70 700,-70 700,530 100,530" fill="url(#ridge-9)"/>
+      <polygon points="448.75,-70 700,-70 700,530 118.75,530" fill="url(#ridge-10)"/>
+      <polygon points="467.5,-70 700,-70 700,530 137.5,530" fill="url(#ridge-11)"/>
+      <polygon points="486.25,-70 700,-70 700,530 156.25,530" fill="url(#ridge-12)"/>
+      <polygon points="505,-70 700,-70 700,530 175,530" fill="url(#ridge-13)"/>
+      <polygon points="523.75,-70 700,-70 700,530 193.75,530" fill="url(#ridge-14)"/>
+      <polygon points="542.5,-70 700,-70 700,530 212.5,530" fill="url(#ridge-15)"/>
+      <polygon points="561.25,-70 700,-70 700,530 231.25,530" fill="black"/>
+    </mask>
+  </defs>
+    <g mask="url(#fade)" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round">
+      <path d="M145 202 C118 271 60 343 -24 386"/>
+      <path d="M113 201 L116.8 191.7 A30 30 0 0 1 145 172 A30 30 0 0 1 173.2 212.3 C143 294 66 367 -24 418"/>
+      <path d="M-25 355 Q54 309 97 232 M-24 324 Q55 265 88.6 181.5 A60 60 0 0 1 154 142.7
+               M181.8 154.6 A60 60 0 0 1 201.4 222.5 C169 311 79 396 -24 451"/>
+      <path d="M-25 291 Q36 237 60.4 171.2 A90 90 0 0 1 145 112 A90 90 0 0 1 229.6 232.8 Q222 254 212 271
+               M199 291 Q121 414 -25 484"/>
+      <path d="M-23 245 Q0 223 15 196 M30.9 164 L32.2 161 A120 120 0 0 1 145 82 A120 120 0 0 1 257.8 243
+               C217 354 111 461 -26 517"/>
+      <path d="M-30 219 Q-8 189 4 150.7 A150 150 0 0 1 219.5 71.8
+               M250.5 95.4 A150 150 0 0 1 286 253.3 C242 378 132 482 -25 551"/>
+      <path d="M-24.1 140.4 A180 180 0 0 1 145 22 A180 180 0 0 1 314.1 263.6 C269 394 151 514 -25 584"/>
+      <path d="M-52.3 130.2 A210 210 0 0 1 338.3 120 M350.9 160.7 A210 210 0 0 1 342.3 273.8
+               C296 413 164 543 -25 617"/>
+      <path d="M-80.5 119.9 A240 240 0 0 1 145 -38 A240 240 0 0 1 370.5 284.1 Q294 487 19 640"/>
+      <path d="M-108.7 109.7 A270 270 0 0 1 145 -68 A270 270 0 0 1 398.7 294.3 Q318 518 47 659"/>
+    </g>
+</svg>

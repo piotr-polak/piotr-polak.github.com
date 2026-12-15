@@ -1,3 +1,19 @@
+{{/* Local review switch. Keep each option in its own URL, including on internal page links. */}}
+<script>
+(() => {
+    const brand = new URLSearchParams(location.search).get("brand");
+    if (brand !== "quiet" && brand !== "band") return;
+    document.documentElement.dataset.brand = brand;
+    document.addEventListener("DOMContentLoaded", () => {
+        for (const link of document.querySelectorAll('a[href]:not([href^="#"])')) {
+            if (link.origin !== location.origin || !link.pathname.endsWith("/")) continue;
+            const url = new URL(link.href);
+            url.searchParams.set("brand", brand);
+            link.href = url.href;
+        }
+    });
+})();
+</script>
 <header class="container site-masthead">
     <div class="masthead-inner">
         <div class="masthead-top">
