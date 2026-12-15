@@ -797,177 +797,62 @@ header.site-masthead {
 
 /* Fingerprint in the masthead, decoration only. From 768px it spans from the top strip to the navigation rule,
    flush with the right edge of the content column; on phones a reduced print sits top right beside the name. */
-[data-brand="quiet"] {
-    .masthead-inner {
-        position: relative;
-        isolation: isolate;
+.masthead-inner {
+    position: relative;
+    isolation: isolate;
 
-        &::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            pointer-events: none;
-            top: -2rem;
-            right: 0;
-            width: 150px;
-            height: 84px;
-            background: var(--brand-ink-compact);
-            /* The gradient eases out the ridge ends on the left, which the banners hide off-canvas,
-               and the last dots on the right, so the print ends at nothing on the content edge. */
-            mask: url("/images/fingerprint-quiet.svg") right 40% / cover no-repeat,
-                linear-gradient(to right, transparent, #000 18%, #000 92%, transparent);
-            mask-composite: intersect;
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        top: -2rem;
+        right: 0;
+        width: 150px;
+        height: 84px;
+        background: var(--brand-ink-compact);
+        /* The gradient eases out the ridge ends on the left, which the banners hide off-canvas,
+           and the last dots on the right, so the print ends at nothing on the content edge. */
+        mask: url("/images/fingerprint-quiet.svg") right 40% / cover no-repeat,
+            linear-gradient(to right, transparent, #000 18%, #000 92%, transparent);
+        mask-composite: intersect;
 
-            @media (max-width: 575.98px) {
-                top: -0.75rem;
-            }
-
-            /* Narrowest phones: a smaller print, so only its faded edge reaches the name. */
-            @media (max-width: 359.98px) {
-                width: 120px;
-                height: 67px;
-            }
-
-            @media (min-width: 768px) {
-                inset: -2rem 0 1px auto;
-                width: 42.5%;
-                height: auto;
-                background: var(--brand-ink);
-                mask-position: right 52%, 0 0;
-            }
-
-            @media print, (forced-colors: active), (prefers-contrast: more) {
-                display: none;
-            }
+        @media (max-width: 575.98px) {
+            top: -0.75rem;
         }
-    }
 
-    /* Darker labels for the social links. */
-    #nav-social {
-        --muted: var(--brand-label);
-    }
+        /* Narrowest phones: a smaller print, so only its faded edge reaches the name. */
+        @media (max-width: 359.98px) {
+            width: 120px;
+            height: 67px;
+        }
 
-    /* From 700px the social links are beside the name, on top of the print: one solid page-coloured block,
-       without a border, lies behind all three so the labels read on a clean surface. It ends on the Email line. */
-    @media (min-width: 700px) {
-        #nav-social {
-            padding: 0 0.625rem;
-            border-radius: 0.5rem;
-            background: var(--bg);
+        @media (min-width: 768px) {
+            inset: -2rem 0 1px auto;
+            width: 42.5%;
+            height: auto;
+            background: var(--brand-ink);
+            mask-position: right 52%, 0 0;
+        }
+
+        @media print, (forced-colors: active), (prefers-contrast: more) {
+            display: none;
         }
     }
 }
 
-[data-brand="band"] {
-    body {
-        border-top: 0;
-    }
+/* Darker labels for the social links. */
+#nav-social {
+    --muted: var(--brand-label);
+}
 
-    header.site-masthead {
-        margin-top: 0 !important;
-
-        .masthead-top {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto auto;
-            gap: 0 1.5rem;
-            align-items: center;
-        }
-
-        .masthead-identity { display: contents; }
-        .masthead-nav { margin-top: 5px; }
-
-        .home-link {
-            grid-area: 1 / -2;
-            z-index: 1;
-        }
-
-        #home-image {
-            content: url("/images/band-portrait.jpg");
-            width: 60px;
-            height: 60px;
-            border: 2px solid #f8efdf;
-            border-radius: 50%;
-            box-shadow: none;
-        }
-
-        .home-link:hover #home-image { border-color: #53c9be; }
-        .home-link:focus-visible, .masthead-name a:focus-visible { outline-color: #53c9be; }
-
-        .masthead-text {
-            --fg: #f8efdf;
-            --muted: #dce3ea;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: 103px;
-            padding: 10px 0 10px 103px;
-
-            &::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 82px;
-                height: 82px;
-                border-radius: 50%;
-                background: #8499b7;
-                mask: url("/images/fingerprint.svg") center / cover no-repeat;
-            }
-        }
-
-        .masthead-name {
-            font: 800 30px/1.1 "Adwaita Sans", system-ui, sans-serif;
-            letter-spacing: -0.025em;
-            margin-bottom: 4px;
-        }
-
-        .masthead-tagline { font-size: 14px; }
-
-        /* Bleed to the viewport edges without changing the column width. */
-        @mixin navy-band {
-            background: #1d2635;
-            box-shadow: 0 0 0 100vmax #1d2635;
-            clip-path: inset(0 -100vmax);
-        }
-
-        @media (min-width: 768px) {
-            .masthead-top { @include navy-band; }
-            #nav-social {
-                --muted: #b2c7e2;
-                --link: #ffaa68;
-
-                svg { fill: #53c9be; }
-            }
-        }
-
-        @media (max-width: 767.98px) {
-            .masthead-top {
-                grid-template-columns: minmax(0, 1fr) auto;
-                column-gap: 8px;
-            }
-
-            .masthead-text {
-                @include navy-band;
-                min-height: 92px;
-                padding-left: 74px;
-
-                &::before { width: 62px; height: 62px; }
-            }
-
-            #home-image { width: 54px; height: 54px; }
-            .masthead-name { font-size: 25px; }
-            .masthead-tagline { font-size: 13px; line-height: 1.35; text-wrap: balance; }
-
-            .masthead-utility {
-                grid-column: 1 / -1;
-                padding-top: 10px;
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-            }
-        }
+/* From 700px the social links are beside the name, on top of the print: one solid page-coloured block,
+   without a border, lies behind all three so the labels read on a clean surface. It ends on the Email line. */
+@media (min-width: 700px) {
+    #nav-social {
+        padding: 0 0.625rem;
+        border-radius: 0.5rem;
+        background: var(--bg);
     }
 }
 
