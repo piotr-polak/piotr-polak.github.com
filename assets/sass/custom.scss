@@ -811,17 +811,17 @@ header.site-masthead {
         width: 150px;
         height: 84px;
         background: var(--brand-ink-compact);
-        /* The gradient eases out the ridge ends on the left, which the banners hide off-canvas,
-           and the last dots on the right, so the print ends at nothing on the content edge. */
+        /* The ridges start at full strength on the left; the gradient eases out only the last dots
+           on the right, so the print ends at nothing on the content edge. */
         mask: url("/images/fingerprint-quiet.svg") right 40% / cover no-repeat,
-            linear-gradient(to right, transparent, #000 18%, #000 92%, transparent);
+            linear-gradient(to right, #000 92%, transparent);
         mask-composite: intersect;
 
         @media (max-width: 575.98px) {
             top: -0.75rem;
         }
 
-        /* Narrowest phones: a smaller print, so only its faded edge reaches the name. */
+        /* Narrowest phones: a smaller print, so only its left edge reaches the name. */
         @media (max-width: 359.98px) {
             width: 120px;
             height: 67px;
