@@ -3,8 +3,9 @@
     and practical compliance processes. My current focus is the Cyber Resilience Act:
     contributing to its standards and connecting its requirements with engineering practice.</p>
 
-    {{- /* Start here: the CRA guide and the standards tracker, each with one line of facts.
-           The tracker's stage counts come from data/cra_standards.yaml, so they follow each update. */}}
+    {{- /* Start here: the CRA guide, the standards tracker and the AI security series, each with one line of facts.
+           The tracker's stage counts come from data/cra_standards.yaml, so they follow each update.
+           The series' article count and latest date come from its published articles. */}}
     {{- $data := site.Data.cra_standards }}
     {{- $count := 0 }}
     {{- $stages := dict }}
@@ -40,6 +41,19 @@
             </span>
             <span class="start-arrow" aria-hidden="true">→</span>
         </a>
+        {{- with site.GetPage "/categories/ai-security" }}
+        {{- $articles := .Pages.ByDate.Reverse }}
+        {{- with index $articles 0 }}
+        <a class="start-row" href="/categories/ai-security/">
+            <span class="start-title">AI security</span>
+            <span class="start-desc">What AI-driven attack and defense tools mean for connected products.</span>
+            <span class="start-facts">
+                <span>{{ len $articles }} {{ if eq (len $articles) 1 }}article{{ else }}articles{{ end }}, latest <strong>{{ .Date.Format "Jan 2, 2006" }}</strong></span>
+            </span>
+            <span class="start-arrow" aria-hidden="true">→</span>
+        </a>
+        {{- end }}
+        {{- end }}
     </div>
 
     {{- /* Experience follows the Start here cards, so phones reach the guide and tracker sooner */}}
