@@ -1,0 +1,18 @@
+{{- /* A category presented as an article series (layout = "series" in the term's _index.md):
+       the introduction from the term's content, then its articles, newest first, and its feed */ -}}
+{{ define "main" }}
+<div class="pl-sm-2">
+    <div class="page-head">
+        {{ partial "page-label.html" .Params.pageLabel }}
+        <h1>{{ .Title }}</h1>
+    </div>
+    <div class="page-lead">
+        {{ .Content }}
+    </div>
+    <h2>Articles in this series</h2>
+    {{ partial "article-entries.html" (dict "pages" .Pages.ByDate.Reverse "level" 3) }}
+    {{ with .OutputFormats.Get "RSS" }}
+    <p class="mb-0"><a href="{{ .RelPermalink }}">Subscribe via RSS</a> for new articles in this series</p>
+    {{ end }}
+</div>
+{{ end }}
