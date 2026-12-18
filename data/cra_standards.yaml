@@ -4,7 +4,7 @@
 # target: key in adoption_targets; a group default applies only to rows with an M/606 item
 # oj: false when the CEN-CENELEC project page or the committee says no citation in the Official Journal is expected
 # Baseline reviewed 2026-11-28, with later public-source checks.
-as_of: "2026-12-02"
+as_of: "2026-12-18"
 adoption_targets:
   risk_and_vulnerability: "2026-11-30"
   product_specific: "2027-01-31"
@@ -31,6 +31,9 @@ stages:
 # Recent changes: one entry per re-check, newest first; the page shows the latest three.
 # Name what moved and to which stage, with the event date where the source gives one.
 changes:
+  - date: "2026-12-18"
+    items:
+      - "**FprEN 40000-1-3** (vulnerability handling) passed the CEN-CENELEC formal vote with 100 percent in favor, as WG 9 [announced](https://www.linkedin.com/posts/ben-kokx-419b342_cyberresilienceact-cra-cybersecurity-share-7539575367578066944-vnSV/) on December 18, 2026. CEN lists ratification for January 18, 2027 and citation in the Official Journal as expected; availability is expected in February 2027."
   - date: "2026-12-02"
     items:
       - The industrial OT series now has seven separate profiles. The original Part 1 is [split](https://www.dke.de/resource/blob/2435170/215c8695b21563a904c94beeb62214e9/normungsprojekte-zum-cra-data.pdf#page=5) into **prEN 50770-1-1** (firewalls) and **prEN 50770-1-2** (intrusion detection and prevention), both in Drafting.
@@ -71,7 +74,7 @@ groups:
         item: "#15"
         target: risk_and_vulnerability
         stage: approval
-        note: Final draft submitted for formal vote. CEN lists no ratification date.
+        note: Approved in the formal vote with 100 percent in favor (announced December 18, 2026). CEN lists ratification for January 18, 2027; availability expected in February 2027. Citation in the Official Journal expected.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:81343,25&cs=15781C8F1FFD5C2E76320E51B347858F5
       - ref: prEN 40000-1-4
         title: Generic security requirements (Annex I, Part I)
