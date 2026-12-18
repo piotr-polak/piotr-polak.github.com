@@ -3,6 +3,7 @@ title = "Contact"
 author = ["Piotr"]
 date = 2025-09-16
 draft = false
+follow_x = true
 description = "Contact Piotr Polak for speaking engagements, standardization cooperation, or advice on product security compliance."
 +++
 

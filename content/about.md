@@ -3,6 +3,7 @@ title = "About Piotr Polak"
 author = ["Piotr"]
 date = 2025-09-16
 draft = false
+follow_x = true
 description = "Piotr Polak helps manufacturers of connected products turn cybersecurity regulation into secure products, defensible compliance evidence, and workable engineering processes."
 +++
 
