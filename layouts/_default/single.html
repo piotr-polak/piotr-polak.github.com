@@ -7,6 +7,7 @@
         <div class="page-lead">
             {{ .Content }}
         </div>
+        {{ if .Params.follow_x }}{{ partial "follow-x.html" . }}{{ end }}
     </div>
 
     {{ template "_internal/disqus.html" . }}

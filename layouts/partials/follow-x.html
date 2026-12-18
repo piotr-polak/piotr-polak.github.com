@@ -1,0 +1,13 @@
+{{- /* "Follow @handle for more" card after an article, in the site's "Start here" card style (.start-row).
+       Set params.x_handle in hugo.toml; empty hides it. Shown on posts and on pages with follow_x = true. */}}
+{{- with site.Params.x_handle }}
+<aside class="follow-x" aria-label="Follow on X">
+    <a class="start-row" href="https://x.com/{{ . }}" rel="me noopener" data-umami-event="follow-x">
+        <span class="start-title">
+            {{- (resources.Get "icons/x.svg").Content | strings.TrimSpace | safeHTML -}}
+            Follow @{{ . }} for more</span>
+        <span class="start-desc">Updates on CRA standards and product security, on X.</span>
+        <span class="start-arrow" aria-hidden="true">→</span>
+    </a>
+</aside>
+{{- end }}

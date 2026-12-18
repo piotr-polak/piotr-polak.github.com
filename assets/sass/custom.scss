@@ -1289,3 +1289,17 @@ header.site-masthead {
         display: none !important;
     }
 }
+
+/* "Follow @handle for more" after articles and on the About and Contact pages (partials/follow-x.html).
+   The card itself is a .start-row; only the spacing and the X logo in its title are added here. */
+.follow-x {
+    margin: 2.5rem 0 1rem;
+
+    .start-title svg {
+        width: auto;
+        height: 0.85em;
+        margin-right: 0.45rem;
+        vertical-align: -0.05em;
+        fill: currentColor;
+    }
+}
