@@ -648,10 +648,10 @@ header.site-masthead {
 
     #home-image {
         display: block;
-        width: 80px;
-        height: 80px;
+        width: 84px;
+        height: 84px;
         border-width: 2px;
-        border-radius: 15%;
+        border-radius: 50%;
         /* A 1px accent outline separates the photo from the page, notably the jacket on dark pages;
            the home page, hover and focus rules above still switch it to amber */
         box-shadow: 0 0 0 1px var(--accent);
@@ -782,8 +782,8 @@ header.site-masthead {
         }
 
         #home-image {
-            width: 64px;
-            height: 64px;
+            width: 67px;
+            height: 67px;
         }
 
         .masthead-name {
