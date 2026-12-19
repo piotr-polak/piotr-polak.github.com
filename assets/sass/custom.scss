@@ -273,7 +273,7 @@ hr {
 
 /* Header portrait: a navy ring (light blue in dark mode), amber on the home page and on hover */
 #home-image {
-    border-color: var(--avatar-ring);
+    border: 0;
     box-shadow: 0 0 0 2px var(--accent), 0 10px 7px -10px rgba(0, 0, 0, 0.6);
     transition: box-shadow 0.15s ease;
 }
@@ -281,7 +281,7 @@ hr {
 .home-link.is-home #home-image,
 .home-link:hover #home-image,
 .home-link:focus-visible #home-image {
-    box-shadow: 0 0 0 2px var(--signal), 0 10px 7px -10px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 1px var(--signal), 0 10px 7px -10px rgba(0, 0, 0, 0.6);
 }
 
 /* Diagrams sit on a light panel in dark mode, so their edges and dark labels stay legible */
@@ -650,7 +650,6 @@ header.site-masthead {
         display: block;
         width: 84px;
         height: 84px;
-        border-width: 2px;
         border-radius: 50%;
         /* A 1px accent outline separates the photo from the page, notably the jacket on dark pages;
            the home page, hover and focus rules above still switch it to amber */
