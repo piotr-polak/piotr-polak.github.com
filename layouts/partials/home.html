@@ -8,8 +8,8 @@
             {{ if gt $recent 0 }}
             <div class="pb-3">
                 <h2>Latest articles</h2>
-                {{ partial "article-entries.html" (dict "pages" (first $recent (where .Site.RegularPages "Type" "in" site.Params.mainSections)) "level" 3) }}
-                <p class="mb-0"><a href="/post/">All articles</a> · <a href="/index.xml">Subscribe via RSS</a> for new ones</p>
+                {{ partial "article-entries.html" (dict "pages" (first $recent (where .Site.RegularPages "Type" "in" site.Params.mainSections)) "level" 3 "compact" true) }}
+                <p class="mb-0 home-all"><a href="/post/">All articles</a></p>
             </div>
             {{ end }}
 <!--

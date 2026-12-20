@@ -1,7 +1,9 @@
 {{- /* Article list with date, categories, title, and description.
-       Called with dict "pages" (pages to list, in order) and "level" (title heading level, 2 or 3). */ -}}
+       Called with dict "pages" (pages to list, in order), "level" (title heading level, 2 or 3)
+       and optionally "compact" (true: no description; the home page list). */ -}}
 {{- $hidden := site.Params.articleListHiddenCategories | default slice -}}
 {{- $level := .level | default 2 -}}
+{{- $compact := .compact | default false -}}
 <ul class="list-unstyled article-list">
     {{ range .pages }}
         {{- $cats := slice -}}
@@ -11,14 +13,15 @@
         <li class="article-entry">
             <div class="article-entry-meta">
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-                {{- range $cats }} · {{ . }}{{ end }}
+                {{- if $compact }}{{ range $cats }}<span class="article-entry-cat">{{ . }}</span>{{ end }}
+                {{- else }}{{ range $cats }} · {{ . }}{{ end }}{{ end }}
             </div>
             {{- if eq $level 3 }}
             <h3 class="article-entry-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
             {{- else }}
             <h2 class="article-entry-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
             {{- end }}
-            {{ with .Description }}<p class="article-entry-desc">{{ . }}</p>{{ end }}
+            {{ if not $compact }}{{ with .Description }}<p class="article-entry-desc">{{ . }}</p>{{ end }}{{ end }}
         </li>
     {{ end }}
 </ul>

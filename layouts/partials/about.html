@@ -3,9 +3,11 @@
     and practical compliance processes. My current focus is the Cyber Resilience Act:
     contributing to its standards and connecting its requirements with engineering practice.</p>
 
-    {{- /* Start here: the CRA guide, the standards tracker and the AI security series, each with one line of facts.
-           The tracker's stage counts come from data/cra_standards.yaml, so they follow each update.
-           The series' article count and latest date come from its published articles. */}}
+    <p class="home-proof">Over 20 years at Philips, NXP and Signify. <a href="/about/">About my work</a></p>
+
+    {{- /* Resource links: the CRA guide, the standards tracker and the AI security series, one short line each.
+           The tracker's counts come from data/cra_standards.yaml, so they follow each update.
+           The AI row appears only once the series has a published article. */}}
     {{- $data := site.Data.cra_standards }}
     {{- $count := 0 }}
     {{- $stages := dict }}
@@ -17,50 +19,25 @@
     {{- end }}
     {{- $published := index $stages "published" | default 0 }}
     {{- $cited := index $stages "cited" | default 0 }}
-    <h2>Start here</h2>
-    <div class="start-here">
+    <nav class="start-here" aria-label="Security resources">
         <a class="start-row" href="/cra/">
             <span class="start-title">CRA guide</span>
             <span class="start-desc">What the CRA requires and which articles to read next.</span>
-            <span class="start-facts">
-                <span>Reporting since <strong>Sep 11, 2026</strong></span>
-                <span class="start-sep" aria-hidden="true">·</span>
-                <span>Main requirements from <strong>Dec 11, 2027</strong></span>
-            </span>
             <span class="start-arrow" aria-hidden="true">→</span>
         </a>
         <a class="start-row" href="/cra/standards/">
             <span class="start-title">CRA standards tracker</span>
-            <span class="start-desc">Follow {{ $count }} CRA standards and amendments, from first draft to citation in the Official Journal.</span>
-            <span class="start-facts">
-                {{- if eq $cited 0 }}
-                <span>{{ $published }} published, <strong>none cited in the OJ yet</strong></span>
-                {{- else }}
-                <span>{{ $published }} published, <strong>{{ $cited }} cited in the OJ</strong></span>
-                {{- end }}
-            </span>
+            <span class="start-desc">{{ $count }} tracked, {{ $published }} published, {{ if eq $cited 0 }}none{{ else }}{{ $cited }}{{ end }} cited in the EU Official Journal.</span>
             <span class="start-arrow" aria-hidden="true">→</span>
         </a>
         {{- with site.GetPage "/categories/ai-security" }}
-        {{- $articles := .Pages.ByDate.Reverse }}
-        {{- with index $articles 0 }}
+        {{- if .Pages }}
         <a class="start-row" href="/categories/ai-security/">
             <span class="start-title">AI security</span>
-            <span class="start-desc">What AI-driven attack and defense tools mean for connected products.</span>
-            <span class="start-facts">
-                <span>{{ len $articles }} {{ if eq (len $articles) 1 }}article{{ else }}articles{{ end }}, latest <strong>{{ .Date.Format "Jan 2, 2006" }}</strong></span>
-            </span>
+            <span class="start-desc">What AI-driven tools mean for connected products.</span>
             <span class="start-arrow" aria-hidden="true">→</span>
         </a>
         {{- end }}
         {{- end }}
-    </div>
-
-    {{- /* Experience follows the Start here cards, so phones reach the guide and tracker sooner */}}
-    <p>Over twenty years at Philips, NXP, and Signify, I have worked on connected-product development,
-    security architecture, and certification. I also contribute to product security standards at
-    <a href="https://www.cencenelec.eu/">CEN-CENELEC</a>,
-    <a href="https://www.etsi.org/">ETSI</a>,
-    the <a href="https://csa-iot.org/">Connectivity Standards Alliance</a>, and
-    the <a href="https://www.itu.int/en/Pages/default.aspx">International Telecommunication Union</a>.</p>
+    </nav>
 </div>
