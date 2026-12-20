@@ -15,22 +15,22 @@ My work spans more than twenty years across Philips, NXP and Signify, combining 
 
 I bring an engineering perspective to regulation: what a requirement means for a product, how to address it through design and processes, and what evidence is needed to show that it has been met.
 
-## How I can help
+## What I work on
 
-### Understand your product's requirements and conformity route
+### Product requirements and conformity assessment
 
-Work through how the CRA and the Radio Equipment Directive's cybersecurity requirements apply to your product. Identify its category, the available conformity-assessment procedures and the conditions for using them, including the transition from RED requirements to the CRA.
+I examine how the CRA and the cybersecurity requirements of the Radio Equipment Directive (RED) apply to connected products. I focus on product classification, the conditions for using each conformity assessment procedure and the transition from RED requirements to the CRA.
 
-### Review your evidence and product-security processes
+### Product security and compliance evidence
 
-Identify gaps in cybersecurity risk assessments, technical documentation and the processes that support them. My work covers security architecture, lifecycle management, vulnerability handling, and preparation for CRA vulnerability and incident reporting.
+I work on security architecture, cybersecurity risk assessments and the technical documentation that shows how a product meets its requirements. My work also covers lifecycle management, vulnerability handling and preparation for CRA vulnerability and incident reporting.
 
-### Brief your team or audience
+### Talks and webinars
 
-Technical talks and webinars that connect regulatory requirements with engineering practice, helping product, security and compliance teams understand what they need to do and why.
+I explain how product, security and compliance teams put regulatory requirements into practice, from assessing risks to documenting design decisions.
 
-{{< callout title="Have a product or question in mind?" >}}
-Tell me what you are preparing, where you are blocked and your intended timescale. [Email me](mailto:contact@piotrpolak.com) or connect on [LinkedIn](https://linkedin.com/in/piotrpolak).
+{{< callout title="Planning an event or webinar?" >}}
+I give talks and webinars on the CRA, product security and standards. [Email me](mailto:contact@piotrpolak.com) with the topic, audience and date, or connect on [LinkedIn](https://linkedin.com/in/piotrpolak).
 {{< /callout >}}
 
 ## Experience that connects engineering and compliance
@@ -82,4 +82,4 @@ I serve on the Security Advisory Group and the Product Security Working Group St
 
 ## Let's talk
 
-If you need to connect product-security engineering with CRA requirements, or are looking for a technical speaker, [get in touch](mailto:contact@piotrpolak.com).
+If you are looking for a technical speaker on the CRA and product security, [get in touch](mailto:contact@piotrpolak.com).

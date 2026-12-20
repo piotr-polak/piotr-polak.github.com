@@ -41,5 +41,5 @@ These articles walk through the regulation from the manufacturer's perspective:
 -   [Webinar | CRA: The Manufacturer's Perspective]({{< relref "post/cra_webinar" >}}) -
     an archived event page for the session held on February 3, 2026
 
-Questions about how the CRA applies to your products?
-[Get in touch](mailto:contact@piotrpolak.com).
+Spotted an error or something out of date in this guide?
+[Let me know](mailto:contact@piotrpolak.com).
