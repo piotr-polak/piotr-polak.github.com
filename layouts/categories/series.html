@@ -12,7 +12,7 @@
     <h2>Articles in this series</h2>
     {{ partial "article-entries.html" (dict "pages" .Pages.ByDate.Reverse "level" 3) }}
     {{ with .OutputFormats.Get "RSS" }}
-    <p class="mb-0"><a href="{{ .RelPermalink }}">Subscribe via RSS</a> for new articles in this series</p>
+    <p class="mb-0"><a href="{{ .RelPermalink }}">Subscribe to {{ $.Params.pageLabel | default $.Title }} via RSS</a></p>
     {{ end }}
 </div>
 {{ end }}

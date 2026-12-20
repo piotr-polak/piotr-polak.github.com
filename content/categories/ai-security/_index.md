@@ -1,6 +1,6 @@
 +++
-title = "AI security"
-description = "Articles on what AI-assisted vulnerability discovery, attack and defense tools mean for the security of connected products and for vulnerability handling, written from the manufacturer's perspective."
+title = "AI and product security"
+description = "How attackers use AI today, where vendors' claims fall short and what manufacturers can do to protect connected products."
 layout = "series"
 pageLabel = "AI security"
 [menu.main]
@@ -9,10 +9,6 @@ pageLabel = "AI security"
   weight = 15
 +++
 
-AI tools are making it cheaper to find vulnerabilities in code and firmware, for attackers and defenders alike.
-They are also starting to help run attacks, and to help defend devices and networks.
-This series looks at what that means for manufacturers of connected products, without the hype.
+AI makes it cheaper to find vulnerabilities in code and firmware. It also helps orchestrate attacks. An AI agent can decide what to try next based on what it just found.
 
-The articles cover how AI changes the threat model for devices in the field, and what that means for secure design, vulnerability handling and updates.
-They also look at the role AI-specific frameworks and tools play in attacking and defending connected devices and networks.
-They complement the [CRA guide](/cra/) and the other [articles](/post/) on this site.
+Much of the AI security coverage I read echoes vendor marketing. I check what today's tools can do and show where the claims go beyond the evidence. I explain which threats matter for connected products and how manufacturers can respond.
