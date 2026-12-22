@@ -3,7 +3,7 @@ title = "RED Delegated Act vs Cyber Resilience Act"
 author = ["Piotr Polak"]
 date = 2025-12-17
 lastmod = 2026-11-10
-categories = ["Regulations", "Cybersecurity"]
+categories = ["RED Delegated Act", "CRA", "Regulations", "Cybersecurity"]
 draft = false
 description = "Manufacturers of connected radio products move from the RED Delegated Act to the CRA: differences in scope, protected assets, process requirements and product assessment, and what the transition means."
 +++

@@ -3,7 +3,7 @@ title = "Who Is Pointing AI at Your Network or Devices?"
 author = ["Piotr Polak"]
 date = 2026-12-22
 draft = false
-categories = ["AI security"]
+categories = ["AI security", "Product security"]
 description = "This post sets out six profiles, from attackers to authorized testers and researchers, all of them pointing AI at networks and devices."
 +++
 

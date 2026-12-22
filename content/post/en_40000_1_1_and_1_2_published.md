@@ -2,7 +2,7 @@
 title = "EN 40000-1-1 and EN 40000-1-2 Published"
 author = ["Piotr Polak"]
 date = 2026-11-19T00:00:00+01:00
-categories = ["Regulations"]
+categories = ["CRA", "Standards", "Regulations"]
 draft = false
 description = "Manufacturers can now work from the published texts of the first two EN 40000 standards for the CRA: EN 40000-1-1 on vocabulary and EN 40000-1-2 on risk management and lifecycle activities."
 +++

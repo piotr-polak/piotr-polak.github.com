@@ -3,7 +3,7 @@ title = "CRA Guidance: Public Consultation Closed"
 author = ["Piotr Polak"]
 date = 2026-03-03T00:00:00+01:00
 lastmod = 2026-11-11
-categories = ["Regulations"]
+categories = ["CRA", "Regulations"]
 draft = false
 description = "The Commission's CRA guidance is now published as C(2026) 5252, after a public consultation on the draft that ran from March 3 to April 13, 2026."
 +++

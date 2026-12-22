@@ -3,7 +3,7 @@ title = "What Comes in an AI Hacker's Toolbox?"
 author = ["Piotr Polak"]
 date = 2026-12-17
 lastmod = 2026-12-22
-categories = ["AI security"]
+categories = ["AI security", "Product security"]
 description = "I read the configuration files and instructions in about twenty AI hacking frameworks. One describes how to attack devices over Bluetooth but doesn't install the tools to do it."
 +++
 

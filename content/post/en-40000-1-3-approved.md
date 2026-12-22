@@ -2,7 +2,7 @@
 title = "EN 40000-1-3: CRA Vulnerability Handling Standard Approved"
 author = ["Piotr Polak"]
 date = 2026-12-18T00:00:00+01:00
-categories = ["Regulations"]
+categories = ["CRA", "Standards", "Regulations"]
 draft = false
 description = "EN 40000-1-3, the horizontal Cyber Resilience Act standard for vulnerability handling, has been approved in the CEN-CENELEC formal vote with 100 percent of votes in favor. Availability is expected in February 2027."
 +++

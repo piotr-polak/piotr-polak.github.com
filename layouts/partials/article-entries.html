@@ -1,20 +1,14 @@
 {{- /* Article list with date, categories, title, and description.
        Called with dict "pages" (pages to list, in order), "level" (title heading level, 2 or 3)
        and optionally "compact" (true: no description; the home page list). */ -}}
-{{- $hidden := site.Params.articleListHiddenCategories | default slice -}}
 {{- $level := .level | default 2 -}}
 {{- $compact := .compact | default false -}}
 <ul class="list-unstyled article-list">
     {{ range .pages }}
-        {{- $cats := slice -}}
-        {{- range .Params.categories -}}
-            {{- if not (in $hidden .) -}}{{- $cats = $cats | append . -}}{{- end -}}
-        {{- end }}
         <li class="article-entry">
             <div class="article-entry-meta">
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-                {{- if $compact }}{{ range $cats }}<span class="article-entry-cat">{{ . }}</span>{{ end }}
-                {{- else }}{{ range $cats }} · {{ . }}{{ end }}{{ end }}
+                {{ partial "article-topics.html" . }}
             </div>
             {{- if eq $level 3 }}
             <h3 class="article-entry-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h3>

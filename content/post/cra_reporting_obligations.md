@@ -3,7 +3,7 @@ title = "Cyber Resilience Act: Reporting Obligations"
 author = ["Piotr Polak"]
 date = 2026-01-02T00:00:00+01:00
 lastmod = 2026-11-10
-categories = ["Regulations", "Cybersecurity"]
+categories = ["CRA", "Product security", "Regulations", "Cybersecurity"]
 draft = false
 description = "Since September 11, 2026, manufacturers must report actively exploited vulnerabilities and severe incidents: what to report, the 24-hour and 72-hour notifications, and the final-report deadlines."
 +++

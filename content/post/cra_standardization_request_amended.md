@@ -2,7 +2,7 @@
 title = "CRA Standardization Request: Deadlines Extended"
 author = ["Piotr Polak"]
 date = 2026-11-12T00:00:00+01:00
-categories = ["Regulations"]
+categories = ["CRA", "Standards", "Regulations"]
 draft = false
 description = "CEN, CENELEC and ETSI get more time for CRA standards on risk-based product security, vulnerability handling and product-specific requirements, after the Commission amended request M/606."
 +++

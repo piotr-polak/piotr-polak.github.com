@@ -2,7 +2,7 @@
 title = "Introducing the CRA Standards Tracker"
 author = ["Piotr Polak"]
 date = 2026-11-11T00:00:00+01:00
-categories = ["Regulations"]
+categories = ["CRA", "Standards", "Regulations"]
 draft = false
 description = "One page now shows where each CRA harmonized standard stands, from drafting to citation in the Official Journal, so readers no longer need to check CEN-CENELEC and ETSI sources one by one."
 +++

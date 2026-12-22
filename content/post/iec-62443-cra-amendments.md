@@ -2,7 +2,7 @@
 title = "IEC Committees Reportedly Back Europe's CRA Amendments to IEC 62443"
 author = ["Piotr Polak"]
 date = 2026-12-07T00:00:00+01:00
-categories = ["Regulations"]
+categories = ["CRA", "Standards", "Regulations"]
 draft = false
 description = "The same technical requirements may apply in Europe and internationally: IEC committees reportedly backed adopting Europe's CRA amendments to IEC 62443-4-1 and 4-2 unchanged."
 +++

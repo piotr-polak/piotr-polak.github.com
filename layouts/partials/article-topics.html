@@ -1,0 +1,8 @@
+{{- /* Use the term pages so links follow Hugo's URLs and the AI series keeps its short label. */ -}}
+{{- with where (.GetTerms "categories") "LinkTitle" "not in" site.Params.archiveCategories }}
+<span class="article-topics">
+    {{- range . }}
+    <a href="{{ .RelPermalink }}" rel="tag">{{ .Params.pageLabel | default .LinkTitle }}</a>
+    {{- end }}
+</span>
+{{- end -}}

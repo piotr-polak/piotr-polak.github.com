@@ -3,7 +3,7 @@ title = "RED Delegated Act: Repeal Takes Effect in December 2027"
 author = ["Piotr Polak"]
 date = 2026-02-17T00:00:00+01:00
 lastmod = 2026-11-10
-categories = ["Regulations"]
+categories = ["RED Delegated Act", "CRA", "Regulations"]
 draft = false
 description = "Radio equipment must keep meeting the RED cybersecurity requirements until December 11, 2027, when Delegated Regulation (EU) 2026/339 repeals them and the main CRA requirements apply."
 +++

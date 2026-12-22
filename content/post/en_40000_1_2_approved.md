@@ -3,7 +3,7 @@ title = "EN 40000-1-2: CRA Process Standard Approved"
 author = ["Piotr Polak"]
 date = 2026-10-02T00:00:00+02:00
 lastmod = 2026-11-19
-categories = ["Regulations"]
+categories = ["CRA", "Standards", "Regulations"]
 draft = false
 description = "The horizontal CRA process standard has cleared its formal vote: EN 40000-1-2, on principles, product risk management and lifecycle activities, was approved with 100 percent in favor."
 +++

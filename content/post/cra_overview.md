@@ -3,7 +3,7 @@ title = "Cyber Resilience Act: an Overview"
 author = ["Piotr Polak"]
 date = 2025-09-07
 lastmod = 2026-11-11
-categories = ["Regulations", "Cybersecurity"]
+categories = ["CRA", "Product security", "Regulations", "Cybersecurity"]
 draft = false
 description = "What manufacturers must do before placing products with digital elements on the EU market: CRA scope, product classes, conformity assessment and obligations, from a manufacturer's perspective."
 +++
