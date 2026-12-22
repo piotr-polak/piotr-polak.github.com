@@ -36,7 +36,7 @@
         </div>
         <div class="masthead-nav">
             <nav aria-label="Main navigation">
-                <ul id="nav-links" class="list-unstyled">
+                <ul id="nav-links" class="nav-links list-unstyled">
                     {{ $currentPage := . }}
                     {{ range .Site.Menus.main }}
                         {{ $isPage := $currentPage.IsMenuCurrent "main" . }}

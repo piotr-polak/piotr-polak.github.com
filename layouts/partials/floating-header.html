@@ -1,19 +1,21 @@
-{{/* Compact scroll header, enabled by params.floatingHeader. */}}
+{{/* Compact scroll header, enabled by params.floatingHeader. It repeats the masthead's navigation row (header.html)
+     with the same classes, so it renders as the main bar stuck to the top of the window. */}}
 <div class="floating-header" hidden inert>
     <div class="floating-frame mx-auto">
         <div class="container">
-            <div class="floating-inner">
-                <a class="floating-name" href="/">{{ .Site.Params.header_title }}</a>
-                <nav aria-label="Quick navigation">
-                    <ul class="floating-links list-unstyled">
-                        {{ $currentPage := . }}
-                        {{ range .Site.Menus.main }}
-                            {{ $isPage := $currentPage.IsMenuCurrent "main" . }}
-                            <li><a{{ if or $isPage ($currentPage.HasMenuCurrent "main" .) }} class="active"{{ end }} href="{{ .URL }}"{{ if $isPage }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
-                        {{ end }}
-                    </ul>
-                </nav>
-                {{ partial "theme-choices.html" (dict "class" "floating-theme" "slider" .Site.Params.headerThemeSlider) }}
+            <div class="masthead-inner">
+                <div class="masthead-nav">
+                    <nav aria-label="Quick navigation">
+                        <ul class="nav-links list-unstyled">
+                            {{ $currentPage := . }}
+                            {{ range .Site.Menus.main }}
+                                {{ $isPage := $currentPage.IsMenuCurrent "main" . }}
+                                <li><a{{ if or $isPage ($currentPage.HasMenuCurrent "main" .) }} class="active"{{ end }} href="{{ .URL }}"{{ if $isPage }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+                            {{ end }}
+                        </ul>
+                    </nav>
+                    {{ partial "theme-choices.html" (dict "class" "masthead-theme masthead-theme-wide" "slider" .Site.Params.headerThemeSlider) }}
+                </div>
             </div>
         </div>
     </div>

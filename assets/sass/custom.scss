@@ -233,8 +233,7 @@ a:hover {
     }
 
     /* Menu links: an inset stroke on the navy bar */
-    header.site-masthead #nav-links a:focus-visible,
-    .floating-header .floating-links a:focus-visible {
+    :is(header.site-masthead, .floating-header) .nav-links a:focus-visible {
         outline-offset: -3px !important;
         box-shadow: none !important;
     }
@@ -796,11 +795,11 @@ article table .standard-id {
     }
 }
 
-/* Main menu: 16px semibold links in the header text colour; a cream bar under the current page, a pale blue one on hover */
-#nav-links {
+/* Main menu (masthead and scroll header): 16px semibold links in the header text colour; a cream bar under the
+   current page, a pale blue one on hover */
+.nav-links {
     display: flex;
     flex-wrap: wrap;
-    left: 0;
 
     a {
         border-radius: 0;
@@ -826,6 +825,7 @@ article table .standard-id {
     @media (forced-colors: active) {
         a:hover,
         a.active {
+            text-decoration: underline;
             text-decoration-thickness: 3px;
             text-underline-offset: 0.35em;
         }
@@ -996,7 +996,7 @@ article table .standard-id {
 
 /* Forced colors: menu and list titles keep an underline, since colour alone no longer marks them as links */
 @media (forced-colors: active) {
-    #nav-links a,
+    .nav-links a,
     .article-entry-title a {
         text-decoration: underline;
     }
@@ -1087,10 +1087,6 @@ header.site-masthead {
     box-shadow: 0 0 0 100vmax var(--bg);
     clip-path: inset(0 -100vmax);
 
-    .masthead-inner {
-        margin-left: 0.5rem;
-    }
-
     .masthead-top,
     .masthead-nav {
         background: var(--bg);
@@ -1174,48 +1170,13 @@ header.site-masthead {
         gap: 1.12rem;
     }
 
-    .masthead-nav {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 0.25rem 1rem;
-        margin: 0;
-
-        nav {
-            margin-right: auto;
-            min-width: 0;
-        }
-    }
-
-    .masthead-theme {
+    .masthead-theme-compact {
         flex: none;
-        --slider-step: 32px;
     }
 
     @media (min-width: 768px) {
         .masthead-theme-compact {
             display: none;
-        }
-    }
-
-    #nav-links {
-        margin: 0;
-        gap: 0 1.75rem;
-        justify-content: flex-start;
-
-        a {
-            display: flex;
-            align-items: center;
-            min-height: 50px;
-            padding: 0.65rem 0;
-            line-height: 1.3;
-        }
-    }
-
-    @media (max-width: 899px) {
-        #nav-links {
-            gap: 0 1rem;
         }
     }
 
@@ -1254,23 +1215,6 @@ header.site-masthead {
             align-items: center;
             justify-content: space-between;
         }
-
-        .masthead-theme-wide {
-            display: none;
-        }
-
-        .masthead-nav nav {
-            flex-basis: 100%;
-        }
-
-        #nav-links {
-            justify-content: space-between;
-            gap: 0 0.4rem;
-
-            a {
-                min-height: 44px;
-            }
-        }
     }
 
     @media (max-width: 699.98px) {
@@ -1287,17 +1231,9 @@ header.site-masthead {
     @media (max-width: 575.98px) {
         margin-bottom: 1.35rem;
 
-        .masthead-inner {
-            margin-left: 0;
-        }
-
         #nav-social a {
             gap: 0.3rem;
             font-size: 0.825rem;
-        }
-
-        #nav-links a {
-            font-size: 0.925rem;
         }
     }
 
@@ -1336,9 +1272,87 @@ header.site-masthead {
             --slider-step: 28px;
         }
     }
+}
+
+/* Navigation row: menu links and the theme slider in the shared frame. The masthead and the scroll header use the
+   same markup and these same rules, so the scroll header is the main bar stuck to the top of the window: same height,
+   links and switch at the same positions. Below 768px the theme switch sits in the masthead's top band instead, so
+   the row (and the scroll header) carries the links only. */
+:is(header.site-masthead, .floating-header) {
+    .masthead-inner {
+        margin-left: 0.5rem;
+    }
+
+    .masthead-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.25rem 1rem;
+        margin: 0;
+
+        nav {
+            margin-right: auto;
+            min-width: 0;
+        }
+    }
+
+    .masthead-theme-wide {
+        flex: none;
+        --slider-step: 32px;
+    }
+
+    .nav-links {
+        margin: 0;
+        gap: 0 1.75rem;
+        justify-content: flex-start;
+
+        a {
+            display: flex;
+            align-items: center;
+            min-height: 50px;
+            padding: 0.65rem 0;
+            line-height: 1.3;
+        }
+    }
+
+    @media (max-width: 899px) {
+        .nav-links {
+            gap: 0 1rem;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .masthead-theme-wide {
+            display: none;
+        }
+
+        .masthead-nav nav {
+            flex-basis: 100%;
+        }
+
+        .nav-links {
+            justify-content: space-between;
+            gap: 0 0.4rem;
+
+            a {
+                min-height: 44px;
+            }
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .masthead-inner {
+            margin-left: 0;
+        }
+
+        .nav-links a {
+            font-size: 0.925rem;
+        }
+    }
 
     @media (max-width: 360px) {
-        #nav-links {
+        .nav-links {
             gap: 0 0.25rem;
 
             a {
