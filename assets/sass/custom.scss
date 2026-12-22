@@ -381,8 +381,8 @@ a:hover {
     }
 }
 
-/* Home page "Latest articles": a Mono label with the link to all articles on one rule, then compact entries
-   without descriptions; from 900px the topics move to a right-hand column */
+/* Home page "Latest articles": a Mono label with the link to all articles on one rule, then entries with the
+   description in full on phones and clamped to two lines from 768px; from 900px the topics move to a right-hand column */
 .home-latest {
     padding-top: 0 !important;
 }
@@ -431,6 +431,18 @@ a:hover {
 
     .article-entry .article-entry-title {
         margin-bottom: 0;
+    }
+
+    .article-entry-desc {
+        margin-top: 0.38rem;
+
+        @media (min-width: 768px) {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+        }
     }
 
     @media (min-width: 900px) {

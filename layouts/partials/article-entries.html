@@ -1,8 +1,6 @@
 {{- /* Article list with date, categories, title, and description.
-       Called with dict "pages" (pages to list, in order), "level" (title heading level, 2 or 3)
-       and optionally "compact" (true: no description; the home page list). */ -}}
+       Called with dict "pages" (pages to list, in order) and "level" (title heading level, 2 or 3). */ -}}
 {{- $level := .level | default 2 -}}
-{{- $compact := .compact | default false -}}
 <ul class="list-unstyled article-list">
     {{ range .pages }}
         <li class="article-entry">
@@ -17,7 +15,7 @@
             {{- else }}
             <h2 class="article-entry-title"><a href="{{ .Permalink }}">{{ $title }}</a></h2>
             {{- end }}
-            {{ if not $compact }}{{ with .Description }}<p class="article-entry-desc">{{ partial "technical-type.html" (dict "html" (htmlEscape .) "scope" "all") | safeHTML }}</p>{{ end }}{{ end }}
+            {{ with .Description }}<p class="article-entry-desc">{{ partial "technical-type.html" (dict "html" (htmlEscape .) "scope" "all") | safeHTML }}</p>{{ end }}
         </li>
     {{ end }}
 </ul>
