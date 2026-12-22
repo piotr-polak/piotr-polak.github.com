@@ -24,7 +24,8 @@
         {{ end }}
 
         <article class="page-lead">
-            {{ .Content }}
+            {{- /* Standard references and tool lists in list items and table cells are set in Mono at build time */}}
+            {{ partial "technical-type.html" (dict "html" (string .Content)) | safeHTML }}
         </article>
 
         {{ partial "follow-x.html" . }}

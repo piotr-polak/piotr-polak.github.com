@@ -1,61 +1,90 @@
-/* Colours: navy accent with an amber signal colour on warm paper, with a dark palette that follows the reader's system setting
-   unless they pick one with the footer theme control (data-theme on <html>) */
+/* Typefaces: IBM Plex Sans for headings and text, IBM Plex Mono for the data layer (dates, topics, labels, code,
+   standard identifiers, tool names and tracker references). Local Latin WOFF2 files under the SIL Open Font License 1.1;
+   the notices are in static/fonts/. The variable Sans faces cover every weight used here. */
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("/fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("/fonts/ibm-plex-sans-latin-wght-italic.woff2") format("woff2");
+    font-weight: 100 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Type scale shared by several components */
+$date-font: 400 0.875rem/1.55 var(--mono);
+$label-font: 600 0.9375rem/1.45 var(--mono);
+$id-size: unquote("max(0.875rem, 0.925em)");
+
+/* Colours: the "blue chip" palette. Steel blue links and rules on pale blue-grey paper, a navy masthead with a cream
+   marker taken from the lit pads of the X banner, and a dark palette that follows the reader's system setting unless
+   they pick one with the theme control (data-theme on <html>). */
 @mixin dark-palette {
     color-scheme: dark;
-    --bg: #17191c;
-    --fg: #e4e6e9;
-    --muted: #a6afb9;
-    --card-muted: #b6bfc7;
-    --link: #8ab4f8;
-    --link-hover: #aecbfa;
-    --accent: #8ab4f8;
-    --badge: #2b4166;
-    --badge-fg: #e4e6e9;
-    --rule: #2b3036;
-    --rule-strong: #454b52;
-    --control-border: #6b737c;
-    --surface: #2b3036;
-    --hr: #bd9352;
-    --signal: #f0b44c;
-    --label: #f0b44c;
-    --avatar-ring: #a6afb9;
+    --bg: #1c2534;
+    --fg: #e7ecf4;
+    --muted: #b6c5d8;
+    --link: #b2cdeb;
+    --link-hover: #d9e8fc;
+    --signal: #a3b4c9;
+    --rule: #374559;
+    --rule-strong: #526580;
+    --surface: #293547;
+    --control-border: #839bb9;
     --figure-panel: #f5f5f5;
     --figure-pad: 0.75rem;
-    --stage-enquiry: #e0b35a;
-    --stage-published: #7cc48f;
-    --brand-ink: rgba(138, 180, 248, 0.28);
-    --brand-ink-compact: rgba(138, 180, 248, 0.24);
-    --brand-label: #c3cad2;
+    --stage-enquiry: #e2c791;
+    --stage-published: #99d1bd;
 }
 
 :root {
     color-scheme: light;
-    --bg: #f7f5f0;
-    --fg: #212529;
-    --muted: #555e67;
-    --card-muted: #4d5862;
-    --link: #1d4f91;
-    --link-hover: #163d70;
-    --accent: #1d3557;
-    --badge: #1d3557;
-    --badge-fg: #f5f5f5;
-    --rule: #e9e7e1;
-    --rule-strong: #cecac0;
-    --control-border: #7d8791;
-    --surface: #f1efe9;
-    --hr: #99691b;
-    --signal: #ae7100;
-    --label: #8a5c00;
-    --avatar-ring: #ffffff;
+    --bg: #f6f8fb;
+    --fg: #1c2534;
+    --muted: #445369;
+    --link: #365b84;
+    --link-hover: #203f62;
+    --signal: #5d7592;
+    --rule: #d6dfe9;
+    --rule-strong: #b3c1d3;
+    --surface: #e8eef5;
+    --control-border: #5d7592;
     --figure-panel: transparent;
     --figure-pad: 0;
-    --stage-enquiry: #8a5a00;
-    --stage-published: #1e6b34;
-    /* Masthead fingerprint: the link blue as a tint. The compact value is for phones, where the tagline
-       (--muted) crosses the ridges; the social labels over the full-strength print use --brand-label. */
-    --brand-ink: rgba(29, 79, 145, 0.24);
-    --brand-ink-compact: rgba(29, 79, 145, 0.16);
-    --brand-label: #3f474f;
+    --stage-enquiry: #674c1f;
+    --stage-published: #265943;
+    /* Roles derived from the palette above; they resolve per theme. */
+    --hr: var(--signal);
+    --accent: var(--link);
+    --label: var(--link);
+    --card-muted: var(--muted);
+    /* Cream marker and focus stroke, always next to navy */
+    --pad: #f8efdf;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    scroll-padding-bottom: 12px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -69,15 +98,24 @@
 }
 
 /* Page: background and text colours; footer kept at the bottom of short windows (replaces the theme's
-   fixed-height min-height); an amber strip along the top of every page */
+   fixed-height min-height) */
 body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    border-top: 4px solid var(--signal);
-    border-image: linear-gradient(to right, transparent calc(50% - 500px), var(--signal) calc(50% - 380px), var(--signal) calc(50% + 380px), transparent calc(50% + 500px)) 1;
     background-color: var(--bg);
     color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.55;
+
+    a {
+        text-underline-offset: 0.17em;
+        text-decoration-thickness: 0.065em;
+
+        &:hover {
+            text-decoration-thickness: 0.11em;
+        }
+    }
 }
 
 #content {
@@ -85,26 +123,85 @@ body {
     min-height: 0;
 }
 
-/* A divider like the header's, aligned with the content column, with room above it and below the last footer line.
-   The footer markup mirrors the masthead: a 760px frame, a Bootstrap container, and the 0.5rem inner indent from 576px. */
+/* One frame on every page: from 900px the masthead, navigation, theme switch and footer share a 978px frame
+   (948px inside the container padding), so nothing moves sideways between pages. Below 900px the 760px frame
+   of the theme applies, as before. The home page uses the full width for its two columns. Other pages keep the
+   722px reading column, aligned with the portrait and the first menu link. Pages with a Contents panel put it in
+   the margin beside the text from 1000px (see the contents panel). Other pages leave the margin empty. */
+@media (min-width: 900px) {
+    #content {
+        max-width: 978px;
+
+        > .container {
+            max-width: 100%;
+        }
+    }
+
+    #content > main.container > .pl-sm-2:not(.home-intro, .home-latest) {
+        max-width: calc(722px + 0.5rem);
+    }
+}
+
+/* Figures share tabular, lining digits wherever they are compared */
+time,
+.start-desc,
+.stage-key,
+table,
+.tracker-summary,
+.page-lead strong {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Code in Plex Mono on the panel colour, in the body colour (Bootstrap's pink is 3.51:1 on paper) */
+main {
+    code,
+    kbd,
+    pre {
+        font-family: var(--mono);
+        color: var(--fg);
+        font-size: 0.9em;
+        background: var(--surface);
+        overflow-wrap: anywhere;
+    }
+
+    code {
+        padding: 0.05em 0.22em;
+    }
+
+    a code {
+        color: inherit;
+    }
+}
+
+/* A divider aligned with the content column, with room above it and below the last footer line.
+   The footer markup mirrors the masthead: the shared frame (760px, 978px from 900px), a Bootstrap container,
+   and the 0.5rem inner indent from 576px. */
 body > footer {
     margin-top: 3.5rem;
     padding-bottom: 2.5rem;
 
-    /* Copyright and RSS line at 13px, the size of the theme labels above it */
+    /* Copyright and RSS line */
     > small {
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
     }
 
     .footer-rule-frame {
         max-width: 760px;
         margin-bottom: 1.75rem;
+
+        @media (min-width: 900px) {
+            max-width: 978px;
+
+            .container {
+                max-width: 100%;
+            }
+        }
     }
 
     .footer-rule {
-        height: 2px;
+        height: 1px;
         margin-left: 0.5rem;
-        background-image: linear-gradient(to right, transparent, var(--hr) 20%, var(--hr) 80%, transparent);
+        background: var(--rule-strong);
     }
 
     @media (max-width: 575.98px) {
@@ -123,6 +220,31 @@ body > footer {
 
 a:hover {
     color: var(--link-hover);
+}
+
+/* Keyboard focus: a cream stroke inside a navy edge, so it shows on the navy masthead, pale paper and panels alike.
+   Forced colors use the system highlight.
+   The rule overrides component box-shadows (menu bars, pressed pills) while an element has focus, hence !important. */
+@media (forced-colors: none) {
+    body :is(a, summary, button):focus-visible {
+        outline: 2px solid var(--pad) !important;
+        outline-offset: 2px !important;
+        box-shadow: 0 0 0 6px #1c2534 !important;
+    }
+
+    /* Menu links: an inset stroke on the navy bar */
+    header.site-masthead #nav-links a:focus-visible,
+    .floating-header .floating-links a:focus-visible {
+        outline-offset: -3px !important;
+        box-shadow: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    body :is(a, summary, button):focus-visible {
+        outline: 2px solid Highlight !important;
+        outline-offset: 2px !important;
+    }
 }
 
 /* Skip link: the first Tab stop, hidden until focused; it moves focus to <main id="main"> past the header links */
@@ -148,24 +270,25 @@ a:hover {
     outline: none;
 }
 
-/* Home page: a larger opening paragraph */
-.home-intro {
-    > p:first-of-type {
-        font-size: 1.25rem;
-        line-height: 1.45;
-    }
-}
-
-/* Home page: a short credential line under the introduction */
+/* Home page introduction: the first sentence as a large statement, then the current focus and a short credential line */
 #content > main.container .home-intro {
-    > p:first-of-type {
-        margin-bottom: 0.55rem;
+    .home-message p:first-child {
+        margin: 0 0 0.9rem;
+        font: 530 clamp(1.53rem, 3.6vw, 2.15rem)/1.24 var(--sans);
+        letter-spacing: -0.026em;
+        text-wrap: balance;
+    }
+
+    .focus-line {
+        margin-bottom: 0.72rem;
+        line-height: 1.48;
         text-wrap: pretty;
     }
 
     .home-proof {
         margin: 0;
         color: var(--muted);
+        font-size: 1rem;
         text-wrap: pretty;
 
         a {
@@ -174,102 +297,166 @@ a:hover {
     }
 }
 
-/* Home page resource links: one block with a left rule and thin separators between full-row links.
-   Label and description sit side by side from 768px and stack below that.
-   Scoped to .home-intro, since the follow-on-X card also uses .start-row. */
+/* Home page resource index: the CRA guide, the tracker and the AI series as icon rows between fine rules.
+   From 900px it sits beside the introduction. Scoped to .home-intro, since the follow-on-X card also uses .start-row. */
 .home-intro {
     .start-here {
         gap: 0;
-        margin: 1.55rem 0 0;
-        padding: 0 1.05rem;
-        border-left: 4px solid var(--hr);
-        background: var(--surface);
+        margin: 1.5rem 0 0;
     }
 
     .start-row {
-        column-gap: 0.75rem;
-        align-items: center;
-        padding: 0.9rem 0;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        gap: 0.22rem 0.8rem;
+        align-items: start;
+        align-content: center;
+        padding: 1rem 0;
         border: 0;
+        border-top: 1px solid var(--rule-strong);
         background: transparent;
+    }
 
-        & + .start-row {
-            border-top: 1px solid var(--rule-strong);
-        }
+    .resource-icon {
+        grid-area: 1 / 1 / 3;
+        width: 23px;
+        height: 23px;
+        color: var(--link);
+    }
 
-        &:focus-visible {
-            outline: 2px solid var(--link);
-            outline-offset: 3px;
-        }
+    .start-title {
+        grid-area: 1 / 2;
+        color: var(--fg);
+        font: 610 1.17rem/1.25 var(--sans);
+        letter-spacing: -0.02em;
     }
 
     .start-desc {
+        grid-area: 2 / 2;
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.4;
         text-wrap: pretty;
     }
 
     .start-arrow {
-        grid-row: 1 / span 2;
+        grid-area: 1 / 3;
+        align-self: start;
+        font-size: 1.25rem;
+        line-height: 1;
     }
 
-    @media (min-width: 768px) {
-        .start-row {
-            grid-template-columns: 14rem 1fr auto;
-            min-height: 4.65rem;
-        }
+    @media (min-width: 900px) {
+        display: grid;
+        grid-template-columns: 1.52fr 1fr;
+        gap: clamp(2rem, 4.5vw, 4rem);
 
-        .start-desc {
-            grid-column: 2;
+        .start-here {
             margin: 0;
         }
 
-        .start-arrow {
-            grid-column: 3;
-            grid-row: 1;
+        .start-row:first-child {
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .start-row:last-child {
+            padding-bottom: 0;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .start-row {
+            gap: 0.2rem 0.65rem;
+            padding-block: 0.85rem;
+        }
+
+        .resource-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .start-desc {
+            font-size: 0.96rem;
         }
     }
 }
 
-/* Home page "Latest articles": compact entries without descriptions */
+/* Home page "Latest articles": a Mono label with the link to all articles on one rule, then compact entries
+   without descriptions; from 900px the topics move to a right-hand column */
 .home-latest {
     padding-top: 0 !important;
 }
 
 #content > main.container .home-latest {
-    h2:not(.h5) {
-        margin-top: 1.55rem;
-        padding-top: 0.9rem;
+    .latest-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin: 2.45rem 0 1.25rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid var(--control-border);
+
+        h2 {
+            margin: 0;
+            padding-top: 0.9rem;
+        }
+
+        a {
+            font-size: 1rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 575.98px) {
+            margin-top: 1.3rem;
+        }
     }
 
     .article-list {
         margin: 0;
     }
 
-    .article-entry:not(:first-child) {
+    .article-entry {
         padding: 0.85rem 0;
-    }
 
-    .article-entry:last-child {
-        padding-bottom: 0;
+        &:first-child {
+            padding: 0 0 1.05rem;
+        }
+
+        &:last-child {
+            padding-bottom: 0;
+        }
     }
 
     .article-entry .article-entry-title {
         margin-bottom: 0;
-
-        a {
-            text-wrap: pretty;
-        }
     }
 
-    .home-all {
-        margin-top: 1.25rem;
+    @media (min-width: 900px) {
+        .article-entry {
+            grid-template-columns: 7rem 1fr 15.25rem;
 
-        a {
-            font-weight: 600;
+            &:first-child:not(:last-child) {
+                padding-bottom: 1.35rem;
+            }
+
+            .article-entry-title {
+                grid-row: 1;
+                margin: 0;
+            }
+        }
+
+        .article-entry-meta .article-topics {
+            grid-column: 3;
+            justify-content: flex-end;
+            column-gap: 0.8rem;
         }
     }
 }
 
-/* Home page "Start here": the CRA guide and the standards tracker as index rows with one line of facts */
+/* Index rows: the home page resources and the follow-on-X card */
 .start-here {
     display: grid;
     gap: 0.75rem;
@@ -359,28 +546,11 @@ a:hover {
     color: var(--link);
     font-size: 1.25rem;
     transition: transform 0.15s ease-out;
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
 }
 
 hr {
     height: 2px;
     background-image: linear-gradient(to right, transparent, var(--hr) 20%, var(--hr) 80%, transparent);
-}
-
-/* Header portrait: a navy ring (light blue in dark mode), amber on the home page and on hover */
-#home-image {
-    border: 0;
-    box-shadow: 0 0 0 2px var(--accent), 0 10px 7px -10px rgba(0, 0, 0, 0.6);
-    transition: box-shadow 0.15s ease;
-}
-
-.home-link.is-home #home-image,
-.home-link:hover #home-image,
-.home-link:focus-visible #home-image {
-    box-shadow: 0 0 0 1px var(--signal), 0 10px 7px -10px rgba(0, 0, 0, 0.6);
 }
 
 /* Diagrams sit on a light panel in dark mode, so their edges and dark labels stay legible */
@@ -400,13 +570,14 @@ a {
 
 /* Callout (the callout shortcode): a highlighted note in running text, for example a call to action */
 #content > main.container .callout {
-    margin: 1.3rem 0;
-    padding: 0.875rem 1.125rem;
-    border-left: 4px solid var(--hr);
-    background: var(--rule);
+    margin: 1.6rem 0;
+    padding: 1.2rem 1.4rem;
+    border-left: 3px solid var(--signal);
+    border-radius: 0 5px 5px 0;
+    background: var(--surface);
 
     .callout-title {
-        margin: 0;
+        margin: 0 0 0.35rem;
         color: var(--accent);
         font-weight: 700;
     }
@@ -414,22 +585,53 @@ a {
     p:last-child {
         margin-bottom: 0;
     }
+
+    @media (max-width: 575.98px) {
+        padding: 0.9rem 1rem;
+    }
 }
 
-/* Minimal styling for Markdown tables */
+/* Markdown tables: full width, a panel-coloured header row over a steel rule, and clear row divisions */
+article table,
+.standards-page table.standards-table {
+    width: 100%;
+    margin: 1.1rem 0 1.6rem;
+    font-size: 1rem;
+    line-height: 1.5;
+
+    @media (max-width: 575.98px) {
+        font-size: 0.96rem;
+    }
+}
+
 article table {
     border-collapse: collapse;
-    margin-bottom: 1rem;
 
     th,
     td {
-        padding: 0.4rem 0.75rem 0.4rem 0;
+        padding: 0.65rem 0.6rem;
+        vertical-align: top;
         text-align: left;
-        border-bottom: 1px solid var(--rule);
+        border-color: var(--rule-strong);
+        border-bottom: 1px solid var(--rule-strong);
     }
 
-    th {
-        border-bottom: 2px solid var(--rule-strong);
+    thead th {
+        border-bottom: 2px solid var(--control-border);
+        background: var(--surface);
+        color: var(--fg);
+        font-weight: 650;
+    }
+
+    @media (max-width: 575.98px) {
+        th,
+        td {
+            padding: 0.55rem 0.25rem;
+        }
+
+        &.stack-table tbody tr {
+            padding: 0.85rem 0.5rem;
+        }
     }
 }
 
@@ -459,7 +661,6 @@ article table.stack-table {
         }
 
         tr {
-            padding: 0.75rem 0 0.5rem;
             border-bottom: 1px solid var(--rule);
         }
 
@@ -479,22 +680,92 @@ article table.stack-table {
     }
 }
 
-/* Toolbox article: long tool names and repository paths on narrow screens. */
+/* Toolbox article: tool names in Mono, counts right-aligned, long repository paths wrapping on narrow screens */
 article #common-toolkit ~ table td:nth-child(2),
 article #common-toolkit ~ ol {
     overflow-wrap: anywhere;
 }
 
 article #common-toolkit ~ table {
-    th, td {
-        vertical-align: top;
-        &:last-child { padding-right: 0; }
+    :is(th, td):last-child {
+        padding-right: 0.55rem;
     }
 
     @media (max-width: 575.98px) {
         font-size: 0.9375rem;
-        th, td { padding-right: 0.5rem; }
+
+        :is(th, td) {
+            padding: 0.55rem 0.25rem;
+        }
+
+        :is(th, td):last-child {
+            padding-right: 0.25rem;
+        }
+
+        thead th {
+            font-size: 0.85rem;
+        }
     }
+}
+
+article #toolkit-table + table {
+    tr > :first-child {
+        white-space: nowrap;
+    }
+
+    tr > :last-child {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    tr > td:first-child {
+        font: 400 #{"max(0.875rem, 0.9em)"}/1.6 var(--mono);
+        font-variant-numeric: tabular-nums;
+    }
+
+    tr > td:last-child {
+        font: 400 #{"max(0.875rem, 0.93em)"}/1.55 var(--mono);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+article #tools-per-framework ~ table {
+    tr > :first-child {
+        width: 25%;
+        min-width: 7.5rem;
+        overflow-wrap: normal;
+    }
+
+    tbody td:first-child {
+        font: 400 #{"max(0.875rem, 0.9em)"}/1.55 var(--mono);
+        letter-spacing: -0.022em;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Identifiers marked at build time (layouts/partials/technical-type.html): standard references, tool names in the
+   frameworks table and dates in tracker notes use Mono at the size of the surrounding text, at least 14px */
+.standard-id,
+.tool-name,
+.data-date {
+    font-family: var(--mono);
+    font-size: $id-size;
+    letter-spacing: -0.025em;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.standard-id {
+    text-wrap: nowrap;
+}
+
+article table .standard-id {
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+}
+
+.article-entry-title .standard-id {
+    font-weight: 600;
+    letter-spacing: -0.04em;
 }
 
 /* Labelled GitHub, LinkedIn, and email links in the masthead */
@@ -508,29 +779,24 @@ article #common-toolkit ~ table {
         gap: 0.4rem;
         min-height: 2rem;
         color: var(--muted);
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         text-decoration: none;
 
         &:hover {
-            color: var(--link);
+            color: var(--link-hover);
             text-decoration: underline;
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--link);
-            outline-offset: 2px;
         }
     }
 
     svg {
         flex: none;
         width: auto;
-        height: 1rem;
+        height: 0.94rem;
         fill: currentColor;
     }
 }
 
-/* Main menu: 16px semibold links (14.4px on phones); an amber bar under the current page, a navy one on hover */
+/* Main menu: 16px semibold links in the header text colour; a cream bar under the current page, a pale blue one on hover */
 #nav-links {
     display: flex;
     flex-wrap: wrap;
@@ -538,84 +804,65 @@ article #common-toolkit ~ table {
 
     a {
         border-radius: 0;
+        color: var(--fg);
         font-size: 1rem;
         font-weight: 600;
         text-decoration: none;
 
-        /* Hover: a navy bar (light blue in dark mode); the current page keeps its amber bar */
         &:hover {
+            color: var(--link-hover);
             text-decoration: none;
             box-shadow: inset 0 -3px 0 var(--accent);
         }
 
         &.active {
-            color: var(--fg);
+            color: var(--pad);
             text-decoration: none;
             box-shadow: inset 0 -3px 0 var(--signal);
         }
-
-        &:focus-visible {
-            outline: 2px solid var(--link);
-            outline-offset: 0;
-        }
     }
 
-    @media (max-width: 575.98px) {
-        a {
-            font-size: 0.9rem;
-        }
-    }
-
-    /* Forced colors drop the bar: underline the current page, as in the floating header */
+    /* Forced colors drop the bar: underline the current page */
     @media (forced-colors: active) {
         a:hover,
         a.active {
-            text-decoration: underline;
             text-decoration-thickness: 3px;
             text-underline-offset: 0.35em;
         }
     }
 }
 
-/* Reading typography: 16px body text in proportion to the header, a full line between paragraphs, tighter lists */
+/* Reading typography: Plex Sans at 17 to 18px, generous section breaks without rules, balanced titles */
 #content > main.container {
-    font-size: 1rem;
-    line-height: 1.65;
-
-    h1, h2, h3 {
-        font-family: inherit;
-        font-weight: 700;
-        letter-spacing: normal;
-    }
+    font-size: clamp(1.0625rem, 2vw, 1.125rem);
+    line-height: 1.64;
+    overflow-wrap: anywhere;
 
     p {
         margin-bottom: 1em;
     }
 
     h1 {
-        font-size: 1.625rem;
-        line-height: 1.2;
-        letter-spacing: -0.01em;
-
-        @media (max-width: 575.98px) {
-            font-size: 1.5rem;
-        }
+        font: 630 clamp(2rem, 4vw, 2.65rem)/1.13 var(--sans);
+        letter-spacing: -0.033em;
+        text-wrap: balance;
     }
 
-    h2:not(.h5) {
-        margin-top: 2.25rem;
-        margin-bottom: 0.75rem;
-        padding-top: 1rem;
-        border-top: 2px solid var(--rule);
-        font-size: 1.375rem;
-        line-height: 1.3;
+    h2:not(.h5, .toc-title, .article-entry-title) {
+        margin: 2.45rem 0 0.75rem;
+        padding: 0;
+        border: 0;
+        font: 605 clamp(1.55rem, 3vw, 1.8rem)/1.23 var(--sans);
+        letter-spacing: -0.025em;
+        text-wrap: pretty;
     }
 
-    h3 {
-        margin-top: 1.25rem;
+    h3:not(.article-entry-title) {
+        margin-top: 1.65rem;
         margin-bottom: 0.4rem;
-        font-size: 1.125rem;
-        line-height: 1.4;
+        font: 620 1.28rem/1.3 var(--sans);
+        letter-spacing: -0.014em;
+        text-wrap: pretty;
     }
 
     ul:not(.list-unstyled),
@@ -628,9 +875,15 @@ article #common-toolkit ~ table {
         margin-top: 0.35em;
     }
 
-    /* Contents list: quieter links, tighter rows */
+    :is(.page-lead, article) p {
+        text-wrap: pretty;
+    }
+
+    /* Contents list: quieter links with 24px targets, tighter rows */
     #TableOfContents {
         a {
+            display: inline-block;
+            min-height: 24px;
             text-decoration: none;
 
             &:hover {
@@ -639,7 +892,7 @@ article #common-toolkit ~ table {
         }
 
         li + li {
-            margin-top: 0.1em;
+            margin-top: 0.23em;
         }
     }
 
@@ -649,12 +902,12 @@ article #common-toolkit ~ table {
         align-items: baseline;
         justify-content: space-between;
         gap: 0.5rem;
-        font-size: 0.875rem;
+        font-size: 1rem;
     }
 
-    /* Articles page: date and category line, title, description clamped to two lines */
+    /* Article lists: date and topics, title, complete description. From 768px the date has its own column. */
     .article-entry {
-        padding: 1rem 0;
+        padding: 1.35rem 0;
         border-top: 1px solid var(--rule);
 
         &:first-child {
@@ -666,72 +919,108 @@ article #common-toolkit ~ table {
     .article-entry-meta {
         display: flex;
         flex-wrap: wrap;
-        align-items: baseline;
-        column-gap: 1rem;
+        align-items: center;
+        gap: 0.15rem 1rem;
         color: var(--muted);
         font-size: 0.875rem;
         font-variant-numeric: tabular-nums;
         line-height: 1.45;
+
+        time {
+            font: $date-font;
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 414px) {
+            column-gap: 0.8rem;
+        }
     }
 
     .article-entry .article-entry-title {
-        margin: 0.125rem 0 0.25rem;
+        margin: 0.28rem 0 0.38rem;
         padding: 0;
         border: 0;
-        font-size: 1.1875rem;
-        font-weight: 700;
-        line-height: 1.3;
+        font: 610 clamp(1.25rem, 2.5vw, 1.45rem)/1.24 var(--sans);
+        letter-spacing: -0.02em;
+        text-wrap: pretty;
 
         a {
+            color: var(--fg);
             text-decoration: none;
 
             &:hover,
             &:focus-visible {
+                color: var(--link);
                 text-decoration: underline;
             }
         }
     }
 
     .article-entry-desc {
-        display: -webkit-box;
+        display: block;
         margin: 0;
-        overflow: hidden;
-        font-size: 0.9375rem;
-        line-height: 1.55;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.5;
+        text-wrap: pretty;
     }
 
-    /* Phones: four lines, so the narrower column still shows most of each summary */
-    @media (max-width: 575.98px) {
+    @media (min-width: 768px) {
+        .article-entry {
+            display: grid;
+            grid-template-columns: 7rem 1fr;
+            column-gap: 1.15rem;
+            align-items: baseline;
+        }
+
+        .article-entry-meta {
+            display: contents;
+
+            time {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .article-topics {
+                grid-column: 2;
+                grid-row: 1;
+            }
+        }
+
+        .article-entry-title,
         .article-entry-desc {
-            -webkit-line-clamp: 4;
-            line-clamp: 4;
+            grid-column: 2;
         }
     }
 }
 
-/* Linked topics share the date's colour, with an underline even at rest. */
+/* Forced colors: menu and list titles keep an underline, since colour alone no longer marks them as links */
+@media (forced-colors: active) {
+    #nav-links a,
+    .article-entry-title a {
+        text-decoration: underline;
+    }
+}
+
+/* Linked topics: Mono labels in the link colour, with an underline even at rest and 24px targets */
 .article-topics {
     display: flex;
     flex-wrap: wrap;
     column-gap: 0.875rem;
 
     a {
-        color: var(--muted);
+        color: var(--link);
+        font-family: var(--mono);
+        font-size: 0.875rem;
+        font-weight: 400;
         line-height: 1.5rem;
+        letter-spacing: -0.016em;
         text-underline-offset: 0.2em;
 
-        &:hover,
-        &:focus-visible {
-            color: var(--link);
-        }
+    }
 
-        &:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 2px;
-        }
+    @media (max-width: 414px) {
+        column-gap: 0.7rem;
     }
 }
 
@@ -740,6 +1029,19 @@ article #common-toolkit ~ table {
         display: inline-flex;
         margin-left: 0.875rem;
     }
+}
+
+/* Dates in Mono with tabular figures; inside headings and paragraphs at the surrounding size */
+main time,
+.stage-key .stage-count {
+    font: $date-font;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.standards-page h3 time,
+main article p time,
+main .page-lead p time {
+    font-size: 0.9em;
 }
 
 /* Article date line; on phones the two dates stack without the separator */
@@ -761,53 +1063,89 @@ article #common-toolkit ~ table {
     }
 }
 
-/* Full masthead: identity and utility links above a content-aligned navigation row */
+/* Full masthead: a navy band with the portrait, the name and role, the social links and the steel blue fingerprint,
+   over a slightly lighter navigation bar. Both bands extend to the window edges behind the content-aligned frame.
+   The header has its own palette; the floating header shares it. */
+header.site-masthead,
+.floating-header {
+    --fg: #f6f8fb;
+    --muted: #cfdae9;
+    --card-muted: #e2e9f2;
+    --bg: #293547;
+    --rule: #445369;
+    --accent: #c9daef;
+    --signal: var(--pad);
+    --link: #d3e2f5;
+    --link-hover: #fff;
+}
+
 header.site-masthead {
     /* auto side margins keep Bootstrap's container centred, so the masthead lines up with the content below at every width */
-    margin: 2rem auto 1.75rem;
+    margin: 0 auto 2.25rem;
+    /* The navigation colour behind both bands, so the fractional edge between them never shows the page through */
+    background: var(--bg);
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax);
 
     .masthead-inner {
         margin-left: 0.5rem;
     }
 
+    .masthead-top,
+    .masthead-nav {
+        background: var(--bg);
+        box-shadow: 0 0 0 100vmax var(--bg);
+        clip-path: inset(0 -100vmax);
+    }
+
+    /* Portrait, name and role, social links and the fingerprint in their own grid cells, so nothing overlaps the mark.
+       The band takes the height of the logo group plus its padding. The two paddings differ so that the drawn space
+       above the group (portrait or name) equals the drawn space below it (portrait, social links or theme control);
+       scripts/site-style-release/header-gaps.mjs measures both. */
     .masthead-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.5rem;
+        --bg: #1d2635;
+        --band-pad-top: 1rem;
+        --band-pad-bottom: 1.05rem;
+        display: grid;
+        grid-template-columns: auto 19.8rem minmax(0, 1fr);
+        grid-template-rows: 1fr auto;
+        gap: 0.15rem 1.12rem;
+        align-content: center;
+        align-items: end;
+        padding-block: var(--band-pad-top) var(--band-pad-bottom);
+        isolation: isolate;
     }
 
     .masthead-identity {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        min-width: 0;
+        display: contents;
     }
 
     .home-link {
-        flex: none;
+        grid-column: 1;
+        grid-row: 1 / 3;
+        align-self: center;
+        border-radius: 50%;
     }
 
     #home-image {
         display: block;
-        width: 84px;
-        height: 84px;
+        width: 88px;
+        height: 88px;
+        border: 0;
         border-radius: 50%;
-        /* A 1px accent outline separates the photo from the page, notably the jacket on dark pages;
-           the home page, hover and focus rules above still switch it to amber */
-        box-shadow: 0 0 0 1px var(--accent);
+        box-shadow: 0 0 0 1.5px #a3b4c9;
     }
 
     .masthead-text {
+        grid-area: 1 / 2;
         min-width: 0;
+        overflow-wrap: anywhere;
     }
 
     .masthead-name {
-        margin: 0 0 0.35rem;
-        font-size: 1.625rem;
-        line-height: 1.2;
-        font-weight: 700;
-        letter-spacing: normal;
+        margin: 0 0 0.24rem;
+        font: 610 clamp(1.63rem, 3.8vw, 2.4rem)/1.12 var(--sans);
+        letter-spacing: -0.035em;
 
         a {
             color: var(--fg);
@@ -818,23 +1156,22 @@ header.site-masthead {
     .masthead-tagline {
         margin: 0;
         color: var(--muted);
-        font-size: 0.9375rem;
-        line-height: 1.45;
+        font-size: 1.04rem;
+        line-height: 1.35;
     }
 
-    /* Right-hand column: social links centred on the portrait. */
     .masthead-utility {
-        flex: none;
+        grid-area: 2 / 2;
         display: flex;
         flex-direction: column;
-        align-items: flex-end;
+        align-items: start;
         gap: 0.5rem;
     }
 
     #nav-social {
         left: 0;
         margin: 0;
-        gap: 0.75rem;
+        gap: 1.12rem;
     }
 
     .masthead-nav {
@@ -843,8 +1180,7 @@ header.site-masthead {
         align-items: center;
         justify-content: flex-end;
         gap: 0.25rem 1rem;
-        margin-top: 1rem;
-        border-bottom: 1px solid var(--rule-strong);
+        margin: 0;
 
         nav {
             margin-right: auto;
@@ -854,6 +1190,7 @@ header.site-masthead {
 
     .masthead-theme {
         flex: none;
+        --slider-step: 32px;
     }
 
     @media (min-width: 768px) {
@@ -864,36 +1201,81 @@ header.site-masthead {
 
     #nav-links {
         margin: 0;
-        gap: 0 1.5rem;
+        gap: 0 1.75rem;
         justify-content: flex-start;
 
         a {
             display: flex;
             align-items: center;
-            min-height: 44px;
+            min-height: 50px;
             padding: 0.65rem 0;
             line-height: 1.3;
         }
     }
 
-    a:focus-visible {
-        outline: 2px solid var(--link);
-        outline-offset: 3px;
+    @media (max-width: 899px) {
+        #nav-links {
+            gap: 0 1rem;
+        }
+    }
+
+    /* Social links and the theme control share a row, wrapping on the narrowest screens */
+    @media (max-width: 767.98px) {
+        .masthead-top {
+            grid-template-columns: auto minmax(0, 1.23fr) minmax(0, 1fr);
+            grid-template-rows: auto auto;
+            --band-pad-top: 0.65rem;
+            --band-pad-bottom: 0.8rem;
+            gap: 0.5rem 0.75rem;
+            align-items: center;
+
+            .home-link {
+                grid-row: 1;
+            }
+        }
+
+        #home-image {
+            width: 58px;
+            height: 58px;
+        }
+
+        .masthead-tagline {
+            font-size: 0.9rem;
+            line-height: 1.25;
+        }
+
+        .masthead-theme-compact {
+            --slider-step: 28px;
+        }
+
+        .masthead-utility {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .masthead-theme-wide {
+            display: none;
+        }
+
+        .masthead-nav nav {
+            flex-basis: 100%;
+        }
+
+        #nav-links {
+            justify-content: space-between;
+            gap: 0 0.4rem;
+
+            a {
+                min-height: 44px;
+            }
+        }
     }
 
     @media (max-width: 699.98px) {
-        .masthead-top {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 0.75rem;
-        }
-
-        /* Social links and the theme control share a row, wrapping on the narrowest screens */
         .masthead-utility {
-            flex-direction: row;
             flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
             gap: 0.5rem 1rem;
         }
 
@@ -902,121 +1284,107 @@ header.site-masthead {
         }
     }
 
-    @media (max-width: 767.98px) {
-        .masthead-theme-wide {
-            display: none;
-        }
-
-        .masthead-nav {
-            border-bottom: 0;
-
-            nav {
-                flex-basis: 100%;
-                border-bottom: 1px solid var(--rule-strong);
-            }
-        }
-    }
-
     @media (max-width: 575.98px) {
+        margin-bottom: 1.35rem;
+
         .masthead-inner {
             margin-left: 0;
         }
 
+        #nav-social a {
+            gap: 0.3rem;
+            font-size: 0.825rem;
+        }
+
+        #nav-links a {
+            font-size: 0.925rem;
+        }
+    }
+
+    @media (max-width: 374px) {
+        .masthead-top {
+            grid-template-columns: auto minmax(0, 1.45fr) minmax(0, 1fr);
+            gap: 0.6rem 0.5rem;
+        }
+
         #home-image {
-            width: 67px;
-            height: 67px;
+            width: 48px;
+            height: 48px;
         }
 
         .masthead-name {
-            font-size: 1.5rem;
+            font-size: 1.48rem;
+        }
+
+        .masthead-tagline {
+            font-size: 0.84rem;
+        }
+
+        .masthead-utility {
+            column-gap: 0.3rem;
+        }
+
+        #nav-social {
+            gap: 0.5rem;
+
+            a {
+                font-size: 0.775rem;
+            }
         }
 
         .masthead-theme-compact {
-            --slider-step: 32px;
+            --slider-step: 28px;
         }
+    }
 
-        .masthead-nav {
-            margin-top: 0.75rem;
-        }
-
+    @media (max-width: 360px) {
         #nav-links {
-            justify-content: space-between;
-            gap: 0 0.5rem;
+            gap: 0 0.25rem;
+
+            a {
+                font-size: 0.82rem;
+            }
         }
     }
 }
 
-/* Phones: less space above and below the masthead so articles start higher on the first screen */
-@media (max-width: 575.98px) {
-    header.container {
-        margin-top: 0.75rem !important;
-        margin-bottom: 0.75rem !important;
+/* The live fingerprint SVG as a steel blue mask on the navy band, decoration only. It keeps to the last grid column,
+   bleeding into the band's padding; on phones a smaller print sits top right beside the name and role.
+   The SVG supplies the dotted fade. */
+.masthead-top .masthead-fingerprint {
+    grid-area: 1 / 3 / 3 / 4;
+    align-self: stretch;
+    justify-self: end;
+    width: #{"min(100%, 19.25rem)"};
+    min-width: 0;
+    /* Fill the band: bleed through both paddings */
+    margin-block: calc(-1 * var(--band-pad-top)) calc(-1 * var(--band-pad-bottom));
+    pointer-events: none;
+    background: #6b87a7;
+    mask: url("/images/fingerprint-quiet.svg") right 52% / cover no-repeat;
+
+    @media (max-width: 767.98px) {
+        grid-row: 1;
+        width: #{"min(100%, 10rem)"};
+        /* Bleed into the top padding, leaving the full gap above the control row. */
+        margin-block: -2rem 0;
+        mask-position: right 35%;
     }
 }
 
-/* Fingerprint in the masthead, decoration only. From 768px it spans from the top strip to the navigation rule,
-   flush with the right edge of the content column; on phones a reduced print sits top right beside the name. */
-.masthead-inner {
-    position: relative;
-    isolation: isolate;
-
-    &::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        pointer-events: none;
-        top: -2rem;
-        right: 0;
-        width: 150px;
-        height: 84px;
-        background: var(--brand-ink-compact);
-        /* The ridges start at full strength on the left; the gradient eases out only the last dots
-           on the right, so the print ends at nothing on the content edge. */
-        mask: url("/images/fingerprint-quiet.svg") right 40% / cover no-repeat,
-            linear-gradient(to right, #000 92%, transparent);
-        mask-composite: intersect;
-
-        @media (max-width: 575.98px) {
-            top: -0.75rem;
-        }
-
-        /* Narrowest phones: a smaller print, so only its left edge reaches the name. */
-        @media (max-width: 359.98px) {
-            width: 120px;
-            height: 67px;
-        }
-
-        @media (min-width: 768px) {
-            inset: -2rem 0 1px auto;
-            width: 42.5%;
-            height: auto;
-            background: var(--brand-ink);
-            mask-position: right 52%, 0 0;
-        }
-
-        @media print, (forced-colors: active), (prefers-contrast: more) {
-            display: none;
-        }
+@media print, (forced-colors: active) {
+    .masthead-top .masthead-fingerprint {
+        display: none;
     }
-}
 
-/* Darker labels for the social links. */
-#nav-social {
-    --muted: var(--brand-label);
-}
-
-/* From 700px the social links are beside the name, on top of the print: one solid page-coloured block,
-   without a border, lies behind all three so the labels read on a clean surface. It ends on the Email line. */
-@media (min-width: 700px) {
-    #nav-social {
-        padding: 0 0.625rem;
-        border-radius: 0.5rem;
-        background: var(--bg);
+    header.site-masthead,
+    header.site-masthead :is(.masthead-top, .masthead-nav) {
+        box-shadow: none;
     }
 }
 
 /* Theme switch (partial theme-choices.html): Auto / Light / Dark pills, the current one bold with an accent border.
-   Used in the masthead and the footer. */
+   Used in the footer; the headers use the slider variant (theme-slider.scss). */
 .theme-choices {
     display: flex;
     flex-wrap: wrap;
@@ -1060,11 +1428,6 @@ header.site-masthead {
         &:focus:not(:focus-visible) {
             outline: none;
         }
-
-        &:focus-visible {
-            outline: 2px solid var(--link);
-            outline-offset: 2px;
-        }
     }
 
     svg {
@@ -1106,10 +1469,10 @@ header.site-masthead {
     }
 }
 
-/* CRA standards tracker: stage pills, summary row, and tables that stack on phones */
+/* CRA standards tracker: Mono references and stages, a summary row, and tables that stack on phones */
 .standards-page {
     .tracker-help {
-        padding: 0.75rem 1rem;
+        padding: 0.65rem 1rem;
         border: 1px solid var(--control-border);
 
         + .tracker-help {
@@ -1117,17 +1480,13 @@ header.site-masthead {
         }
 
         summary {
+            min-height: 28px;
             color: var(--link);
             font-weight: 600;
             cursor: pointer;
 
             &:hover {
                 text-decoration: underline;
-            }
-
-            &:focus-visible {
-                outline: 2px solid var(--link);
-                outline-offset: 3px;
             }
         }
 
@@ -1140,10 +1499,8 @@ header.site-masthead {
         display: inline-block;
         padding: 0 0.5rem;
         border: 1px solid currentColor;
-        border-radius: 999px;
-        font-size: 0.8125rem;
-        font-weight: 600;
-        line-height: 1.5;
+        border-radius: 3px;
+        font: 400 0.875rem/1.6 var(--mono);
         white-space: nowrap;
     }
 
@@ -1153,7 +1510,7 @@ header.site-masthead {
     .stage-published { color: var(--stage-published); }
     .stage-cited { color: var(--fg); }
 
-    /* Quieter than the stage pills: a filled grey label under the reference */
+    /* Quieter than the stage labels: a filled grey label under the reference */
     .oj-tag {
         display: inline-block;
         margin-top: 0.3rem;
@@ -1161,13 +1518,13 @@ header.site-masthead {
         border-radius: 0.25rem;
         background-color: var(--rule);
         color: var(--fg);
-        font-size: 0.75rem;
+        font-size: 0.875rem;
         font-weight: 600;
         line-height: 1.6;
         white-space: nowrap;
     }
 
-    /* Stage key: pill, count and meaning per row; on phones the meaning wraps under the pill */
+    /* Stage key: label, count and meaning per row; on phones the meaning wraps under the label */
     .stage-key {
         margin: 0 0 0.5rem;
         font-size: 0.9375rem;
@@ -1214,10 +1571,6 @@ header.site-masthead {
     }
 
     .standards-table {
-        width: 100%;
-        font-size: 0.9375rem;
-        line-height: 1.45;
-
         th, td {
             vertical-align: top;
         }
@@ -1232,15 +1585,23 @@ header.site-masthead {
             border-bottom-width: 1px;
             border-bottom-color: var(--rule-strong);
             font-weight: 600;
-            white-space: nowrap;
+            white-space: normal;
+
+            > a {
+                font: 600 0.93rem/1.6 var(--mono);
+                font-variant-numeric: tabular-nums;
+                letter-spacing: -0.028em;
+            }
         }
 
         td:last-child {
             width: 30%;
         }
 
+        /* Adoption targets, stage notes and the OJ tag at 14px */
         .small {
             margin-top: 0.15rem;
+            font-size: 0.875rem;
             font-weight: 400;
             white-space: normal;
         }
@@ -1253,16 +1614,6 @@ header.site-masthead {
     }
 
     @media (max-width: 575.98px) {
-        /* Adoption targets, stage notes and the OJ tag at 14px on phones */
-        .standards-table .small,
-        .oj-tag {
-            font-size: 0.875rem;
-        }
-
-        .oj-tag {
-            white-space: normal;
-        }
-
         .standards-table {
             thead {
                 position: absolute;
@@ -1289,13 +1640,8 @@ header.site-masthead {
         }
     }
 
-    /* Wider screens: 13px notes and OJ tags, a wider reference column, and adoption dates kept on one line */
+    /* From 576px: a wider reference column, and adoption dates kept on one line */
     @media (min-width: 576px) {
-        .standards-table .small,
-        .oj-tag {
-            font-size: 0.8125rem;
-        }
-
         .standards-table tbody th {
             width: 33%;
         }
@@ -1304,52 +1650,60 @@ header.site-masthead {
             white-space: nowrap;
         }
     }
+
+    /* Below 768px adoption dates and OJ tags may wrap again */
+    @media (max-width: 767.98px) {
+        .standards-table .small time,
+        .oj-tag {
+            white-space: normal;
+        }
+    }
 }
 
 /* Page title block: the page title is the largest heading, with room above it and an optional section label */
 .page-label {
     margin: 0 0 0.35rem;
     color: var(--label);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.3;
+}
+
+/* Small Mono labels: section labels, Latest articles, Contents and Read next */
+.page-label,
+#content > main.container .home-latest .latest-head h2,
+#content > main.container .toc-panel .toc-title,
+#content > main.container .read-next h2#read-next-title {
+    font: $label-font;
+    letter-spacing: 0.075em;
     text-transform: uppercase;
 }
 
 #content > main.container .page-head {
-    margin: 1.25rem 0 1.75rem;
+    margin: 0 0 1.65rem;
 
     h1 {
         margin: 0;
-        font-size: 2.125rem;
-        line-height: 1.2;
-        letter-spacing: -0.015em;
-        text-wrap: balance;
-
-        @media (max-width: 575.98px) {
-            font-size: 1.75rem;
-        }
     }
 
     .post-meta {
         display: block;
-        margin-top: 0.5rem;
+        margin-top: 1rem;
         font-size: 0.875rem;
+        line-height: 1.65;
+    }
+
+    @media (max-width: 575.98px) {
+        margin: 1.35rem 0;
+
+        .post-meta {
+            margin-top: 0.72rem;
+        }
     }
 }
 
-/* Opening paragraph in the larger lead style, as on the home and About pages */
+/* Opening paragraph in the larger lead style, as on the About page and articles */
 #content > main.container .page-lead > p:first-of-type {
-    font-size: 1.25rem;
-    line-height: 1.45;
-}
-
-/* Articles from 768px: 17px paragraphs and lists */
-@media (min-width: 768px) {
-    #content > main.container article.page-lead > :is(p:not(:first-of-type), ul, ol, dl) {
-        font-size: 1.0625rem;
-    }
+    font-size: clamp(1.2rem, 2.45vw, 1.35rem);
+    line-height: 1.5;
+    text-wrap: pretty;
 }
 
 /* About page portrait: floats beside the opening paragraph from 768px, centred above the text below that,
@@ -1364,31 +1718,54 @@ header.site-masthead {
         display: block;
         width: 100%;
         height: auto;
-        border-radius: 15%;
+        border-radius: 6px;
         outline: 1px solid var(--rule-strong);
     }
 
     @media (max-width: 767.98px) {
         float: none;
-        width: 220px;
+        width: 170px;
         max-width: 70%;
         margin: 0 auto 1.25rem;
     }
+
+    @media (max-width: 575.98px) {
+        width: 146px;
+    }
 }
 
-/* Optional contents panel (params.tocPanel): a bordered box, top-level entries in two columns on wider screens */
+/* Optional contents panel (params.tocPanel): a panel with a steel rule, top-level entries in two columns on wider
+   screens. On phones assets/js/toc-disclosure.js turns the title into a disclosure; without script the list stays open. */
 #content > main.container .toc-panel {
-    padding: 1rem 1.25rem 0.75rem;
-    border: 1px solid var(--rule-strong);
+    padding: 1.1rem 1.3rem;
+    border: 0;
+    border-left: 3px solid var(--signal);
+    background: var(--surface);
+    font-size: 1rem;
+    line-height: 1.52;
 
     h2.toc-title {
-        margin: 0 0 0.5rem;
+        margin: 0 0 0.65rem;
         padding: 0;
         border: 0;
-        color: var(--muted);
+        color: var(--fg);
         font-size: 0.8125rem;
         letter-spacing: 0.08em;
-        text-transform: uppercase;
+    }
+
+    summary {
+        color: var(--link);
+        cursor: pointer;
+
+        h2.toc-title {
+            display: inline;
+            margin: 0;
+            color: var(--link);
+        }
+    }
+
+    details[open] summary {
+        margin-bottom: 0.85rem;
     }
 
     #TableOfContents > ul {
@@ -1409,6 +1786,65 @@ header.site-masthead {
             padding-left: 0.9rem;
             list-style: none;
             font-size: 0.9375rem;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        padding: 0.8rem 1rem;
+
+        summary {
+            line-height: 1.65;
+        }
+    }
+}
+
+/* From 1000px the frame leaves about 190px beside the reading column. Pages with a Contents panel (long articles and
+   the tracker) move it there as a single-column outline that stays in view below the scroll header while the reader
+   moves through the text; the text column keeps its width and left edge. A panel taller than the window scrolls
+   on its own. Below 1000px the panel stays above the text. */
+@media (min-width: 1000px) {
+    #content > main.container > .pl-sm-2:has(> .toc-panel) {
+        display: grid;
+        grid-template-columns: 722px minmax(0, 1fr);
+        column-gap: 1.5rem;
+        align-items: start;
+        max-width: none;
+
+        > * {
+            grid-column: 1;
+            min-width: 0;
+        }
+
+        > .toc-panel {
+            grid-column: 2;
+            grid-row: 1 / span 20;
+            position: sticky;
+            top: 5rem;
+            max-height: calc(100vh - 6rem);
+            overflow-y: auto;
+            margin: 0.4rem 0 0;
+            padding: 0.85rem 0.9rem;
+            font-size: 0.9375rem;
+            line-height: 1.45;
+
+            #TableOfContents > ul {
+                column-count: 1;
+
+                /* Tracker groups: the count stays beside its link when the link wraps */
+                > li:has(> .text-muted) {
+                    display: flex;
+                    align-items: baseline;
+                    gap: 0.35em;
+
+                    > .text-muted {
+                        flex: none;
+                    }
+                }
+
+                ul {
+                    font-size: 0.875rem;
+                }
+            }
         }
     }
 }
@@ -1432,15 +1868,46 @@ header.site-masthead {
 }
 
 /* "Follow @handle for more" after articles and on the About and Contact pages (partials/follow-x.html).
-   The card itself is a .start-row; only the spacing and the X logo in its title are added here. */
+   The card is a .start-row with an outline and a steel left rule; the X logo sits in its title. */
 .follow-x {
     margin: 2.5rem 0 1rem;
 
-    .start-title svg {
-        width: auto;
-        height: 0.85em;
-        margin-right: 0.45rem;
-        vertical-align: -0.05em;
-        fill: currentColor;
+    .start-row {
+        align-items: center;
+        border: 1px solid var(--rule-strong);
+        border-left: 3px solid var(--signal);
+        border-radius: 0 5px 5px 0;
+        background: transparent;
+    }
+
+    .start-title {
+        font-size: 1.125rem;
+
+        svg {
+            width: auto;
+            height: 0.85em;
+            margin-right: 0.45rem;
+            vertical-align: -0.05em;
+            fill: currentColor;
+        }
+    }
+
+    .start-desc {
+        text-wrap: pretty;
+    }
+}
+
+/* Reduced motion: no transitions or animations anywhere */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .start-row:hover .start-arrow {
+        transform: none;
     }
 }

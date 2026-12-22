@@ -38,8 +38,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+    {{/* Browser chrome matches the navy masthead in both themes */}}
+    <meta name="theme-color" content="#1c2534" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c2534" media="(prefers-color-scheme: dark)">
     {{/* Theme controls: the Auto / Light / Dark groups in the masthead and the footer (partial theme-choices.html).
          Auto follows the system and is the default. Runs before the stylesheets so a saved choice applies without a
          flash. The groups start hidden and are shown here, so they never appear without JavaScript. */}}
@@ -116,6 +117,9 @@
     {{ $slider := resources.Get "sass/theme-slider.scss" | toCSS | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $slider.RelPermalink }}">
     {{ end }}
+
+    {{ $toc := resources.Get "js/toc-disclosure.js" | minify | fingerprint }}
+    <script src="{{ $toc.RelPermalink }}" defer></script>
 
     {{ template "_internal/google_analytics.html" . }}
     {{ partial "analytics.html" . }}

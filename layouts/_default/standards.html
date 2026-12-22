@@ -35,7 +35,7 @@
         <article>
             <details class="tracker-help">
                 <summary id="tracker-methodology">How to use this tracker</summary>
-                {{ .Content }}
+                {{ partial "technical-type.html" (dict "html" (string .Content)) | safeHTML }}
             </details>
 
             <details class="tracker-help">
@@ -71,19 +71,19 @@
                         <th scope="row">
                             <a href="{{ .url }}" target="_blank">{{ .ref }}</a>
                             {{ if eq .item "–" }}
-                            <span class="d-block text-muted small">No dedicated M/606 line</span>
+                            <span class="d-block text-muted small">No dedicated <span class="standard-id">M/606</span> line</span>
                             {{ else }}
-                            <span class="d-block text-muted small">M/606 {{ .item }}</span>
+                            <span class="d-block text-muted small"><span class="standard-id">M/606 {{ .item }}</span></span>
                             {{ $target := index $data.adoption_targets (.target | default $group.target) }}
                             {{ if not $target }}{{ errorf "data/cra_standards.yaml: %s has no valid adoption target" .ref }}{{ end }}
                             <span class="d-block text-muted small">Adoption target: <time datetime="{{ $target }}">{{ (time $target).Format "January 2, 2006" }}</time></span>
                             {{ end }}
                             {{ if and (isset . "oj") (not .oj) }}<span class="oj-tag">No OJ citation expected</span>{{ end }}
                         </th>
-                        <td>{{ .title }}</td>
+                        <td>{{ partial "technical-type.html" (dict "html" (htmlEscape .title) "scope" "all") | safeHTML }}</td>
                         <td>
                             <span class="stage stage-{{ .stage }}">{{ (index $data.stages .stage).label }}</span>
-                            {{ with .note }}<span class="d-block text-muted small">{{ . }}</span>{{ end }}
+                            {{ with .note }}<span class="d-block text-muted small">{{ partial "technical-type.html" (dict "html" (htmlEscape .) "scope" "all" "dates" true) | safeHTML }}</span>{{ end }}
                         </td>
                     </tr>
                     {{ end }}
@@ -96,7 +96,7 @@
             {{ range first 3 $data.changes }}
             <h3 class="h6 mt-3">Checked on <time datetime="{{ .date }}">{{ (time .date).Format "January 2, 2006" }}</time></h3>
             <ul>
-                {{ range .items }}<li>{{ . | markdownify }}</li>{{ end }}
+                {{ range .items }}<li>{{ partial "technical-type.html" (dict "html" (string (markdownify .)) "scope" "all") | safeHTML }}</li>{{ end }}
             </ul>
             {{ end }}
 

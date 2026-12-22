@@ -1,0 +1,63 @@
+{{- /* Build-time marks for the Mono data layer (custom.scss: .standard-id, .tool-name, .data-date). Returns the
+       given HTML with each match wrapped in a span; nothing runs in the browser.
+       Parameters (dict):
+         "html"   the HTML to mark (escape plain strings first)
+         "scope"  "all" marks all text; "blocks" (the default) only text in list items and table cells, the parts of
+                  an article body where references and tool lists sit apart from running prose
+         "dates"  true also marks dates such as "November 19, 2026" (tracker notes)
+       Only text between tags changes, never tag names or attribute values. Text inside code, pre, svg and time
+       is skipped: those already use Mono. In tables, a column whose header names "tools" (the Toolbox article's
+       frameworks table) also marks comma-separated tool lists, with a wrap point after each slash. */ -}}
+{{- $standard := `\b(?:(?:(?:(?:Fpr|pr)?EN(?: IEC)?|(?:ISO/)?IEC|ISO|ETSI (?:EN|TS)|IEEE) (?:\d{3} \d{3}|\d{3,5})(?:[./-]\d+)*[A-Z]?(?::\d{4})?(?:/(?:prAA|AMD\d+))?)|M/606(?: #\d+)?|ITU-T [A-Z]\.\d{3,4})\b` }}
+{{- $date := `\b(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:\d{1,2}, )?\d{4}\b` }}
+{{- $tools := `\b(?:[A-Za-z][A-Za-z0-9/-]*, )+(?:Burp Suite|[A-Za-z][A-Za-z0-9/-]*)\b` }}
+{{- $all := eq .scope "all" }}
+{{- $dates := .dates | default false }}
+{{- $parts := split .html "<" }}
+{{- $out := slice }}
+{{- $list := 0 }}{{ $cell := 0 }}{{ $skip := 0 }}{{ $head := 0 }}
+{{- $col := -1 }}{{ $toolCols := slice }}
+{{- range $i, $part := $parts }}
+    {{- $tag := "" }}
+    {{- $text := $part }}
+    {{- if $i }}
+        {{- with findRESubmatch `^([^>]*>)([\s\S]*)$` $part 1 }}
+            {{- $tag = index (index . 0) 1 }}
+            {{- $text = index (index . 0) 2 }}
+        {{- else }}
+            {{- $tag = "<" }}
+            {{- $text = $part }}
+        {{- end }}
+        {{- $name := lower (replaceRE `^/?([A-Za-z0-9]*)[\s\S]*$` "$1" $tag) }}
+        {{- $step := cond (hasPrefix $tag "/") -1 1 }}
+        {{- if hasSuffix $tag "/>" }}{{ $step = 0 }}{{ end }}
+        {{- if eq $name "li" }}{{ $list = add $list $step }}{{ end }}
+        {{- if in (slice "td" "th") $name }}
+            {{- $cell = add $cell $step }}
+            {{- if gt $step 0 }}{{ $col = add $col 1 }}{{ end }}
+        {{- end }}
+        {{- if in (slice "code" "pre" "svg" "time") $name }}{{ $skip = add $skip $step }}{{ end }}
+        {{- if eq $name "thead" }}{{ $head = add $head $step }}{{ end }}
+        {{- if eq $name "tr" }}{{ $col = -1 }}{{ end }}
+        {{- if and (eq $name "table") (gt $step 0) }}{{ $toolCols = slice }}{{ end }}
+        {{- $out = $out | append (printf "<%s" $tag) }}
+    {{- end }}
+    {{- if and (or $all (gt $list 0) (gt $cell 0)) (eq $skip 0) (strings.TrimSpace $text) }}
+        {{- if and (gt $head 0) (gt $cell 0) (findRE `(?i)\btools\b` $text 1) }}
+            {{- $toolCols = $toolCols | append $col }}
+        {{- end }}
+        {{- $text = replaceRE $standard `<span class="standard-id">$0</span>` $text }}
+        {{- if $dates }}{{ $text = replaceRE $date `<span class="data-date">$0</span>` $text }}{{ end }}
+        {{- if and (eq $head 0) (gt $cell 0) (in $toolCols $col) }}
+            {{- $text = replaceRE $tools `<span class="tool-name">$0</span>` $text }}
+            {{- /* A list stops before a final "and" (RE2 has no lookahead); a single word left over is not a list */}}
+            {{- $text = replaceRE `<span class="tool-name">([^<,]*), and</span>` "$1, and" $text }}
+            {{- $text = replace $text `, and</span>` `</span>, and` }}
+            {{- range findRESubmatch `<span class="tool-name">([^<]*/[^<]*)</span>` $text }}
+                {{- $text = replace $text (index . 0) (printf `<span class="tool-name">%s</span>` (replace (index . 1) "/" "/<wbr>")) }}
+            {{- end }}
+        {{- end }}
+    {{- end }}
+    {{- $out = $out | append $text }}
+{{- end }}
+{{- return delimit $out "" }}

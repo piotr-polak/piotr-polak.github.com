@@ -7,9 +7,8 @@
             {{ end }}
             {{ if gt $recent 0 }}
             <div class="pb-3">
-                <h2>Latest articles</h2>
+                <div class="latest-head"><h2>Latest articles</h2><a href="/post/">All articles <span aria-hidden="true">&rarr;</span></a></div>
                 {{ partial "article-entries.html" (dict "pages" (first $recent (where .Site.RegularPages "Type" "in" site.Params.mainSections)) "level" 3 "compact" true) }}
-                <p class="mb-0 home-all"><a href="/post/">All articles</a></p>
             </div>
             {{ end }}
 <!--

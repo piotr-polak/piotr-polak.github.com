@@ -10,12 +10,14 @@
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
                 {{ partial "article-topics.html" . }}
             </div>
+            {{- /* Standard references in titles and descriptions are set in Mono (partial technical-type.html) */}}
+            {{- $title := partial "technical-type.html" (dict "html" (htmlEscape .Title) "scope" "all") | safeHTML }}
             {{- if eq $level 3 }}
-            <h3 class="article-entry-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+            <h3 class="article-entry-title"><a href="{{ .Permalink }}">{{ $title }}</a></h3>
             {{- else }}
-            <h2 class="article-entry-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+            <h2 class="article-entry-title"><a href="{{ .Permalink }}">{{ $title }}</a></h2>
             {{- end }}
-            {{ if not $compact }}{{ with .Description }}<p class="article-entry-desc">{{ . }}</p>{{ end }}{{ end }}
+            {{ if not $compact }}{{ with .Description }}<p class="article-entry-desc">{{ partial "technical-type.html" (dict "html" (htmlEscape .) "scope" "all") | safeHTML }}</p>{{ end }}{{ end }}
         </li>
     {{ end }}
 </ul>
