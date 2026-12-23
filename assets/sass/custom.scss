@@ -57,6 +57,9 @@ $id-size: unquote("max(0.875rem, 0.925em)");
     --figure-pad: 0.75rem;
     --stage-enquiry: #e2c791;
     --stage-published: #99d1bd;
+    /* Contents current-section marker: cream inside a navy edge */
+    --toc-mark: var(--pad);
+    --toc-mark-edge: #1c2534;
 }
 
 :root {
@@ -75,6 +78,9 @@ $id-size: unquote("max(0.875rem, 0.925em)");
     --figure-pad: 0;
     --stage-enquiry: #674c1f;
     --stage-published: #265943;
+    /* Contents current-section marker: solid steel blue (cream would vanish on the pale panel) */
+    --toc-mark: var(--signal);
+    --toc-mark-edge: var(--signal);
     /* Roles derived from the palette above; they resolve per theme. */
     --hr: var(--signal);
     --accent: var(--link);
@@ -1827,6 +1833,53 @@ header.site-masthead {
 
         summary {
             line-height: 1.65;
+        }
+    }
+}
+
+/* Current section in the Contents (assets/js/toc-scrollspy.js): the entry stays in the link colour, emboldened, with
+   a short bar in the panel's left padding. In the light palette the bar is solid steel blue (4:1 on the panel); in the
+   dark palette it is a cream pad inside a navy edge like the focus stroke (--toc-mark, --toc-mark-edge).
+   The H2 above a current H3 gets only a thin steel line in the same place. The pad sits in space the panel already has,
+   so marking an entry moves nothing; focus styles are unchanged. */
+#content > main.container .toc-panel #TableOfContents {
+    li {
+        position: relative;
+    }
+
+    /* A thin text stroke instead of a heavier weight: semibold Plex is wider and would rewrap entries in the
+       194px outline */
+    a.toc-current {
+        -webkit-text-stroke: 0.035em currentColor;
+    }
+
+    a.toc-current::before,
+    a.toc-parent::before {
+        content: "";
+        position: absolute;
+        top: 0.22em;
+        left: -0.72rem;
+        width: 6px;
+        height: 1.05em;
+        border: 1px solid var(--toc-mark-edge);
+        border-radius: 1px;
+        background: var(--toc-mark);
+    }
+
+    a.toc-parent::before {
+        left: calc(-0.72rem + 2px);
+        width: 2px;
+        border: 0;
+        background: var(--signal);
+    }
+
+    /* Forced colors: the pad and the line in the system link colour */
+    @media (forced-colors: active) {
+        a.toc-current::before,
+        a.toc-parent::before {
+            forced-color-adjust: none;
+            border-color: LinkText;
+            background: LinkText;
         }
     }
 }

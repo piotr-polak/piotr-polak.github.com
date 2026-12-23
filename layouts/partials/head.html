@@ -120,6 +120,8 @@
 
     {{ $toc := resources.Get "js/toc-disclosure.js" | minify | fingerprint }}
     <script src="{{ $toc.RelPermalink }}" defer></script>
+    {{ $spy := resources.Get "js/toc-scrollspy.js" | minify | fingerprint }}
+    <script src="{{ $spy.RelPermalink }}" defer></script>
 
     {{ template "_internal/google_analytics.html" . }}
     {{ partial "analytics.html" . }}
