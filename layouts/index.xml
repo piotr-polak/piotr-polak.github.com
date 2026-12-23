@@ -33,9 +33,10 @@
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ .Site.Title }}{{ end }}</title>
+    {{- /* Home feed: every article in full, each opening with its one-line description so feed previews show it */}}
+    <title>{{ site.Params.author }}</title>
     <link>{{ .Permalink }}</link>
-    <description>Recent content {{ if ne .Title .Site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ .Site.Title }}</description>
+    <description>{{ site.Params.description }}</description>
     <generator>Hugo</generator>
     <language>{{ site.Language.LanguageCode }}</language>{{ with $authorEmail }}
     <managingEditor>{{.}}{{ with $authorName }} ({{ . }}){{ end }}</managingEditor>{{ end }}{{ with $authorEmail }}
@@ -52,7 +53,9 @@
       <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       {{- with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
       <guid>{{ .Permalink }}</guid>
-      <description>{{ replace .Content "href=\"#" (printf "href=\"%s#" .Permalink) | transform.XMLEscape | safeHTML }}</description>
+      {{- $body := replace .Content "href=\"#" (printf "href=\"%s#" .Permalink) }}
+      {{- with .Description }}{{ $body = printf "<p><em>%s</em></p>\n%s" (htmlEscape .) $body }}{{ end }}
+      <description>{{ $body | transform.XMLEscape | safeHTML }}</description>
     </item>
     {{- end }}
   </channel>
