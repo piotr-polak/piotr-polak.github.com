@@ -2,6 +2,7 @@
 title = "About Piotr Polak"
 author = ["Piotr"]
 date = 2025-09-16
+lastmod = 2026-12-24
 draft = false
 follow_x = true
 description = "Piotr Polak works on connected-product cybersecurity and CRA standardization. Articles, the CRA Standards Tracker, and talks and webinars on the CRA and product security."

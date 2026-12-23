@@ -1,0 +1,12 @@
+{{- /* Effective last-modified time of a page, for article:modified_time and the sitemap.
+       Normally .Lastmod (front matter lastmod, else the date); set lastmod in front matter when a page's content changes.
+       Pages built from data/cra_standards.yaml (layout "standards") change when the data does, so they use the
+       tracker's as_of date when it is later. */ -}}
+{{- $lastmod := .Lastmod }}
+{{- if eq .Layout "standards" }}
+    {{- with site.Data.cra_standards.as_of }}
+        {{- $asOf := time.AsTime . }}
+        {{- if $asOf.After $lastmod }}{{ $lastmod = $asOf }}{{ end }}
+    {{- end }}
+{{- end }}
+{{- return $lastmod -}}

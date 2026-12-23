@@ -2,7 +2,7 @@
 title = "Contact"
 author = ["Piotr"]
 date = 2025-09-16
-lastmod = 2026-12-20
+lastmod = 2026-12-24
 draft = false
 follow_x = true
 description = "Invite Piotr Polak to give a talk or webinar on the EU Cyber Resilience Act (CRA), product security and standards, or contact him by email or LinkedIn."
