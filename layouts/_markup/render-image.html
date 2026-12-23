@@ -1,0 +1,14 @@
+{{- /* Markdown images: width and height from the file (page resource or static/), so pages do not shift while
+       images load, and lazy loading. */ -}}
+{{- $src := .Destination }}
+{{- $width := "" }}{{ $height := "" }}
+{{- with .Page.Resources.Get $src }}
+    {{- if in (slice "image/jpeg" "image/png" "image/gif" "image/webp") .MediaType.Type }}{{ $width = .Width }}{{ $height = .Height }}{{ end }}
+{{- else }}
+    {{- $file := printf "static/%s" (strings.TrimPrefix "/" $src) }}
+    {{- if and (not (strings.Contains $src "://")) (fileExists $file) (not (strings.HasSuffix $src ".svg")) }}
+        {{- with imageConfig $file }}{{ $width = .Width }}{{ $height = .Height }}{{ end }}
+    {{- end }}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="lazy">
+{{- /**/ -}}
