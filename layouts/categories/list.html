@@ -11,7 +11,7 @@
     {{ else }}
     <div class="page-head"><h1>{{ .Title }}</h1></div>
     {{ .Content }}
-    {{ partial "article-entries.html" (dict "pages" .Pages.ByDate.Reverse) }}
+    {{ partial "article-entries.html" (dict "pages" .Pages.ByDate.Reverse "topic" .) }}
     {{ with .OutputFormats.Get "RSS" }}
     <p class="mb-0"><a href="{{ .RelPermalink }}">Subscribe to {{ $.LinkTitle }} via RSS</a></p>
     {{ end }}

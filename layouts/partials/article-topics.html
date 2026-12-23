@@ -1,5 +1,11 @@
-{{- /* Use the term pages so links follow Hugo's URLs and the AI series keeps its short label. */ -}}
-{{- with where (.GetTerms "categories") "LinkTitle" "not in" site.Params.archiveCategories }}
+{{- /* Use the term pages so links follow Hugo's URLs and the AI series keeps its short label.
+       Called with a page, or with dict "page" and "exclude" (a topic page whose own tag is left out, on that page's
+       article list). */ -}}
+{{- $page := . }}{{ $exclude := "" }}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $exclude = .exclude }}{{ end }}
+{{- $terms := where ($page.GetTerms "categories") "LinkTitle" "not in" site.Params.archiveCategories }}
+{{- with $exclude }}{{ $terms = where $terms "Permalink" "ne" .Permalink }}{{ end }}
+{{- with $terms }}
 <span class="article-topics">
     {{- range . }}
     <a href="{{ .RelPermalink }}" rel="tag">{{ .Params.pageLabel | default .LinkTitle }}</a>
