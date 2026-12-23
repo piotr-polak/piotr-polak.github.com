@@ -2059,3 +2059,267 @@ header.site-masthead {
         transform: none;
     }
 }
+
+/* Figures drawn in HTML (shortcodes bar-chart and cra-classes): site type and palette in both themes, no image panel */
+#content > main.container :is(.bar-chart, .class-tree) {
+    margin: 1.5rem 0 1.9rem;
+    padding: 1.15rem 1.25rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--surface);
+
+    figcaption {
+        margin-top: 0.85rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        line-height: 1.45;
+    }
+
+    @media (max-width: 575.98px) {
+        padding: 0.9rem 0.85rem 0.85rem;
+    }
+}
+
+#content > main.container .bar-chart {
+    .chart-title {
+        margin: 0;
+        color: var(--fg);
+        font: 610 1.17rem/1.3 var(--sans);
+        letter-spacing: -0.015em;
+    }
+
+    .chart-subtitle {
+        margin: 0.2rem 0 0.9rem;
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.4;
+    }
+
+    .chart-rows {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr) 2.2em;
+        gap: 0.32rem 0.7rem;
+        align-items: center;
+        margin: 0;
+    }
+
+    li {
+        display: contents;
+    }
+
+    .chart-label {
+        color: var(--fg);
+        font-size: 0.95rem;
+        text-align: right;
+    }
+
+    .chart-mono .chart-label {
+        font-family: var(--mono);
+        font-size: 0.9rem;
+    }
+
+    .chart-track {
+        display: block;
+        width: 100%;
+        height: 0.95rem;
+
+        rect {
+            fill: var(--signal);
+        }
+    }
+
+    .is-top .chart-track rect {
+        fill: var(--link);
+    }
+
+    .chart-value {
+        color: var(--fg);
+        font-size: 0.9rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .is-top :is(.chart-label, .chart-value) {
+        font-weight: 600;
+    }
+}
+
+/* Dark mode: the top bar in the cream marker colour, the others in the light steel blue */
+@mixin dark-chart {
+    .bar-chart .chart-track rect {
+        fill: #7f95b2;
+    }
+
+    .bar-chart .is-top .chart-track rect {
+        fill: var(--pad);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) #content > main.container {
+        @include dark-chart;
+    }
+}
+
+:root[data-theme="dark"] #content > main.container {
+    @include dark-chart;
+}
+
+/* CRA product classes: a root box over three branches joined by steel rules; stacked as an indented tree on phones */
+#content > main.container .class-tree {
+    .class-root,
+    .class-node {
+        display: inline-block;
+        padding: 0.4rem 0.75rem;
+        border: 1px solid var(--control-border);
+        border-radius: 4px;
+        background: var(--bg);
+        color: var(--fg);
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .class-root {
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        border-width: 2px;
+        border-color: var(--fg);
+    }
+
+    .class-note {
+        display: block;
+        margin-top: 0.3rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        line-height: 1.35;
+    }
+
+    .class-important > .class-node {
+        border-color: var(--link);
+        box-shadow: inset 0 -3px 0 var(--link);
+    }
+
+    .class-critical > .class-node {
+        border-color: var(--fg);
+        box-shadow: inset 0 -3px 0 var(--fg);
+    }
+
+    .class-sub {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        margin: 0.9rem 0 0;
+
+        /* Short rule from "Annex III" down to the two classes */
+        &::before {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            height: 0.6rem;
+            border-left: 1px solid var(--control-border);
+        }
+
+        .class-node {
+            padding: 0.2rem 0.6rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+    }
+
+    @media (min-width: 576px) {
+        .class-branches {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0 1rem;
+            margin: 1.4rem 0 0;
+            text-align: center;
+
+            > li {
+                position: relative;
+                padding-top: 1.1rem;
+
+                /* Rule from the branch up to the shared horizontal rule */
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 50%;
+                    height: 1.1rem;
+                    border-left: 1px solid var(--control-border);
+                }
+
+                /* The shared horizontal rule, from the first branch's centre to the last one's */
+                &::after {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: -0.5rem;
+                    right: -0.5rem;
+                    border-top: 1px solid var(--control-border);
+                }
+
+                &:first-child::after {
+                    left: 50%;
+                }
+
+                &:last-child::after {
+                    right: 50%;
+                }
+            }
+        }
+
+        .class-root {
+            position: relative;
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                height: calc(1.4rem + 2px);
+                border-left: 1px solid var(--control-border);
+            }
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .class-root {
+            margin: 0;
+        }
+
+        .class-branches {
+            margin: 0.4rem 0 0 0.9rem;
+            padding-left: 0.9rem;
+            border-left: 1px solid var(--control-border);
+
+            > li {
+                position: relative;
+                padding-top: 0.75rem;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 1.85rem;
+                    left: -0.9rem;
+                    width: 0.75rem;
+                    border-top: 1px solid var(--control-border);
+                }
+            }
+        }
+
+        .class-sub {
+            justify-content: flex-start;
+            margin-left: 0.9rem;
+
+            &::before {
+                left: -0.5rem;
+                bottom: 50%;
+                height: 1.3rem;
+            }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{{- /* Horizontal bar chart drawn in HTML from data/charts/<name>.yaml, so it follows the site's type, palette and theme
+       and reflows on phones. Each row is a list item ("nmap 17"); the bars are stretched SVG rectangles, so no inline
+       styles are needed. The largest value gets the accent colour.
+       Usage: {{< bar-chart data="ai_toolkit_common_tools" >}} */ -}}
+{{- $name := .Get "data" }}
+{{- $chart := index site.Data.charts $name }}
+{{- if not $chart }}{{ errorf "bar-chart: data/charts/%s.yaml not found (%s)" $name .Position }}{{ end }}
+{{- $max := 0 }}
+{{- range $chart.rows }}{{ if gt (index . 1) $max }}{{ $max = index . 1 }}{{ end }}{{ end }}
+<figure class="bar-chart" id="chart-{{ $name | urlize }}">
+    <p class="chart-title">{{ $chart.title }}</p>
+    {{- with $chart.subtitle }}<p class="chart-subtitle">{{ . }}</p>{{ end }}
+    <ol class="chart-rows list-unstyled{{ if $chart.mono }} chart-mono{{ end }}" aria-label="{{ $chart.title }}">
+        {{- range $chart.rows }}
+        {{- $value := index . 1 }}
+        <li{{ if eq $value $max }} class="is-top"{{ end }}>
+            <span class="chart-label">{{ index . 0 }}</span>
+            <svg class="chart-track" viewBox="0 0 {{ $max }} 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="{{ $value }}" height="1"/></svg>
+            <span class="chart-value">{{ $value }}</span>
+        </li>
+        {{- end }}
+    </ol>
+    {{- with $chart.source }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

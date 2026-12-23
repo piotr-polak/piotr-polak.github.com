@@ -1,0 +1,26 @@
+{{- /* CRA product classes as a small tree in HTML: products in scope, then the default category, important products
+       (Class I and Class II, Annex III) and critical products (Annex IV). Drawn with CSS in the site palette, so it
+       follows the theme; from 576px the branches sit side by side, on phones they stack as an indented list.
+       Usage: {{< cra-classes >}} */ -}}
+<figure class="class-tree" aria-labelledby="class-tree-caption">
+    <div class="class-root">Products with digital elements in scope</div>
+    <ul class="class-branches list-unstyled">
+        <li class="class-default">
+            <span class="class-node">Default category</span>
+            <span class="class-note">Not listed in Annex III or IV</span>
+        </li>
+        <li class="class-important">
+            <span class="class-node">Important products</span>
+            <span class="class-note">Annex III</span>
+            <ul class="class-sub list-unstyled">
+                <li><span class="class-node">Class I</span></li>
+                <li><span class="class-node">Class II</span></li>
+            </ul>
+        </li>
+        <li class="class-critical">
+            <span class="class-node">Critical products</span>
+            <span class="class-note">Annex IV</span>
+        </li>
+    </ul>
+    <figcaption id="class-tree-caption">CRA products fall into the default category, important products (Class I or Class II), or critical products.</figcaption>
+</figure>

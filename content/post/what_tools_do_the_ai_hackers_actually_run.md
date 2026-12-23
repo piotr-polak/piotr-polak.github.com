@@ -13,7 +13,7 @@ Over a couple of weeks I cloned about twenty framework repositories, not countin
 
 Strip away the branding and the frameworks carry much the same equipment. The chart shows the tools that the most frameworks install or declare (the [full table](#toolkit-table), with a short description of each tool, is in the appendix):
 
-{{< figure src="/images/ai_toolkit_common_tools.png" link="/images/ai_toolkit_common_tools.png" alt="The most common tools in AI pentest frameworks: nmap appears in 17 of the frameworks reviewed, sqlmap in 13, nuclei, nikto and hydra in 12 each, katana and ffuf in 11 each, subfinder and gobuster in 10 each, and httpx in 9." >}}
+{{< bar-chart data="ai_toolkit_common_tools" >}}
 
 None of this is new. Every tool on that list is older than the frameworks that use it. The AI frameworks did not invent a new way to attack; they put an agent in charge of the workflow your pentest team already runs.
 

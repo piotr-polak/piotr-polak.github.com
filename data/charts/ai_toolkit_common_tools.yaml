@@ -1,0 +1,18 @@
+# Chart in "What Comes in an AI Hacker's Toolbox?" (bar-chart shortcode).
+# Same data as ~/Projects/AIs/scripts/toolbox-chart/common-toolkit.mjs and the toolkit table in the article's appendix.
+title: The most common tools in AI pentest frameworks
+subtitle: Number of frameworks that install or declare each tool (about 20 reviewed)
+label: Frameworks
+mono: true          # labels are tool names, set in Plex Mono
+source: "Source: Dockerfiles, tool configurations and skills in the reviewed repositories, December 2026."
+rows:
+  - [nmap, 17]
+  - [sqlmap, 13]
+  - [nuclei, 12]
+  - [nikto, 12]
+  - [hydra, 12]
+  - [katana, 11]
+  - [ffuf, 11]
+  - [subfinder, 10]
+  - [gobuster, 10]
+  - [httpx, 9]

@@ -47,7 +47,7 @@ The "core functionality" of the product determines the product classification. M
 
 Annex III of the CRA lists the "important products" in two classes, Class I and Class II, and Annex IV lists the "critical products". The class decides which [conformity assessment](#conformity-assessment) routes are available; every product in scope must meet the same essential cybersecurity requirements.
 
-{{< figure src="/images/cra_product_classes.png" alt="CRA products fall into the default category, important products (Class I or Class II), or critical products." >}}
+{{< cra-classes >}}
 
 
 ### Important and critical product categories {#product-categories}
