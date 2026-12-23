@@ -9,7 +9,9 @@
                         {{ $photo = printf "/%s" (strings.TrimPrefix "/" .) }}
                     {{ end }}
                 {{ end }}
-                <a href="/" class="home-link{{ if .IsHome }} is-home{{ end }}" aria-label="Home">
+                {{- /* The name beside it links to the same page, so the photo link is left out of the tab order and
+                       hidden from assistive technology: one stop, one announcement */}}
+                <a href="/" class="home-link{{ if .IsHome }} is-home{{ end }}" tabindex="-1" aria-hidden="true">
                     <img id="home-image" src="{{ $photo }}" alt="{{ .Site.Params.author }}" width="84" height="84">
                 </a>
                 {{ end }}
