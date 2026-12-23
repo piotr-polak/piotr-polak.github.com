@@ -1,7 +1,7 @@
 {{- /* Past talks and webinars from data/talks.yaml, newest first.
        Usage: {{< talks >}} */ -}}
 {{- with site.Data.talks }}
-<ul class="talk-list">
+<ul class="talk-list list-unstyled">
     {{- range sort . "date" "desc" }}
     {{- $date := time.AsTime .date }}
     {{- $link := "" }}

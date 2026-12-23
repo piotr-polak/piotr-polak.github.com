@@ -639,6 +639,8 @@ a {
 
     .talk-meta {
         color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.45;
     }
 
     @media (max-width: 575.98px) {
@@ -1139,6 +1141,18 @@ header.site-masthead,
     --signal: var(--pad);
     --link: #d3e2f5;
     --link-hover: #fff;
+}
+
+/* Dark mode: the page background (#1c2534) is almost the band's navy, so the identity band goes darker there to stay
+   a visible band above the navigation bar */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) header.site-masthead .masthead-top {
+        --bg: #121a26;
+    }
+}
+
+:root[data-theme="dark"] header.site-masthead .masthead-top {
+    --bg: #121a26;
 }
 
 header.site-masthead {
