@@ -1208,17 +1208,7 @@ header.site-masthead {
         gap: 1.12rem;
     }
 
-    .masthead-theme-compact {
-        flex: none;
-    }
-
-    @media (min-width: 768px) {
-        .masthead-theme-compact {
-            display: none;
-        }
-    }
-
-    /* Social links and the theme control share a row, wrapping on the narrowest screens */
+    /* Phones: the social links on their own row under the name (the theme control is in the footer there) */
     @media (max-width: 767.98px) {
         .masthead-top {
             flex-direction: column;
@@ -1240,11 +1230,6 @@ header.site-masthead {
             font-size: 0.9rem;
             line-height: 1.25;
             text-wrap: balance;
-        }
-
-        .masthead-theme-compact {
-            --slider-step: 44px;
-            margin-left: auto;
         }
 
         .masthead-utility {
@@ -1471,10 +1456,15 @@ header.site-masthead {
     }
 }
 
-/* Footer placement: centred above the copyright line */
+/* Footer placement: centred above the copyright line. Phones only: from 768px the slider in the navigation row is
+   the one theme control. */
 #theme-switch {
     justify-content: center;
     margin-bottom: 0.5rem;
+
+    @media (min-width: 768px) {
+        display: none;
+    }
 
     /* --card-muted at rest keeps 4.5:1 on the grey fill; the pressed pill adds an inset accent ring */
     button {
