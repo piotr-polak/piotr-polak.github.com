@@ -1081,8 +1081,8 @@ main .page-lead p time {
     }
 }
 
-/* Full masthead: a navy band with the portrait, the name and role, the social links and the steel blue fingerprint,
-   over a slightly lighter navigation bar. Both bands extend to the window edges behind the content-aligned frame.
+/* Full masthead: a navy identity band over a slightly lighter navigation bar.
+   Both bands extend to the window edges behind the content-aligned frame.
    The header has its own palette; the floating header shares it. */
 header.site-masthead,
 .floating-header {
@@ -1112,32 +1112,24 @@ header.site-masthead {
         clip-path: inset(0 -100vmax);
     }
 
-    /* Portrait, name and role, social links and the fingerprint in their own grid cells, so nothing overlaps the mark.
-       The band takes the height of the logo group plus its padding. The two paddings differ so that the drawn space
-       above the group (portrait or name) equals the drawn space below it (portrait, social links or theme control);
-       scripts/site-style-release/header-gaps.mjs measures both. */
     .masthead-top {
         --bg: #1d2635;
-        --band-pad-top: 1rem;
-        --band-pad-bottom: 1.05rem;
-        display: grid;
-        grid-template-columns: auto 19.8rem minmax(0, 1fr);
-        grid-template-rows: 1fr auto;
-        gap: 0.15rem 1.12rem;
-        align-content: center;
-        align-items: end;
-        padding-block: var(--band-pad-top) var(--band-pad-bottom);
-        isolation: isolate;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.12rem;
+        padding-block: 0.875rem;
     }
 
     .masthead-identity {
-        display: contents;
+        display: flex;
+        align-items: center;
+        gap: inherit;
+        min-width: 0;
     }
 
     .home-link {
-        grid-column: 1;
-        grid-row: 1 / 3;
-        align-self: center;
+        flex: none;
         border-radius: 50%;
     }
 
@@ -1151,7 +1143,6 @@ header.site-masthead {
     }
 
     .masthead-text {
-        grid-area: 1 / 2;
         min-width: 0;
         overflow-wrap: anywhere;
     }
@@ -1175,10 +1166,9 @@ header.site-masthead {
     }
 
     .masthead-utility {
-        grid-area: 2 / 2;
         display: flex;
-        flex-direction: column;
-        align-items: start;
+        align-items: center;
+        justify-content: space-between;
         gap: 0.5rem;
     }
 
@@ -1201,16 +1191,14 @@ header.site-masthead {
     /* Social links and the theme control share a row, wrapping on the narrowest screens */
     @media (max-width: 767.98px) {
         .masthead-top {
-            grid-template-columns: auto minmax(0, 1.23fr) minmax(0, 1fr);
-            grid-template-rows: auto auto;
-            --band-pad-top: 0.65rem;
-            --band-pad-bottom: 0.8rem;
-            gap: 0.5rem 0.75rem;
-            align-items: center;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.25rem;
+            padding-block: 0.625rem;
+        }
 
-            .home-link {
-                grid-row: 1;
-            }
+        .masthead-identity {
+            gap: 0.75rem;
         }
 
         #home-image {
@@ -1221,35 +1209,29 @@ header.site-masthead {
         .masthead-tagline {
             font-size: 0.9rem;
             line-height: 1.25;
+            text-wrap: balance;
         }
 
         .masthead-theme-compact {
-            --slider-step: 28px;
-            /* Clear the fingerprint watermark around the switch */
-            box-shadow: 0 0 0 6px var(--bg);
+            --slider-step: 44px;
+            margin-left: auto;
         }
 
-        .masthead-utility {
-            grid-column: 1 / -1;
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-        }
-    }
-
-    @media (max-width: 699.98px) {
         .masthead-utility {
             flex-wrap: wrap;
-            gap: 0.5rem 1rem;
         }
 
-        .masthead-theme-compact {
-            margin-left: auto;
+        #nav-social a {
+            min-height: 44px;
         }
     }
 
     @media (max-width: 575.98px) {
         margin-bottom: 1.35rem;
+
+        #nav-social {
+            gap: 0.75rem;
+        }
 
         #nav-social a {
             gap: 0.3rem;
@@ -1257,10 +1239,9 @@ header.site-masthead {
         }
     }
 
-    @media (max-width: 374px) {
-        .masthead-top {
-            grid-template-columns: auto minmax(0, 1.45fr) minmax(0, 1fr);
-            gap: 0.6rem 0.5rem;
+    @media (max-width: 379.98px) {
+        .masthead-identity {
+            gap: 0.5rem;
         }
 
         #home-image {
@@ -1287,9 +1268,25 @@ header.site-masthead {
                 font-size: 0.775rem;
             }
         }
+    }
 
-        .masthead-theme-compact {
-            --slider-step: 28px;
+    /* Keep all six targets on one line and retain the link names for screen readers. */
+    @media (max-width: 359.98px) {
+        #nav-social {
+            gap: 0.25rem;
+
+            a {
+                justify-content: center;
+                min-width: 44px;
+            }
+
+            span {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+            }
         }
     }
 }
@@ -1382,40 +1379,7 @@ header.site-masthead {
     }
 }
 
-/* Crop the whorl vertically within the spare grid column. Leave room for
-   the last navigation link below the band as well as the text beside it. */
-.masthead-top .masthead-fingerprint {
-    grid-area: 1 / 3 / 3 / 4;
-    align-self: stretch;
-    justify-self: end;
-    width: calc(100% - 8px);
-    min-width: 0;
-    margin-block: calc(-1 * var(--band-pad-top)) calc(-1 * var(--band-pad-bottom));
-    pointer-events: none;
-    /* The SVG moved 35/221 of its width, or 16.95% of this column at
-       107% zoom. Move its mask with it, allowing for the edge inset. */
-    --fade-start: calc(16.95% - 5px);
-    background: url("/images/fingerprint-new.svg") -17px 44% / 107% auto no-repeat;
-    mask-image: linear-gradient(to right, transparent var(--fade-start), black calc(var(--fade-start) + 28%));
-
-    @media (max-width: 767.98px) {
-        /* The same zoomed-in crop as on desktop, over the full band height: twice the column width, the core about
-           a fifth of the way in, cropped by the band at the top and bottom. At its widest the last ridge ends
-           2.2/221 of the drawing's width inside its right edge; 98% (1 - 2 x 2.2/221 over the 100% overhang) puts
-           it on the frame edge and the 4px keep it inside. The theme switch sits on top with a navy margin. */
-        grid-row: 1 / 3;
-        width: calc(100% - 12px);
-        background-size: 200% auto;
-        background-position: calc(98% - 4px) 41%;
-        mask-image: linear-gradient(to right, transparent, black 22%);
-    }
-}
-
 @media print, (forced-colors: active) {
-    .masthead-top .masthead-fingerprint {
-        display: none;
-    }
-
     header.site-masthead,
     header.site-masthead :is(.masthead-top, .masthead-nav) {
         box-shadow: none;
