@@ -84,17 +84,28 @@ async def run_case(browser, width, theme):
         logs["summaries"]=await p.locator(".article-entry-desc").evaluate_all("els=>els.map(e=>[e.clientHeight,e.scrollHeight,getComputedStyle(e).webkitLineClamp])")
         await p.evaluate("scrollTo(0,0)")
         await p.wait_for_timeout(180)
-        switch=p.locator("header [data-theme-slider]:visible [aria-pressed=true]")
-        await switch.focus()
-        logs["motion"]=await p.locator("header [data-theme-slider]:visible").evaluate("el=>getComputedStyle(el,'::before').transitionDuration")
-        for keypress in ["ArrowRight","End","ArrowLeft","Home"]:
-            await p.keyboard.press(keypress)
-            logs[keypress]=await p.evaluate("""()=>[document.activeElement.dataset.themeChoice,...[...document.querySelectorAll('[data-theme-group]')].map(e=>[...e.querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.themeChoice).join()),getComputedStyle(document.body).backgroundColor]""")
-            if keypress=="Home": await shot("slider")
-        await p.keyboard.press("End")
+        state="""()=>[document.activeElement.dataset.themeChoice,...[...document.querySelectorAll('[data-theme-group]')].map(e=>[...e.querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.themeChoice).join()),getComputedStyle(document.body).backgroundColor]"""
+        if await p.locator("header [data-theme-slider]:visible").count():
+            # From 768px: the slider in the navigation row, driven by the keyboard
+            switch=p.locator("header [data-theme-slider]:visible [aria-pressed=true]")
+            await switch.focus()
+            logs["motion"]=await p.locator("header [data-theme-slider]:visible").evaluate("el=>getComputedStyle(el,'::before').transitionDuration")
+            for keypress in ["ArrowRight","End","ArrowLeft","Home"]:
+                await p.keyboard.press(keypress)
+                logs[keypress]=await p.evaluate(state)
+                if keypress=="Home": await shot("slider")
+            await p.keyboard.press("End")
+            auto='header [data-theme-choice=auto]:visible'
+        else:
+            # Phones: the footer group is the only theme control
+            logs["control"]="footer"
+            await click("#theme-switch [data-theme-choice=dark]")
+            logs["End"]=await p.evaluate(state)
+            await shot("slider")
+            auto="#theme-switch [data-theme-choice=auto]"
         await p.reload()
         logs["saved"]=await p.evaluate("document.documentElement.dataset.theme")
-        await p.locator('header [data-theme-choice=auto]:visible').click()
+        await p.locator(auto).click()
         if engine=="chromium":
             for page,selector,label in [("overview","article figure","classes"),("profiles","article table","stack"),("about","h2:last-of-type","talk"),("guide","main h2:last-of-type","reading"),("missing","main h2:first-of-type","recovery")]:
                 await navigate(p,routes[page])

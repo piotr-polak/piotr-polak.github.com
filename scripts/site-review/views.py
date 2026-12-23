@@ -26,7 +26,9 @@ async def context(browser, width, theme, reduce=False):
     ctx = await browser.new_context(viewport={"width": width, "height": sizes[width]},
         device_scale_factor=1, has_touch=width == 390, is_mobile=width == 390 and browser.browser_type.name == "chromium",
         color_scheme=theme, reduced_motion="reduce" if reduce else "no-preference",
-        extra_http_headers={"DNT":"1"}, service_workers="block")
+        extra_http_headers={"DNT":"1"}, service_workers="block",
+        # The site's CSP forbids inline scripts, which also blocks injecting axe; csp-check.py checks the policy itself
+        bypass_csp=True)
     async def block(route):
         if route.request.url.startswith(root + "/") and route.request.method == "GET" and "umami" not in route.request.url:
             await route.continue_()

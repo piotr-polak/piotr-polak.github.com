@@ -57,7 +57,7 @@ async def main():
                         const c=getComputedStyle(n),key=c.color+'|'+bg;
                         checks[key] ||= [n.tagName,n.className,n.innerText.slice(0,32)];
                     }
-                    return {checks,figures:[...document.querySelectorAll("figure")].map(f=>[f.innerText,f.querySelector("img").getBoundingClientRect().toJSON(),!!f.querySelector("a")]),
+                    return {checks,figures:[...document.querySelectorAll("figure")].map(f=>[f.innerText,f.querySelector("img")?.getBoundingClientRect().toJSON(),!!f.querySelector("a")]),
                      nav:[...document.querySelectorAll('link[rel=alternate]')].map(a=>a.href),
                      stamp:document.querySelector('meta[property="article:modified_time"]')?.content,
                      slider:getComputedStyle(document.querySelector('header [data-theme-slider]'),'::before').transitionDuration};
