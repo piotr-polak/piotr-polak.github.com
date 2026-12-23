@@ -1,0 +1,10 @@
+# Past talks and webinars, newest first. Rendered by the talks shortcode on the About and Contact pages.
+# Fields: date (YYYY-MM-DD), title, kind (Talk, Webinar, Panel...), host (organiser), audience (optional),
+# page (site path of a post about it, optional), url (external page, optional).
+# List only events that took place; leave out anything not yet confirmed.
+- date: 2026-02-03
+  title: "CRA: The Manufacturer's Perspective"
+  kind: Webinar
+  host: The Lighting Industry Association
+  audience: Association members
+  page: /post/cra_webinar

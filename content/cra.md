@@ -28,7 +28,7 @@ Harmonized standards give a presumption of conformity once they are cited in the
 
 These articles walk through the regulation from the manufacturer's perspective:
 
--   [Cyber Resilience Act: an Overview]({{< relref "post/cra_overview" >}}) -
+-   [Cyber Resilience Act: An Overview]({{< relref "post/cra_overview" >}}) -
     scope, product classes, timeline, and obligations
 -   [Cyber Resilience Act: Reporting Obligations]({{< relref "post/cra_reporting_obligations" >}}) -
     what counts as an actively exploited vulnerability or severe incident, and how and when to report

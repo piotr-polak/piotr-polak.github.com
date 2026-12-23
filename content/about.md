@@ -4,14 +4,14 @@ author = ["Piotr"]
 date = 2025-09-16
 draft = false
 follow_x = true
-description = "Piotr Polak helps manufacturers of connected products turn cybersecurity regulation into secure products, defensible compliance evidence, and workable engineering processes."
+description = "Piotr Polak works on connected-product cybersecurity and CRA standardization. Articles, the CRA Standards Tracker, and talks and webinars on the CRA and product security."
 +++
 
 {{< figure src="/images/piotr-polak-portrait.jpg" alt="Piotr Polak" class="about-portrait" width="600" height="600" >}}
 
-I help manufacturers turn product-security requirements into practical engineering decisions and evidence for conformity assessment.
+I work where product security meets regulation: connected products, their cybersecurity requirements and the standards that support them.
 
-My work spans more than twenty years across Philips, NXP and Signify, combining connected-product engineering, security architecture and standards development. Today, I focus on the EU Cyber Resilience Act (CRA) and the standards manufacturers will use to demonstrate conformity.
+My work spans more than 20 years across Philips, NXP and Signify, combining connected-product engineering, security architecture and standards development. Today, I focus on the EU Cyber Resilience Act (CRA) and the standards manufacturers will use to demonstrate conformity.
 
 I bring an engineering perspective to regulation: what a requirement means for a product, how to address it through design and processes, and what evidence is needed to show that it has been met.
 
@@ -28,6 +28,10 @@ I work on security architecture, cybersecurity risk assessments and the technica
 ### Talks and webinars
 
 I explain how product, security and compliance teams put regulatory requirements into practice, from assessing risks to documenting design decisions.
+
+Past talks and webinars:
+
+{{< talks >}}
 
 {{< callout title="Planning an event or webinar?" >}}
 I give talks and webinars on the CRA, product security and standards. [Email me](mailto:contact@piotrpolak.com) with the topic, audience and date, or connect on [LinkedIn](https://linkedin.com/in/piotrpolak).

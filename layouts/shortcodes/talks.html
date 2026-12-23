@@ -1,0 +1,17 @@
+{{- /* Past talks and webinars from data/talks.yaml, newest first.
+       Usage: {{< talks >}} */ -}}
+{{- with site.Data.talks }}
+<ul class="talk-list">
+    {{- range sort . "date" "desc" }}
+    {{- $date := time.AsTime .date }}
+    {{- $link := "" }}
+    {{- with .page }}{{ with site.GetPage . }}{{ $link = .RelPermalink }}{{ end }}{{ end }}
+    {{- with .url }}{{ if not $link }}{{ $link = . }}{{ end }}{{ end }}
+    <li>
+        <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "January 2, 2006" }}</time>
+        <span class="talk-title">{{ with $link }}<a href="{{ . }}">{{ end }}{{ .title }}{{ if $link }}</a>{{ end }}</span>
+        <span class="talk-meta">{{ .kind }}{{ with .host }} for {{ . }}{{ end }}{{ with .audience }} ({{ . | lower }}){{ end }}</span>
+    </li>
+    {{- end }}
+</ul>
+{{- end }}

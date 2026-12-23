@@ -43,4 +43,4 @@ when published, it is likely to become the benchmark for CRA process readiness a
 To follow the other CRA standards, including vulnerability handling (EN 40000-1-3) and the product-specific standards, see the [CRA Standards Tracker]({{< relref "cra-standards" >}}).
 
 For background on the regulation itself, see the [Cyber Resilience Act guide]({{< relref "cra" >}})
-and [Cyber Resilience Act: an Overview]({{< relref "post/cra_overview" >}}).
+and [Cyber Resilience Act: An Overview]({{< relref "post/cra_overview" >}}).

@@ -27,4 +27,4 @@ The draft addresses several interpretation questions, including:
 Use the [published guidance](<https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation>) rather than the consultation draft: it sets out the Commission's interpretation of scope (including remote data processing and free and open-source software), substantial modifications, support periods, reporting obligations, and risk assessment. It is not binding and does not replace the regulation.
 The [Commission's initiative page](<https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16959-Draft-Commission-guidance-on-the-Cyber-Resilience-Act_en>) still holds the consultation draft and the submitted feedback.
 
-For background, see [Cyber Resilience Act: an Overview]({{< relref "post/cra_overview" >}}).
+For background, see [Cyber Resilience Act: An Overview]({{< relref "post/cra_overview" >}}).

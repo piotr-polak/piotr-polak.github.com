@@ -1,5 +1,5 @@
 +++
-title = "Cyber Resilience Act: an Overview"
+title = "Cyber Resilience Act: An Overview"
 author = ["Piotr Polak"]
 date = 2025-09-07
 lastmod = 2026-11-11
