@@ -302,9 +302,9 @@ a:hover {
     }
 }
 
-/* Home page resource index: the CRA guide, the tracker and the AI series as icon rows between fine rules.
-   From 900px it sits beside the introduction. Scoped to .home-intro, since the 404 page also uses .start-row. */
-.home-intro {
+/* Resource index (partial resource-links.html): the CRA guide, the tracker and the AI series as icon rows between
+   fine rules, on the home page and the 404 page. On the home page it sits beside the introduction from 900px. */
+:is(.home-intro, .resource-index) {
     .start-here {
         gap: 0;
         margin: 1.5rem 0 0;
@@ -351,6 +351,24 @@ a:hover {
         line-height: 1;
     }
 
+    @media (max-width: 575.98px) {
+        .start-row {
+            gap: 0.2rem 0.65rem;
+            padding-block: 0.85rem;
+        }
+
+        .resource-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .start-desc {
+            font-size: 0.96rem;
+        }
+    }
+}
+
+.home-intro {
     @media (min-width: 900px) {
         display: grid;
         grid-template-columns: 1.52fr 1fr;
@@ -369,26 +387,10 @@ a:hover {
             padding-bottom: 0;
         }
     }
-
-    @media (max-width: 575.98px) {
-        .start-row {
-            gap: 0.2rem 0.65rem;
-            padding-block: 0.85rem;
-        }
-
-        .resource-icon {
-            width: 20px;
-            height: 20px;
-        }
-
-        .start-desc {
-            font-size: 0.96rem;
-        }
-    }
 }
 
-/* Home page "Latest articles": a Mono label with the link to all articles on one rule, then entries with the
-   description in full on phones and clamped to two lines from 768px; from 900px the topics move to a right-hand column */
+/* "Latest articles" on the home and 404 pages: a Mono label with the link to all articles on one rule, then the same
+   entries as every other article list (date and topics, title, full description) */
 .home-latest {
     padding-top: 0 !important;
 }
@@ -423,53 +425,23 @@ a:hover {
         margin: 0;
     }
 
-    .article-entry {
-        padding: 0.85rem 0;
-
-        &:first-child {
-            padding: 0 0 1.05rem;
-        }
-
-        &:last-child {
-            padding-bottom: 0;
-        }
+    .article-entry:last-child {
+        padding-bottom: 0;
     }
 
-    .article-entry .article-entry-title {
-        margin-bottom: 0;
+    /* The home list spans the wide frame; titles and descriptions keep a reading measure */
+    :is(.article-entry-title, .article-entry-desc) {
+        max-width: 44rem;
     }
 
-    .article-entry-desc {
-        margin-top: 0.38rem;
-
-        @media (min-width: 768px) {
-            display: -webkit-box;
-            overflow: hidden;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 2;
-            line-clamp: 2;
-        }
+    /* 404 page: the index rows sit directly under their label's rule */
+    .start-here {
+        margin-top: 0;
     }
 
-    @media (min-width: 900px) {
-        .article-entry {
-            grid-template-columns: 7rem 1fr 15.25rem;
-
-            &:first-child:not(:last-child) {
-                padding-bottom: 1.35rem;
-            }
-
-            .article-entry-title {
-                grid-row: 1;
-                margin: 0;
-            }
-        }
-
-        .article-entry-meta .article-topics {
-            grid-column: 3;
-            justify-content: flex-end;
-            column-gap: 0.8rem;
-        }
+    .start-row:first-child {
+        padding-top: 0.25rem;
+        border-top: 0;
     }
 }
 

@@ -9,26 +9,13 @@
         </div>
         <p><a href="/">Go to the homepage</a>{{ with site.GetPage "/post" }} or <a href="{{ .RelPermalink }}">browse all articles</a>{{ end }}.</p>
 
-        <h2>Looking for CRA guidance?</h2>
-        <div class="start-here">
-            {{ with site.GetPage "/cra" }}
-            <a class="start-row" href="{{ .RelPermalink }}">
-                <span class="start-title">CRA guide</span>
-                <span class="start-desc">Start with the Cyber Resilience Act: requirements, key dates, and practical guidance.</span>
-                <span class="start-arrow" aria-hidden="true">→</span>
-            </a>
-            {{ end }}
-            {{ with site.GetPage "/cra-standards" }}
-            <a class="start-row" href="{{ .RelPermalink }}">
-                <span class="start-title">CRA Standards Tracker</span>
-                <span class="start-desc">Check the progress of harmonized standards, from draft to Official Journal citation.</span>
-                <span class="start-arrow" aria-hidden="true">→</span>
-            </a>
-            {{ end }}
+        {{- /* Same index rows and article list as the home page */}}
+        <div class="home-latest resource-index">
+            <div class="latest-head"><h2>Start here</h2></div>
+            {{ partial "resource-links.html" . }}
+            <div class="latest-head"><h2>Latest articles</h2>{{ with site.GetPage "/post" }}<a href="{{ .RelPermalink }}">All articles <span aria-hidden="true">&rarr;</span></a>{{ end }}</div>
+            {{ partial "article-entries.html" (dict "pages" (first 3 (where site.RegularPages "Type" "in" site.Params.mainSections)) "level" 3) }}
         </div>
-
-        <h2>Latest articles</h2>
-        {{ partial "article-entries.html" (dict "pages" (first 3 (where site.RegularPages "Type" "in" site.Params.mainSections)) "level" 3) }}
 
         {{ with site.GetPage "/contact" }}
         <p class="text-muted"><a href="{{ .RelPermalink }}">Report a broken link</a> and include the page address so I can fix it.</p>
