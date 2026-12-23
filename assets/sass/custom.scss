@@ -186,9 +186,15 @@ body > footer {
     margin-top: 3.5rem;
     padding-bottom: 2.5rem;
 
-    /* Copyright and RSS line */
+    /* Copyright and RSS line; the feed link gets a 24px-high target */
     > small {
         font-size: 0.875rem;
+
+        a {
+            display: inline-block;
+            min-height: 24px;
+            padding-block: 3px;
+        }
     }
 
     .footer-rule-frame {
