@@ -798,11 +798,6 @@ article table .standard-id {
     overflow-wrap: anywhere;
 }
 
-.article-entry-title .standard-id {
-    font-weight: 600;
-    letter-spacing: -0.04em;
-}
-
 /* Labelled GitHub, LinkedIn, and email links in the masthead */
 #nav-social {
     display: flex;
@@ -1072,12 +1067,6 @@ main time,
 .stage-key .stage-count {
     font: $date-font;
     font-variant-numeric: lining-nums tabular-nums;
-}
-
-.standards-page h3 time,
-main article p time,
-main .page-lead p time {
-    font-size: 0.9em;
 }
 
 /* Article date line; on phones the two dates stack without the separator */
@@ -2312,4 +2301,17 @@ header.site-masthead {
             }
         }
     }
+}
+
+/* Headings and dates inside sentences stay in Plex Sans: standard numbers, tool names and dates in a heading, and the
+   dates marked in tracker notes, take the surrounding face with tabular figures. Mono stays for meta lines, labels,
+   topics, table ID cells and standard numbers in body text. Placed last so it wins over "main time". */
+:is(h1, h2, h3, h4, h5, h6) :is(.standard-id, .tool-name, .data-date, time),
+main :is(article, .page-lead) :is(p, li) time,
+.data-date {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    font-variant-numeric: lining-nums tabular-nums;
 }
