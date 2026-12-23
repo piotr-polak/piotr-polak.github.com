@@ -14,19 +14,28 @@ $font-size-base: 0.95rem;
 @import "../../themes/devise/node_modules/bootstrap/scss/functions";
 @import "../../themes/devise/node_modules/bootstrap/scss/variables";
 @import "../../themes/devise/node_modules/bootstrap/scss/mixins";
-@import "../../themes/devise/node_modules/bootstrap/scss/root";
 @import "../../themes/devise/node_modules/bootstrap/scss/reboot";
 @import "../../themes/devise/node_modules/bootstrap/scss/type";
 @import "../../themes/devise/node_modules/bootstrap/scss/images";
 @import "../../themes/devise/node_modules/bootstrap/scss/code";
 @import "../../themes/devise/node_modules/bootstrap/scss/grid";
-@import "../../themes/devise/node_modules/bootstrap/scss/badge";
-@import "../../themes/devise/node_modules/bootstrap/scss/utilities/borders";
-@import "../../themes/devise/node_modules/bootstrap/scss/utilities/display";
 @import "../../themes/devise/node_modules/bootstrap/scss/utilities/screenreaders";
-@import "../../themes/devise/node_modules/bootstrap/scss/utilities/spacing";
-@import "../../themes/devise/node_modules/bootstrap/scss/utilities/text";
 @import "../../themes/devise/node_modules/bootstrap/scss/print";
+
+// Utility classes the templates use, instead of Bootstrap's full display, spacing, text and border utilities
+// (about 30 KB). Same values as Bootstrap 4. If a template starts using another utility, add it here.
+.d-block { display: block !important; }
+.text-center { text-align: center !important; }
+.text-muted { color: $text-muted !important; }
+.mx-auto { margin-right: auto !important; margin-left: auto !important; }
+.mb-0 { margin-bottom: 0 !important; }
+.mt-3 { margin-top: $spacer !important; }
+.mb-4 { margin-bottom: $spacer * 1.5 !important; }
+.pt-2 { padding-top: $spacer * 0.5 !important; }
+.pb-3 { padding-bottom: $spacer !important; }
+@include media-breakpoint-up(sm) {
+  .pl-sm-2 { padding-left: $spacer * 0.5 !important; }
+}
 
 // Inline code in articles keeps the body colour (Bootstrap's pink is 3.51:1 on paper); the typeface marks it
 article code {
