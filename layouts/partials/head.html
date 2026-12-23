@@ -31,7 +31,7 @@
     <meta property="og:image:width" content="{{ .Width }}">
     <meta property="og:image:height" content="{{ .Height }}">
     {{ end }}
-    {{ if eq .Kind "404" }}<meta name="robots" content="noindex">{{ end }}
+    {{ if or (eq .Kind "404") .Params.noindex }}<meta name="robots" content="noindex">{{ end }}
     {{ if and (not .IsHome) (not .Date.IsZero) }}
     {{ $published := .Date.Format "2006-01-02T15:04:05Z07:00" }}
     {{ $modified := (partial "lastmod.html" .).Format "2006-01-02T15:04:05Z07:00" }}
