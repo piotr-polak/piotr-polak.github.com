@@ -1,13 +1,15 @@
-{{- /* "Follow @handle for more" card after an article, in the site's "Start here" card style (.start-row).
+{{- /* "Follow @handle for more" after an article, on the callout panel: the X logo in the link colour, the handle in
+       Plex Mono inside an underlined link title, a muted line below and an arrow. The whole row is the link.
        Set params.x_handle in hugo.toml; empty hides it. Shown on posts and on pages with follow_x = true. */}}
 {{- with site.Params.x_handle }}
 <aside class="follow-x" aria-label="Follow on X">
-    <a class="start-row" href="https://x.com/{{ . }}" rel="me noopener" data-umami-event="follow-x">
-        <span class="start-title">
+    <a class="follow-x-link" href="https://x.com/{{ . }}" rel="me noopener" data-umami-event="follow-x">
+        <span class="follow-x-icon">
             {{- (resources.Get "icons/x.svg").Content | strings.TrimSpace | safeHTML -}}
-            Follow @{{ . }} for more</span>
-        <span class="start-desc">Updates on CRA standards and product security, on X.</span>
-        <span class="start-arrow" aria-hidden="true">→</span>
+        </span>
+        <span class="follow-x-title">Follow <span class="follow-x-handle">@{{ . }}</span> for more</span>
+        <span class="follow-x-desc">Updates on CRA standards and product security, on X.</span>
+        <span class="follow-x-arrow" aria-hidden="true">→</span>
     </a>
 </aside>
 {{- end }}

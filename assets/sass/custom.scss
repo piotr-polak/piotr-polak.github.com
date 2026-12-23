@@ -297,7 +297,7 @@ a:hover {
 }
 
 /* Home page resource index: the CRA guide, the tracker and the AI series as icon rows between fine rules.
-   From 900px it sits beside the introduction. Scoped to .home-intro, since the follow-on-X card also uses .start-row. */
+   From 900px it sits beside the introduction. Scoped to .home-intro, since the 404 page also uses .start-row. */
 .home-intro {
     .start-here {
         gap: 0;
@@ -467,7 +467,7 @@ a:hover {
     }
 }
 
-/* Index rows: the home page resources and the follow-on-X card */
+/* Index rows: the home page resources and the 404 page links */
 .start-here {
     display: grid;
     gap: 0.75rem;
@@ -1899,32 +1899,99 @@ header.site-masthead {
 }
 
 /* "Follow @handle for more" after articles and on the About and Contact pages (partials/follow-x.html).
-   The card is a .start-row with an outline and a steel left rule; the X logo sits in its title. */
+   The callout's panel and steel left rule; the X logo in the link colour like the home index icons, an underlined
+   link title with the handle in Plex Mono, a muted line and the index arrow. The whole row is one link. */
 .follow-x {
     margin: 2.5rem 0 1rem;
+}
 
-    .start-row {
-        align-items: center;
-        border: 1px solid var(--rule-strong);
-        border-left: 3px solid var(--signal);
-        border-radius: 0 5px 5px 0;
-        background: transparent;
+.follow-x-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.22rem 0.8rem;
+    align-items: center;
+    padding: 1rem 1.1rem 1rem 1.2rem;
+    border-left: 3px solid var(--signal);
+    border-radius: 0 5px 5px 0;
+    background: var(--surface);
+    color: var(--fg);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--fg);
+        text-decoration: none;
     }
 
-    .start-title {
-        font-size: 1.125rem;
+    &:hover .follow-x-title {
+        color: var(--link-hover);
+        text-decoration-thickness: 0.11em;
+    }
 
+    &:hover .follow-x-arrow {
+        transform: translateX(3px);
+    }
+
+    @media (max-width: 575.98px) {
+        gap: 0.2rem 0.65rem;
+        padding: 0.85rem 0.9rem 0.85rem 1rem;
+    }
+}
+
+.follow-x-icon {
+    grid-area: 1 / 1 / 3;
+    align-self: start;
+    display: flex;
+    margin-top: 0.15rem;
+    color: var(--link);
+
+    svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+    }
+
+    @media (max-width: 575.98px) {
         svg {
-            width: auto;
-            height: 0.85em;
-            margin-right: 0.45rem;
-            vertical-align: -0.05em;
-            fill: currentColor;
+            width: 20px;
+            height: 20px;
         }
     }
+}
 
-    .start-desc {
-        text-wrap: pretty;
+.follow-x-title {
+    grid-area: 1 / 2;
+    color: var(--link);
+    font: 610 1.125rem/1.3 var(--sans);
+    letter-spacing: -0.01em;
+    text-decoration: underline;
+    text-decoration-thickness: 0.065em;
+    text-underline-offset: 0.17em;
+}
+
+.follow-x-handle {
+    font: 600 0.92em/1 var(--mono);
+    letter-spacing: -0.02em;
+}
+
+.follow-x-desc {
+    grid-area: 2 / 2;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.follow-x-arrow {
+    grid-area: 1 / 3 / 3;
+    color: var(--link);
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform 0.15s ease-out;
+}
+
+@media print {
+    .follow-x-link {
+        background: none;
     }
 }
 
@@ -1938,7 +2005,8 @@ header.site-masthead {
         scroll-behavior: auto !important;
     }
 
-    .start-row:hover .start-arrow {
+    .start-row:hover .start-arrow,
+    .follow-x-link:hover .follow-x-arrow {
         transform: none;
     }
 }
