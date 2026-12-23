@@ -5,12 +5,12 @@ date = 2025-09-16
 lastmod = 2026-12-24
 draft = false
 follow_x = true
-description = "Piotr Polak works on connected-product cybersecurity and CRA standardization. Articles, the CRA Standards Tracker, and talks and webinars on the CRA and product security."
+description = "Piotr Polak helps manufacturers of connected products turn cybersecurity regulation into secure products, defensible compliance evidence, and workable engineering processes."
 +++
 
 {{< figure src="/images/piotr-polak-portrait.jpg" alt="Piotr Polak" class="about-portrait" width="600" height="600" >}}
 
-I work where product security meets regulation: connected products, their cybersecurity requirements and the standards that support them.
+I help manufacturers turn product-security requirements into practical engineering decisions and evidence for conformity assessment.
 
 My work spans more than 20 years across Philips, NXP and Signify, combining connected-product engineering, security architecture and standards development. Today, I focus on the EU Cyber Resilience Act (CRA) and the standards manufacturers will use to demonstrate conformity.
 
