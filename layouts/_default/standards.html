@@ -24,7 +24,7 @@
             <nav id="TableOfContents" aria-labelledby="toc-title">
                 <ul>
                     {{ range $data.groups }}
-                    <li><a href="#{{ .id }}">{{ .title }}</a> <span class="text-muted">({{ len .standards }})</span></li>
+                    <li><a href="#{{ .id }}">{{ .title }}</a> <span class="toc-count text-muted">({{ len .standards }})</span></li>
                     {{ end }}
                     <li><a href="#recent-changes">Recent changes</a></li>
                     <li><a href="#sources">Sources</a></li>

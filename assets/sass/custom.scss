@@ -1889,14 +1889,16 @@ header.site-masthead {
             #TableOfContents > ul {
                 column-count: 1;
 
-                /* Tracker groups: the count stays beside its link when the link wraps */
-                > li:has(> .text-muted) {
-                    display: flex;
+                /* Tracker groups: names in one column, counts right-aligned in a second, also when a name wraps */
+                > li:has(> .toc-count) {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) auto;
+                    column-gap: 0.5rem;
                     align-items: baseline;
-                    gap: 0.35em;
 
-                    > .text-muted {
-                        flex: none;
+                    > .toc-count {
+                        text-align: right;
+                        font-variant-numeric: tabular-nums;
                     }
                 }
 
