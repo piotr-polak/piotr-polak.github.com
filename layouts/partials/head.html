@@ -1,6 +1,13 @@
 <head>
+    {{/* Page titles: "<page> | Piotr Polak", without the tagline and without repeating the name; the home page keeps
+         the full site title. Share titles are the bare page title. */}}
     {{ $title := .Site.Title }}
-    {{ if not .IsHome }}{{ $title = printf "%s | %s" .Title .Site.Title }}{{ end }}
+    {{ $shareTitle := .Site.Title }}
+    {{ if not .IsHome }}
+        {{ $title = printf "%s | %s" .Title site.Params.author }}
+        {{ if strings.Contains .Title site.Params.author }}{{ $title = .Title }}{{ end }}
+        {{ $shareTitle = .Title }}
+    {{ end }}
     {{ $description := .Site.Params.description }}
     {{ with .Description }}{{ $description = . }}{{ end }}
     {{/* Front matter images = ["/images/x.png"] replaces the generated share card */}}
@@ -14,8 +21,8 @@
     <meta name="description" content="{{ $description }}">
     {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
     <link rel="canonical" href="{{ .Permalink }}">
-    <meta property="og:site_name" content="{{ .Site.Title }}">
-    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:site_name" content="{{ site.Params.author }}">
+    <meta property="og:title" content="{{ $shareTitle }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
     <meta property="og:url" content="{{ .Permalink }}">
@@ -32,7 +39,7 @@
     <meta property="article:modified_time" content="{{ $modified }}">
     {{ end }}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:title" content="{{ $shareTitle }}">
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $image }}">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">

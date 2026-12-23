@@ -38,7 +38,7 @@ These articles walk through the regulation from the manufacturer's perspective:
     the consultation on the draft guidance, and the guidance the Commission published on July 27, 2026
 -   [RED Delegated Act: Repeal Takes Effect in December 2027]({{< relref "post/red_da_repealed" >}}) -
     the adopted repeal and the transition from the RED DA to the CRA
--   [Webinar | CRA: The Manufacturer's Perspective]({{< relref "post/cra_webinar" >}}) -
+-   [CRA: The Manufacturer's Perspective (Webinar)]({{< relref "post/cra_webinar" >}}) -
     an archived event page for the session held on February 3, 2026
 
 Spotted an error or something out of date in this guide?

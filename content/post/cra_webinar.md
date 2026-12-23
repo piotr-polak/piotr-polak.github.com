@@ -1,5 +1,5 @@
 +++
-title = "Webinar | CRA: The Manufacturer's Perspective"
+title = "CRA: The Manufacturer's Perspective (Webinar)"
 author = ["Piotr Polak"]
 date = 2026-01-27T00:00:00+01:00
 lastmod = 2026-11-10
