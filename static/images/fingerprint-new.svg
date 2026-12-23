@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-137 -116 221 258">
+  <title>Fingerprint</title>
+  <defs>
+    <pattern id="dot0" patternUnits="userSpaceOnUse" width="2.0718" height="2.0718" patternTransform="rotate(45)"><circle cx="1.0359" cy="1.0359" r="0.0732"/></pattern>
+    <pattern id="dot1" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.1465"/></pattern>
+    <pattern id="dot2" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.2197"/></pattern>
+    <pattern id="dot3" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.2930"/></pattern>
+    <pattern id="dot4" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.3662"/></pattern>
+    <pattern id="dot5" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.4395"/></pattern>
+    <pattern id="dot6" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.5103"/></pattern>
+    <pattern id="dot7" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.5836"/></pattern>
+    <pattern id="dot8" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.6568"/></pattern>
+    <pattern id="dot9" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.7300"/></pattern>
+    <pattern id="dot10" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.8033"/></pattern>
+    <pattern id="dot11" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.8765"/></pattern>
+    <pattern id="dot12" href="#dot0"><circle cx="1.0359" cy="1.0359" r="0.9498"/></pattern>
+    <pattern id="dot13" href="#dot0"><circle cx="1.0359" cy="1.0359" r="1.0230"/></pattern>
+    <pattern id="dot14" href="#dot0"><circle cx="1.0359" cy="1.0359" r="1.1280"/></pattern>
+    <style>@media (max-width: 350px) {pattern {transform: rotate(45deg) scale(1.7)}}</style>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="-120" y="-120" width="260" height="280">
+      <rect x="-120" y="-120" width="260" height="280" fill="white"/>
+      <path d="M-160 -120H-78.000l154 280H-160Z" fill="url(#dot0)"/>
+      <path d="M-160 -120H-82.578l154 280H-160Z" fill="url(#dot1)"/>
+      <path d="M-160 -120H-87.156l154 280H-160Z" fill="url(#dot2)"/>
+      <path d="M-160 -120H-91.734l154 280H-160Z" fill="url(#dot3)"/>
+      <path d="M-160 -120H-96.312l154 280H-160Z" fill="url(#dot4)"/>
+      <path d="M-160 -120H-100.890l154 280H-160Z" fill="url(#dot5)"/>
+      <path d="M-160 -120H-105.468l154 280H-160Z" fill="url(#dot6)"/>
+      <path d="M-160 -120H-110.047l154 280H-160Z" fill="url(#dot7)"/>
+      <path d="M-160 -120H-114.625l154 280H-160Z" fill="url(#dot8)"/>
+      <path d="M-160 -120H-119.203l154 280H-160Z" fill="url(#dot9)"/>
+      <path d="M-160 -120H-123.781l154 280H-160Z" fill="url(#dot10)"/>
+      <path d="M-160 -120H-128.359l154 280H-160Z" fill="url(#dot11)"/>
+      <path d="M-160 -120H-132.937l154 280H-160Z" fill="url(#dot12)"/>
+      <path d="M-160 -120H-137.515l154 280H-160Z" fill="url(#dot13)"/>
+      <path d="M-160 -120H-142.093l154 280H-160Z" fill="url(#dot14)"/>
+    </mask>
+  </defs>
+  <g mask="url(#fade)">
+    <g transform="rotate(-17 0 10)" fill="none" stroke="#42556C" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 9C2 3 -2 -3 -2 -9A5 5 0 0 1 8 -9C8 -1 12 1 12 9A15 15 0 0 1 2 23.1M-10 22.3A15 15 0 0 1 -18 9C-18 1 -22 -1 -22 -9A25 25 0 0 1 29 -9C29 -1 31 1 31 9A35 35 0 0 1 -40 9C-40 1 -40 -1 -40 -9A45 45 0 0 1 50 -9"/>
+      <path d="M2 9A5 5 0 0 1 -8 9C-8 1 -12 -1 -12 -9A15 15 0 0 1 18 -9C18 -1 22 1 22 9A25 25 0 0 1 -29 9C-29 1 -31 -1 -31 -9A35 35 0 0 1 -1 -43.5M11 -43.5A35 35 0 0 1 40 -9C40 -1 40 1 40 9A45 45 0 0 1 -50 9"/>
+      <path d="M52 41C49.8 45.1 48.2 49.3 45 53"/>
+      <path d="M62 77C60.6 81 57.8 84 54 87"/>
+      <path d="M50 -9V8C50 46 21 65 -9 64C-24 64 -36 56 -45 43"/>
+      <path d="M-50 9V-9C-50 -40 -27 -65 5 -65C36 -65 60 -40 60 -9C60 16 59 28 52 41"/>
+      <path d="M-60 2C-60 -42 -36 -76 5 -76C43 -76 70 -45 70 -7C70 24 62 34 62 51C62 63 66 66 62 77"/>
+      <path d="M-60 15C-59 32 -54 33 -54 48C-54 57 -58 66 -54 77"/>
+      <path d="M-65 70C-66 62 -64 59 -64 46C-64 34 -70 27 -70 3C-70 -47 -43 -87 5 -87Q30 -87 44 -96"/>
+      <path d="M-72 89C-79 72 -75 61 -75 47C-75 32 -80 27 -80 3C-80 -54 -48 -98 5 -98Q21 -98 32 -105"/>
+      <path d="M-79 100C-90 80 -85 62 -86 48C-87 32 -90 27 -90 3C-90 -59 -55 -109 5 -109"/>
+      <path d="M-43 59C-13 85 25 73 45 53"/>
+      <path d="M-44 78C-41 71 -36 79 -23 82C2 88 27 81 43 68C54 59 56 72 40 82"/>
+      <path d="M-63 82C-58 100 -50 83 -29 90C3 101 32 88 40 82"/>
+      <path d="M-61 100C-54 105 -50 94 -30 100C-6 110 31 104 49 91L54 87"/>
+    </g>
+  </g>
+</svg>

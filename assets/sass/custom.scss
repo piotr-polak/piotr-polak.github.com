@@ -1374,27 +1374,32 @@ header.site-masthead {
     }
 }
 
-/* The live fingerprint SVG as a steel blue mask on the navy band, decoration only. It keeps to the last grid column,
-   bleeding into the band's padding; on phones a smaller print sits top right beside the name and role.
-   The SVG supplies the dotted fade. */
+/* Crop the whorl vertically within the spare grid column. Leave room for
+   the last navigation link below the band as well as the text beside it. */
 .masthead-top .masthead-fingerprint {
     grid-area: 1 / 3 / 3 / 4;
     align-self: stretch;
     justify-self: end;
-    width: #{"min(100%, 19.25rem)"};
+    width: calc(100% - 8px);
     min-width: 0;
-    /* Fill the band: bleed through both paddings */
     margin-block: calc(-1 * var(--band-pad-top)) calc(-1 * var(--band-pad-bottom));
     pointer-events: none;
-    background: #6b87a7;
-    mask: url("/images/fingerprint-quiet.svg") right 52% / cover no-repeat;
+    /* The SVG moved 35/221 of its width, or 16.95% of this column at
+       107% zoom. Move its mask with it, allowing for the edge inset. */
+    --fade-start: calc(16.95% - 5px);
+    background: url("/images/fingerprint-new.svg") -17px 44% / 107% auto no-repeat;
+    mask-image: linear-gradient(to right, transparent var(--fade-start), black calc(var(--fade-start) + 28%));
 
     @media (max-width: 767.98px) {
+        /* Fade out above the social links and theme control. */
         grid-row: 1;
-        width: #{"min(100%, 10rem)"};
-        /* Bleed into the top padding, leaving the full gap above the control row. */
-        margin-block: -2rem 0;
-        mask-position: right 35%;
+        width: calc(100% - 10px);
+        margin-block: calc(-1 * var(--band-pad-top)) 8px;
+        --fade-start: calc(16.95% - 3px);
+        background-position: -12px 41%;
+        mask-image: linear-gradient(to right, transparent var(--fade-start), black calc(var(--fade-start) + 28%)),
+                    linear-gradient(to top, transparent, black 28%);
+        mask-composite: intersect;
     }
 }
 
