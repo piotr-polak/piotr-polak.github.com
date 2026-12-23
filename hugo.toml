@@ -113,3 +113,7 @@ copyright = "© 2026 Piotr Polak"
 # Block attributes, for example {.stack-table} on the line after a Markdown table (layouts/_markup/render-table.html)
 [markup.goldmark.parser.attribute]
   block = true
+
+# Plain ASCII punctuation: keep straight quotes and dashes as written (no curly quotes, en or em dashes from the typographer)
+[markup.goldmark.extensions.typographer]
+  disable = true

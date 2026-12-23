@@ -24,7 +24,7 @@ Manufacturers must report ****actively exploited vulnerabilities**** and ****sev
 : A flaw that has been reliably proven to be exploited by a malicious actor without the system owner's permission.
 
 ****Severe incident****
-: An incident that negatively affects—or could negatively affect—the product's ability to protect the availability, authenticity, integrity, or confidentiality of sensitive or important data or functions. An incident is also severe if it has led—or could lead—to the introduction or execution of malicious code in the product or in a user's network and information systems.
+: An incident that negatively affects, or could negatively affect, the product's ability to protect the availability, authenticity, integrity, or confidentiality of sensitive or important data or functions. An incident is also severe if it has led, or could lead, to the introduction or execution of malicious code in the product or in a user's network and information systems.
 
 
 ### Reporting Deadlines {#reporting-deadlines}
@@ -36,7 +36,7 @@ For both actively exploited vulnerabilities and severe incidents, manufacturers 
 
 The ****final-report deadline**** depends on what is being reported:
 
--   ****Actively exploited vulnerability****: No later than 14 days after a corrective or mitigating measure is available—not after users have implemented it.
+-   ****Actively exploited vulnerability****: No later than 14 days after a corrective or mitigating measure is available, not after users have implemented it.
 -   ****Severe incident****: Within one month after submitting the incident notification described above.
 
 The 72-hour notification and final report are required unless the relevant information has already been provided. The coordinating CSIRT may also request an intermediate status report.
