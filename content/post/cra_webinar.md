@@ -6,7 +6,7 @@ lastmod = 2026-11-10
 categories = ["CRA", "Cybersecurity", "Webinar"]
 draft = false
 description = "What manufacturers need to do to achieve and maintain CRA compliance: a past webinar with The Lighting Industry Association, held on February 3, 2026."
-images = ["/images/cra_webinar.jpg"]
+share_poster = "/images/cra_webinar.jpg"   # shown on the generated share card
 +++
 
 *This webinar took place on February 3, 2026.*

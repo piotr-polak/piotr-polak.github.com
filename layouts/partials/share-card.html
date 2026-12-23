@@ -1,10 +1,28 @@
-{{/* Share card for og:image: assets/images/share-card-base-fingerprint.png (background, avatar, name, domain, fingerprint;
-     rebuilt from share-card-base.png with scripts/share-card/make-base.sh)
-     with the page title drawn on it. The title wraps within share-card-title.png, a transparent
-     1040 px canvas, which is then laid on the base 80 px from the left. Returns a 1200x630 JPEG. */}}
-{{ $title := .Title }}
+{{/* Share card for og:image: assets/images/share-card-base-navy.png (navy masthead band with the avatar, name and
+     subtitle, the domain at the bottom; rebuilt with scripts/share-card/make-base.sh) with the page title drawn on it
+     in IBM Plex Sans SemiBold (assets/fonts, made by scripts/share-card/make-title-font.sh).
+     The title wraps within a transparent canvas laid on the base 80 px from the left, between the band and the rule.
+     Longer titles get a smaller size so they always fit in four lines; check new titles with
+     scripts/site-review/share-sheet.py. Front matter:
+       share_title  - shorter title for the card only
+       share_poster - static image (for example an event poster) shown on the right; the title then wraps narrower
+     Returns a 1200x630 JPEG. */}}
+{{ $title := .Params.share_title | default .Title }}
 {{ if .IsHome }}{{ $title = site.Params.share_title }}{{ end }}
-{{ $font := resources.Get "fonts/DejaVuSans-Bold.ttf" }}
-{{ $text := resources.Get "images/share-card-title.png" | images.Filter (images.Text $title (dict "font" $font "size" 68 "color" "#1d3557" "linespacing" 14 "x" 0 "y" 0)) }}
-{{ $card := resources.Get "images/share-card-base-fingerprint.png" | images.Filter (images.Overlay $text 80 222) }}
-{{ return $card.Process "jpg q85" }}
+{{ $poster := "" }}
+{{ with .Params.share_poster }}
+    {{ $poster = resources.FromString (printf "share-posters/%s" (path.Base .)) (readFile (printf "static/%s" (strings.TrimPrefix "/" .))) }}
+{{ end }}
+{{ $canvas := "images/share-card-title.png" }}
+{{ $chars := len $title }}
+{{ if $poster }}{{ $canvas = "images/share-card-title-narrow.png" }}{{ $chars = mul $chars 2 }}{{ end }}
+{{ $size := 72 }}
+{{ if gt $chars 90 }}{{ $size = 50 }}{{ else if gt $chars 60 }}{{ $size = 58 }}{{ else if gt $chars 24 }}{{ $size = 66 }}{{ else }}{{ $size = 72 }}{{ end }}
+{{ $font := resources.Get "fonts/IBMPlexSans-SemiBold-latin.ttf" }}
+{{ $text := resources.Get $canvas | images.Filter (images.Text $title (dict "font" $font "size" $size "color" "#1c2534" "linespacing" (div $size 5) "x" 0 "y" 0)) }}
+{{ $card := resources.Get "images/share-card-base-navy.png" | images.Filter (images.Overlay $text 80 228) }}
+{{ with $poster }}
+    {{ $framed := .Fill "320x320 Top" }}
+    {{ $card = $card | images.Filter (images.Overlay $framed 800 206) }}
+{{ end }}
+{{ return $card.Process "jpg q88" }}
