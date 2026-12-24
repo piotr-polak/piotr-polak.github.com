@@ -38,6 +38,42 @@ $date-font: 400 0.875rem/1.55 var(--mono);
 $label-font: 600 0.9375rem/1.45 var(--mono);
 $id-size: unquote("max(0.875rem, 0.925em)");
 
+/* Phone layout shared by the stacking tables (Markdown {.stack-table} and the standards tracker): the header row is
+   kept for assistive technology but hidden, each row becomes a block under a 2px top rule (where the header rule was),
+   flush with the text column, and rows are divided by the same strong rule as on wider screens */
+@mixin stacked-rows {
+    display: block;
+    border-top: 2px solid var(--rule-strong);
+
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    tbody,
+    tr,
+    tbody th,
+    td {
+        display: block;
+    }
+
+    tr {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--rule-strong);
+    }
+
+    tbody th,
+    td,
+    td:last-child {
+        width: auto;
+        padding: 0 0 0.4rem;
+        border: 0;
+    }
+}
+
 /* Colours: the "blue chip" palette. Steel blue links and rules on pale blue-grey paper, a navy masthead with a cream
    marker taken from the lit pads of the X banner, and a dark palette that follows the reader's system setting unless
    they pick one with the theme control (data-theme on <html>). */
@@ -669,10 +705,6 @@ article table {
         td {
             padding: 0.55rem 0.25rem;
         }
-
-        &.stack-table tbody tr {
-            padding: 0.85rem 0.5rem;
-        }
     }
 }
 
@@ -684,30 +716,9 @@ article table.stack-table {
     }
 
     @media (max-width: 575.98px) {
-        display: block;
-        border-top: 2px solid var(--rule-strong);
-
-        thead {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-        }
-
-        tbody,
-        tr,
-        td {
-            display: block;
-        }
-
-        tr {
-            border-bottom: 1px solid var(--rule);
-        }
+        @include stacked-rows;
 
         td {
-            padding: 0 0 0.4rem;
-            border: 0;
             overflow-wrap: anywhere;
         }
 
@@ -736,6 +747,18 @@ article table.stack-table {
 
         tr > :nth-child(2) {
             width: 22%;
+        }
+    }
+}
+
+/* Markdown tables marked {.id-columns}: the first two columns hold standard references or similar identifiers, kept on
+   one line (with their headers) where the reading column is wide enough; narrower, they wrap as in any table */
+@media (min-width: 768px) {
+    article table.id-columns tr > :nth-child(-n + 2) {
+        white-space: nowrap;
+
+        .standard-id {
+            text-wrap: nowrap;
         }
     }
 }
@@ -778,13 +801,11 @@ article #toolkit-table + table {
         white-space: nowrap;
     }
 
-    tr > td:first-child {
-        font: 400 #{"max(0.875rem, 0.9em)"}/1.6 var(--mono);
-        font-variant-numeric: tabular-nums;
-    }
-
+    /* Tool names and counts at the size and tracking of the Mono identifiers in other tables */
+    tr > td:first-child,
     tr > td:last-child {
-        font: 400 #{"max(0.875rem, 0.93em)"}/1.55 var(--mono);
+        font: 400 #{$id-size}/1.6 var(--mono);
+        letter-spacing: -0.025em;
         font-variant-numeric: tabular-nums;
     }
 }
@@ -797,8 +818,8 @@ article #tools-per-framework ~ table {
     }
 
     tbody td:first-child {
-        font: 400 #{"max(0.875rem, 0.9em)"}/1.55 var(--mono);
-        letter-spacing: -0.022em;
+        font: 400 #{$id-size}/1.55 var(--mono);
+        letter-spacing: -0.025em;
         overflow-wrap: anywhere;
     }
 }
@@ -1650,28 +1671,7 @@ header.site-masthead {
 
     @media (max-width: 575.98px) {
         .standards-table {
-            thead {
-                position: absolute;
-                width: 1px;
-                height: 1px;
-                overflow: hidden;
-                clip: rect(0, 0, 0, 0);
-            }
-
-            tr {
-                display: block;
-                padding: 0.75rem 0;
-                border-bottom: 1px solid var(--rule-strong);
-            }
-
-            tbody th,
-            td,
-            td:last-child {
-                display: block;
-                width: auto;
-                padding: 0 0 0.35rem;
-                border: 0;
-            }
+            @include stacked-rows;
         }
     }
 

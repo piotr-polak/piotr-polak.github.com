@@ -15,7 +15,7 @@ Manufacturers of industrial automation and control products may be able to use t
 | --- | --- | --- |
 | [EN IEC 62443-4-1:2018/prAA](<https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:81487,25&cs=14F38BA6AE92BD8FF392D24ED5CD248BC>) | IEC 62443-4-1:2018/AMD1 | Secure product development lifecycle requirements |
 | [EN IEC 62443-4-2:2019/prAA](<https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:79973,25&cs=12EF1D4DEF8C65FA0FBFEA3BCA78DEE77>) | IEC 62443-4-2:2019/AMD1 | Technical security requirements for industrial automation and control system components |
-{.stack-table}
+{.stack-table .id-columns}
 
 According to Zimmermann, IEC would amend the existing editions rather than issue second editions for now, and work on Edition 2 of Part 4-1 would stop. He says the technical content would match, while **Annex ZZ**, which maps provisions of the European standards to CRA requirements, would stay with the European versions.
 
