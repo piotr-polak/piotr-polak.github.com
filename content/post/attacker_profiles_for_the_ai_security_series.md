@@ -137,7 +137,7 @@ Public data on real attacks is limited. Most of the performance numbers below co
 | The Vulnerability Researcher | AI can find zero-days without a researcher | A small benchmark matched the file and weakness category in 8 of 10 disclosed vulnerabilities, with 3 also matching a listed line. Separately, Provos reported a previously unreported flaw found with an open-weight workflow. | Useful assistance. The evidence does not show that researchers are replaceable. |
 | The Red-Team Evaluator | AI can find what your defenses miss on its own | In the 168-run study, in a controlled, detect-only environment, ARTEX triggered about 26 alerts per compromised machine, against about 3 for the same models using a plain shell. | Useful for building attack emulations and rerunning them after each change. An unchanged framework run tests detection of that framework, not of a specific adversary. |
 | The Bug Bounty Hunter | AI can scale bounty hunting | XBOW's agent topped HackerOne's US leaderboard, but staff reviewed every report, and of about 1,060 submissions 208 were duplicates and 209 informative. curl's confirmed-vulnerability rate fell below 5%, which its maintainer blames on AI slop, weaker human reports and bad faith together. | AI can help hunters find flaws. AI-generated reports can also waste reviewers' time. Validate the finding before submitting; programs need the capacity to triage. |
-{.stack-table}
+{.stack-table .label-columns}
 
 AI can speed up parts of these jobs. That is not the same as operating autonomously, testing everything in scope or producing a valid finding. Human judgment, deterministic checks and limits on what agents may do still matter. These verdicts reflect the evidence as of late 2026.
 

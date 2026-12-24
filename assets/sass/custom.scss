@@ -721,6 +721,25 @@ article table.stack-table {
     }
 }
 
+/* Markdown tables marked {.label-columns}: the first two columns hold short labels, so they keep whole words (the
+   reading column breaks anywhere, which lets automatic table layout squeeze them to a few letters) and take fixed
+   shares of the width; the remaining columns share the rest. Phones keep their own layout (stacked or scrolled). */
+@media (min-width: 576px) {
+    article table.label-columns {
+        tr > :nth-child(-n + 2) {
+            overflow-wrap: normal;
+        }
+
+        tr > :nth-child(1) {
+            width: 20%;
+        }
+
+        tr > :nth-child(2) {
+            width: 22%;
+        }
+    }
+}
+
 /* Toolbox article: tool names in Mono, counts right-aligned, long repository paths wrapping on narrow screens */
 article #common-toolkit ~ table td:nth-child(2),
 article #common-toolkit ~ ol {
