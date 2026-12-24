@@ -12,7 +12,7 @@ description = "I work on security architecture and secure development for connec
 
 I turn cybersecurity requirements into secure connected products and practical compliance processes.
 
-I work on the security of connected products, from architecture to the processes used to develop and maintain them. My engineering career spans more than 20 years at Philips, NXP and Signify. My current standards work focuses on the EU Cyber Resilience Act (CRA).
+I work on the security of connected products, from architecture to the processes used to develop and maintain them. My engineering career spans more than 25 years at Philips, NXP and Signify. My current standards work focuses on the EU Cyber Resilience Act (CRA).
 
 ## What I work on
 
