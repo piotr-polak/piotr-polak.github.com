@@ -38,17 +38,17 @@ I give talks and webinars on the CRA, product security and standards. [Email me]
 
 ## Engineering and standards experience
 
-### Product-security architecture and lifecycle
+### Product security architecture and lifecycle
 
-My experience includes security risk assessment, vulnerability handling, hardware-based security and network access control. This spans secure elements, trusted platform modules, trusted execution environments and IEEE 802.1X.
+I have worked with hardware-based security, including secure elements, trusted platform modules and trusted execution environments, and with network access control based on IEEE 802.1X.
 
 ### Standards and conformity assessment
 
 I work with the CRA and RED cybersecurity requirements, alongside standards and guidance including the IEC 62443 series, EN 303 645, NIST SP 800-82 and UL 2900.
 
-### Connected-product engineering
+### Connected product engineering
 
-I have worked across connected lighting and building automation, automotive systems and mobile devices. That experience includes wireless connectivity, commissioning, over-the-air updates and the cybersecurity of connected systems.
+I have worked on connected lighting and building automation, automotive systems and mobile devices, including wireless connectivity, commissioning and over-the-air updates.
 
 ## Selected contributions
 
@@ -69,7 +69,7 @@ I represent the Dutch national committee through NEN's [Cybersecurity & Privacy 
 
 ### ETSI
 
-I act as liaison between CEN-CENELEC JTC 13 working group 9 and ETSI, helping connect their standards work. At ETSI, I contribute mainly to the CRA standard for smart-home products with security functionalities, including door locks, cameras and alarms ([EN 304 632 work item](https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74417)).
+I act as liaison between CEN-CENELEC JTC 13 working group 9 and ETSI. At ETSI, I contribute mainly to the CRA standard for smart home products with security functionalities, including door locks, cameras and alarms ([EN 304 632 work item](https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74417)).
 
 ### Connectivity Standards Alliance
 

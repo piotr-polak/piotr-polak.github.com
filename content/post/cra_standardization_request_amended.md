@@ -4,7 +4,7 @@ author = ["Piotr Polak"]
 date = 2026-11-12T00:00:00+01:00
 categories = ["CRA", "Standards", "Regulations"]
 draft = false
-description = "CEN, CENELEC and ETSI get more time for CRA standards on risk-based product security, vulnerability handling and product-specific requirements, after the Commission amended request M/606."
+description = "The Commission gave CEN, CENELEC and ETSI more time for some CRA standards. The new deadlines are November 30, 2026 and January 31, 2027."
 +++
 
 The European Commission adopted [an amendment to standardization request M/606](<https://ec.europa.eu/growth/tools-databases/enorm/mandate/606AMD1_en>) on **November 10, 2026**. Decision C(2026)7861 replaces Annex I to the original request, giving CEN, CENELEC, and ETSI more time to adopt certain standards supporting the Cyber Resilience Act.

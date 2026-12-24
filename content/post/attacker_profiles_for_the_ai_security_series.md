@@ -4,7 +4,7 @@ author = ["Piotr Polak"]
 date = 2026-12-22
 draft = false
 categories = ["AI security", "Product security"]
-description = "This post sets out six profiles, from attackers to authorized testers and researchers, all of them pointing AI at networks and devices."
+description = "Six profiles, from attackers to authorized testers: what counts as success for each, where AI helps or falls short and how to defend against them."
 +++
 
 The examples below draw on documented incidents and published tests. They show what happened in specific cases, not what every attacker or AI tool can do.

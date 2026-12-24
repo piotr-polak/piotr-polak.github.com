@@ -9,5 +9,5 @@
 {{- range $stage := slice "cited" "published" "approval" "enquiry" "drafting" -}}
     {{- with len (where $all "stage" $stage) }}{{ $parts = $parts | append (printf "%d %s" . (index $words $stage)) }}{{ end -}}
 {{- end -}}
-On <time datetime="{{ $data.as_of }}">{{ (time $data.as_of).Format "January 2, 2006" }}</time>, the tracker listed {{ len $all }} standards and amendments: {{ delimit $parts ", " " and " }}
+As of <time datetime="{{ $data.as_of }}">{{ (time $data.as_of).Format "January 2, 2006" }}</time>, the tracker lists {{ len $all }} standards and amendments: {{ delimit $parts ", " " and " }}
 {{- if not (where $all "stage" "cited") }}, none of them cited in the Official Journal yet{{ end }}.

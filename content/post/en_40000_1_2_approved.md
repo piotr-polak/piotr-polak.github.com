@@ -5,7 +5,7 @@ date = 2026-10-02T00:00:00+02:00
 lastmod = 2026-11-19
 categories = ["CRA", "Standards", "Regulations"]
 draft = false
-description = "The horizontal CRA process standard has cleared its formal vote: EN 40000-1-2, on principles, product risk management and lifecycle activities, was approved with 100 percent in favor."
+description = "EN 40000-1-2, the CRA standard for risk management and lifecycle activities, was approved with 100 percent in favor and published in November 2026."
 +++
 
 [EN 40000-1-2](<https://standards.cencenelec.eu/ords/f?p=CEN:110:::::FSP_PROJECT,FSP_ORG_ID:81335,2307986&cs=1D72BA048927BF4E6076BA309587EA01A>),

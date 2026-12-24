@@ -4,7 +4,7 @@
     <div class="page-head"><h1>{{ .Title }}</h1></div>
     <ul class="list-unstyled">
         {{ range where .Pages.ByLinkTitle "LinkTitle" "not in" site.Params.archiveCategories }}
-        <li><a href="{{ .RelPermalink }}">{{ .Params.pageLabel | default .LinkTitle }}</a> ({{ len .Pages }})</li>
+        <li><a href="{{ .RelPermalink }}">{{ .Params.pageLabel | default .LinkTitle }}</a> ({{ len .Pages }}){{ with .Description }}<p class="article-entry-desc pb-3">{{ . }}</p>{{ end }}</li>
         {{ end }}
     </ul>
     {{- /* The archive categories (params.archiveCategories) are not listed; their pages and feeds stay available */}}

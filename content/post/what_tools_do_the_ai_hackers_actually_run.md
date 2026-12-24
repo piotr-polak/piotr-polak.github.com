@@ -4,7 +4,7 @@ author = ["Piotr Polak"]
 date = 2026-12-17
 lastmod = 2026-12-22
 categories = ["AI security", "Product security"]
-description = "I read the configuration files and instructions in about twenty AI hacking frameworks. One describes how to attack devices over Bluetooth but doesn't install the tools to do it."
+description = "I read the setup files of about twenty AI hacking frameworks. One describes how to attack devices over Bluetooth but doesn't install the tools to do it."
 +++
 
 Over a couple of weeks I cloned about twenty framework repositories, not counting forks, and read what they bundle, install and invoke. Not the README. Not the launch post. The Dockerfiles, the tool configs, the skills directories, at the snapshot I pinned. Several ship their docs and skill packs in Chinese  so part of the reading went through an agent translating as I went.

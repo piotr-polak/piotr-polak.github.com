@@ -1,10 +1,10 @@
 +++
-title = "IEC Committees Reportedly Back Europe's CRA Amendments to IEC 62443"
+title = "IEC 62443: Europe's CRA Amendments May Go International"
 author = ["Piotr Polak"]
 date = 2026-12-07T00:00:00+01:00
 categories = ["CRA", "Standards", "Regulations"]
 draft = false
-description = "The same technical requirements may apply in Europe and internationally: IEC committees reportedly backed adopting Europe's CRA amendments to IEC 62443-4-1 and 4-2 unchanged."
+description = "National committees reportedly agreed that IEC will adopt Europe's CRA amendments to IEC 62443-4-1 and 4-2 without technical changes."
 +++
 
 Manufacturers of industrial automation and control products may be able to use the same technical requirements in Europe and internationally. In a [LinkedIn post](<https://www.linkedin.com/feed/update/urn:li:ugcPost:7533275939015688192/>), Steffen Zimmermann reported that IEC TC 65 national committees agreed to adopt the European amendments to IEC 62443-4-1 and IEC 62443-4-2 for the [Cyber Resilience Act]({{< relref "cra" >}}) without technical changes.

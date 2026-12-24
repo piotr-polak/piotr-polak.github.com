@@ -1,13 +1,13 @@
 +++
-title = "Cyber Resilience Act (CRA)"
-description = "A practical starting point for the EU Cyber Resilience Act: what it requires, key dates, and a reading guide to in-depth articles written from the manufacturer's perspective."
+title = "Cyber Resilience Act (CRA) Guide"
+description = "What the EU Cyber Resilience Act requires of manufacturers, the key dates, where the standards stand and which articles to read on each topic."
 date = 2026-10-02
-lastmod = 2026-12-12
+lastmod = 2026-12-24
 draft = false
 pageLabel = "CRA guide"
 +++
 
-The [Cyber Resilience Act](<https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng>) is an EU regulation that requires products with digital elements to be secure when placed on the EU market and to remain secure over their supported lifetime.
+The [Cyber Resilience Act](<https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng>) is an EU regulation that sets cybersecurity requirements for products with digital elements. Manufacturers must build security in before placing a product on the EU market and handle vulnerabilities throughout its support period.
 
 ## Key dates
 
@@ -26,20 +26,20 @@ Harmonized standards give a presumption of conformity once they are cited in the
 
 ## Reading guide
 
-These articles walk through the regulation from the manufacturer's perspective:
+Start with the overview, then go to the topic you need:
 
 -   [Cyber Resilience Act: An Overview]({{< relref "post/cra_overview" >}}) -
-    scope, product classes, timeline, and obligations
+    scope, product classes, timeline and obligations
 -   [Cyber Resilience Act: Reporting Obligations]({{< relref "post/cra_reporting_obligations" >}}) -
     what counts as an actively exploited vulnerability or severe incident, and how and when to report
 -   [RED Delegated Act vs Cyber Resilience Act]({{< relref "post/red_da_vs_cra" >}}) -
-    how the two regulations differ in scope, protected assets, and requirements
--   [CRA Guidance: Public Consultation Closed]({{< relref "post/cra_guidance_open_consultation" >}}) -
-    the consultation on the draft guidance, and the guidance the Commission published on July 27, 2026
+    how the two regulations differ in scope, protected assets and requirements
+-   [CRA Guidance: Published by the Commission]({{< relref "post/cra_guidance_open_consultation" >}}) -
+    what the guidance published on July 27, 2026 covers, and its legal status
 -   [RED Delegated Act: Repeal Takes Effect in December 2027]({{< relref "post/red_da_repealed" >}}) -
     the adopted repeal and the transition from the RED DA to the CRA
--   [CRA: The Manufacturer's Perspective (Webinar)]({{< relref "post/cra_webinar" >}}) -
-    an archived event page for the session held on February 3, 2026
+
+For news on standards and deadlines, see [all CRA articles]({{< relref "/categories/cra" >}}).
 
 Spotted an error or something out of date in this guide?
 [Let me know](mailto:contact@piotrpolak.com).

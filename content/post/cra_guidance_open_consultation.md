@@ -1,16 +1,16 @@
 +++
-title = "CRA Guidance: Public Consultation Closed"
+title = "CRA Guidance: Published by the Commission"
 author = ["Piotr Polak"]
 date = 2026-03-03T00:00:00+01:00
-lastmod = 2026-11-11
+lastmod = 2026-12-24
 categories = ["CRA", "Regulations"]
 draft = false
-description = "The Commission's CRA guidance is now published as C(2026) 5252, after a public consultation on the draft that ran from March 3 to April 13, 2026."
+description = "The Commission published its CRA guidance, C(2026) 5252, on July 27, 2026. See what it covers and why it replaces the consultation draft."
 +++
 
-The European Commission opened a public consultation on [draft guidance on the Cyber Resilience Act](<https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16959-Draft-Commission-guidance-on-the-Cyber-Resilience-Act_en>) on **March 3, 2026**. The feedback period ended on **April 13, 2026** and is now closed.
-
 *Update, November 11, 2026: the Commission [published the guidance](<https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation>) on July 27, 2026, as C(2026) 5252. The Commission has approved its content and will formally adopt it once all language versions are available; the guidance applies from that date.*
+
+The European Commission opened a public consultation on [draft guidance on the Cyber Resilience Act](<https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16959-Draft-Commission-guidance-on-the-Cyber-Resilience-Act_en>) on **March 3, 2026**. The feedback period ended on **April 13, 2026** and is now closed.
 
 The draft addresses several interpretation questions, including:
 

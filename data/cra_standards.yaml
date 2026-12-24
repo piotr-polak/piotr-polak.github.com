@@ -78,7 +78,7 @@ groups:
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:81343,25&cs=15781C8F1FFD5C2E76320E51B347858F5
       - ref: prEN 40000-1-4
         title: Generic security requirements (Annex I, Part I)
-        item: "#2–14"
+        item: "#2-14"
         target: generic
         oj: false
         stage: drafting
@@ -162,15 +162,17 @@ groups:
         stage: enquiry
         note: ETSI records post-enquiry draft review on November 19, 2026.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74416
-      - ref: prEN 40001-3
+      - ref: prEN 40000-3-1
         title: Microprocessors and microcontrollers with security-related functionalities
-        item: "#28–29"
+        item: "#28-29"
         stage: enquiry
+        note: Previously listed as prEN 40001-3.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:80923,25&cs=1BE07E7766E803B7642999CE50FBA4C77
-      - ref: prEN 40004-3
+      - ref: prEN 40000-3-4
         title: ASICs and FPGAs with security-related functionalities
         item: "#30"
         stage: enquiry
+        note: Previously listed as prEN 40004-3.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:82281,25&cs=1D7E3770D00EFD31481EA8824DEA044C0
       - ref: EN 304 631
         title: Smart home general purpose virtual assistants
@@ -214,11 +216,11 @@ groups:
         stage: enquiry
         note: In post-enquiry review.
         url: https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74859
-      - ref: prEN 40002-3
+      - ref: prEN 40000-3-2
         title: Tamper-resistant microprocessors and microcontrollers
-        item: "#37–38"
+        item: "#37-38"
         stage: enquiry
-        note: CENELEC lists the draft at enquiry, without a confirmed formal-vote date.
+        note: CENELEC lists the draft at enquiry, without a confirmed formal-vote date. Previously listed as prEN 40002-3.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:80924,25&cs=1A4362DE1EF66B841BD1863326AB5EE79
 
   - id: critical
@@ -238,16 +240,17 @@ groups:
         stage: drafting
         note: CEN lists the project as Under Drafting.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:82350,25&cs=17FDA1F2F1BC1029EEFB5DEE59526A424
-      - ref: prEN 18330
+      - ref: prEN 40000-3-5
         title: Smartcards or similar devices, including secure elements (application layer)
         item: "#41"
         stage: approval
-        note: CEN lists the draft as Under Approval, with no ratification date.
+        note: CEN lists the draft as Under Approval, with no ratification date. Previously listed as prEN 18330.
         url: https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:82146,25&cs=1E0A2729381582B893FB6420C085CA5C9
-      - ref: prEN 40003-3
+      - ref: prEN 40000-3-3
         title: Platforms of smartcards and similar devices, including secure elements
         item: "#41"
         stage: enquiry
+        note: Previously listed as prEN 40003-3.
         url: https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:80922,25&cs=122828396F4D1FB64DC73578C02E69C47
 
   - id: ot
