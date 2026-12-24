@@ -56,7 +56,7 @@ copyright = "© 2026 Piotr Polak"
 # Configuration Features
 [params]
   author = "Piotr Polak"                                  # Used for the author meta tag
-  description = "Practical guidance on the EU Cyber Resilience Act, the RED Delegated Act, and product security standards, from a standardization expert with twenty years in connected product development."      # Your meta description of the site
+  description = "Articles on the security of connected products, their architecture, development processes and regulations such as the EU Cyber Resilience Act and the RED Delegated Act, from an engineer with more than 20 years in connected product development."      # Your meta description of the site
   header_title = "Piotr Polak"               # Your header title
   header_subtitle = "Cybersecurity and standardization expert" # Your header subtitle
   share_title = "Contributing to the Cyber Resilience Act's standards and connecting its requirements with engineering practice." # Title on the home page's share card (from the home focus line)

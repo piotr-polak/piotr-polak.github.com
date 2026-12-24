@@ -5,16 +5,16 @@ date = 2025-09-16
 lastmod = 2026-12-24
 draft = false
 follow_x = true
-description = "Piotr Polak helps manufacturers of connected products turn cybersecurity regulation into secure products, defensible compliance evidence, and workable engineering processes."
+description = "Piotr Polak works on the security of connected products: security architecture, secure development processes and regulatory compliance. Currently focused on the EU Cyber Resilience Act. More than 20 years at Philips, NXP and Signify."
 +++
 
 {{< figure src="/images/piotr-polak-portrait.jpg" alt="Piotr Polak" class="about-portrait" width="600" height="600" >}}
 
-I help manufacturers turn product-security requirements into practical engineering decisions and evidence for conformity assessment.
+I turn cybersecurity requirements into secure connected products and practical compliance processes.
 
 My work spans more than 20 years across Philips, NXP and Signify, combining connected-product engineering, security architecture and standards development. Today, I focus on the EU Cyber Resilience Act (CRA) and the standards manufacturers will use to demonstrate conformity.
 
-I bring an engineering perspective to regulation: what a requirement means for a product, how to address it through design and processes, and what evidence is needed to show that it has been met.
+My perspective on regulation is an engineer's: what a requirement means for a product, how to address it through design and processes, and what evidence is needed to show that it has been met.
 
 ## What I work on
 
@@ -24,7 +24,7 @@ I examine how the CRA and the cybersecurity requirements of the Radio Equipment 
 
 ### Product security and compliance evidence
 
-I work on security architecture, cybersecurity risk assessments and the technical documentation that shows how a product meets its requirements. My work also covers lifecycle management, vulnerability handling and preparation for CRA vulnerability and incident reporting.
+In my day job, I work on security architecture, cybersecurity risk assessments and the technical documentation that shows how a product meets its requirements. My work also covers lifecycle management, vulnerability handling and preparation for CRA vulnerability and incident reporting.
 
 ### Talks and webinars
 
