@@ -5,30 +5,28 @@ date = 2025-09-16
 lastmod = 2026-12-24
 draft = false
 follow_x = true
-description = "Piotr Polak works on the security of connected products: security architecture, secure development processes and regulatory compliance. Currently focused on the EU Cyber Resilience Act. More than 20 years at Philips, NXP and Signify."
+description = "I work on security architecture and secure development for connected products. My current standards work focuses on the EU Cyber Resilience Act."
 +++
 
 {{< figure src="/images/piotr-polak-portrait.jpg" alt="Piotr Polak" class="about-portrait" width="600" height="600" >}}
 
 I turn cybersecurity requirements into secure connected products and practical compliance processes.
 
-My work spans more than 20 years across Philips, NXP and Signify, combining connected-product engineering, security architecture and standards development. Today, I focus on the EU Cyber Resilience Act (CRA) and the standards manufacturers will use to demonstrate conformity.
-
-My perspective on regulation is an engineer's: what a requirement means for a product, how to address it through design and processes, and what evidence is needed to show that it has been met.
+I work on the security of connected products, from architecture to the processes used to develop and maintain them. My engineering career spans more than 20 years at Philips, NXP and Signify. My current standards work focuses on the EU Cyber Resilience Act (CRA).
 
 ## What I work on
+
+### Product security in practice
+
+I assess security risks, work on product architecture and document how designs meet their requirements. After release, my work includes vulnerability handling and preparation for vulnerability and incident reporting under the CRA.
 
 ### Product requirements and conformity assessment
 
 I examine how the CRA and the cybersecurity requirements of the Radio Equipment Directive (RED) apply to connected products. I focus on product classification, the conditions for using each conformity assessment procedure and the transition from RED requirements to the CRA.
 
-### Product security and compliance evidence
-
-In my day job, I work on security architecture, cybersecurity risk assessments and the technical documentation that shows how a product meets its requirements. My work also covers lifecycle management, vulnerability handling and preparation for CRA vulnerability and incident reporting.
-
 ### Talks and webinars
 
-I explain how product, security and compliance teams put regulatory requirements into practice, from assessing risks to documenting design decisions.
+In my talks, I use examples from product engineering to explain how teams assess risks and document design decisions.
 
 Past talks and webinars:
 
@@ -38,9 +36,7 @@ Past talks and webinars:
 I give talks and webinars on the CRA, product security and standards. [Email me](mailto:contact@piotrpolak.com) with the topic, audience and date, or connect on [LinkedIn](https://linkedin.com/in/piotrpolak).
 {{< /callout >}}
 
-## Experience that connects engineering and compliance
-
-My background connects three areas that are often handled separately: product engineering, cybersecurity and regulation.
+## Engineering and standards experience
 
 ### Product-security architecture and lifecycle
 
@@ -84,7 +80,3 @@ I serve on the Security Advisory Group and the Product Security Working Group St
 - **[ELIoT: enhancing LiFi for next-generation Internet of Things](https://link.springer.com/article/10.1186/s13638-022-02168-6)** - EURASIP Journal on Wireless Communications and Networking.
 - **[Security Architecture for the Internet of Things (IoT) in Commercial Buildings](/fairhair_security_wp_march-2018.pdf)** - white paper.
 - A selection of my patent work is listed on **[Justia](https://patents.justia.com/inventor/piotr-polak)**.
-
-## Let's talk
-
-If you are looking for a technical speaker on the CRA and product security, [get in touch](mailto:contact@piotrpolak.com).

@@ -1,7 +1,7 @@
 {
     "name": "Piotr Polak",
     "short_name": "Piotr Polak",
-    "description": "Articles on the security of connected products, their architecture, development processes and regulations such as the EU Cyber Resilience Act and the RED Delegated Act, from an engineer with more than 20 years in connected product development.",
+    "description": "I write about connected product security, from architecture to secure development and maintenance. My current focus is the EU Cyber Resilience Act.",
     "start_url": "/",
     "display": "browser",
     "background_color": "#f7f5f0",

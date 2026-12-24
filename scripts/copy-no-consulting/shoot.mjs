@@ -6,12 +6,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { launch } from "../site-style-release/cdp.mjs";
 
 const base = process.argv[2] ?? "http://127.0.0.1:4577";
-const out = process.argv[3] ?? "report/copy-no-consulting";
+const out = process.argv[3] ?? "report/copy-no-consulting/round2";
 mkdirSync(out, { recursive: true });
 const lead = "I turn cybersecurity requirements into secure connected products and practical compliance processes.";
 const desc = {
-    home: "Articles on the security of connected products, their architecture, development processes and regulations such as the EU Cyber Resilience Act and the RED Delegated Act, from an engineer with more than 20 years in connected product development.",
-    about: "Piotr Polak works on the security of connected products: security architecture, secure development processes and regulatory compliance. Currently focused on the EU Cyber Resilience Act. More than 20 years at Philips, NXP and Signify.",
+    home: "I write about connected product security, from architecture to secure development and maintenance. My current focus is the EU Cyber Resilience Act.",
+    about: "I work on security architecture and secure development for connected products. My current standards work focuses on the EU Cyber Resilience Act.",
 };
 const pages = { home: "/", about: "/about/" };
 const page = await launch(9377);
@@ -43,7 +43,7 @@ try {
             try {
                 assert.equal(m.description, desc[name]); assert.equal(m.og, desc[name]); assert.equal(m.tw, desc[name]);
                 assert.ok(m.body.includes(lead), "lead text");
-                assert.ok(!/helps? manufacturers|Practical guidance/i.test(m.body), "old wording in body");
+                assert.ok(!/helps? manufacturers|Practical guidance|Let.s talk|In my day job/i.test(m.body), "old wording in body");
                 assert.equal(m.overflow, 0, "horizontal overflow");
                 assert.deepEqual(m.errors, []);
                 console.log("ok  ", width, name, JSON.stringify({ title: m.title, first: m.first }), file);
