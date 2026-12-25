@@ -10,13 +10,13 @@ description = "I work on security architecture, secure development and standards
 
 {{< figure src="/images/piotr-polak-portrait.jpg" alt="Piotr Polak" class="about-portrait" width="600" height="600" >}}
 
-My goal is to make IoT and operational technology (OT) devices secure, and to keep them secure over their lifetime.
+I work on making IoT and OT devices secure by design and keeping them secure in the field.
 
 That starts with a security architecture that addresses the identified threats and the risks they create. It also depends on lifecycle processes: secure development, vulnerability handling, incident response and updates. When the architecture and these processes are right, compliance largely follows. It is then about the evidence that both address the risks in the product's context.
 
 In my standards work, I help translate legal obligations into practical requirements for products and for the processes used to develop and maintain them. I also work to make sure that standards specify security functionality that addresses real risks. My current focus is on the standards that support the EU Cyber Resilience Act (CRA) and on the Zigbee and Matter standards of the Connectivity Standards Alliance.
 
-I have worked in engineering for more than 25 years, at Philips, NXP and Signify. My experience covers devices, the security chips in them and the systems around them, including integrating IoT and OT devices and networks with IT networks. It has shown me what it takes to build security into a product and keep it there over its lifetime.
+I have worked in engineering for more than 25 years, at Philips, NXP and Signify. My experience covers devices, the security chips in them and the systems around them, including integrating IoT and operational technology (OT) devices and networks with IT networks. It has shown me what it takes to build security into a product and keep it there over its lifetime.
 
 ## What I work on
 
