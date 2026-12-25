@@ -5,57 +5,44 @@ date = 2025-09-16
 lastmod = 2026-12-24
 draft = false
 follow_x = true
-description = "I work on security architecture and secure development for connected products. My current standards work focuses on the EU Cyber Resilience Act."
+description = "I work on security architecture, secure development and standards for IoT and OT devices, including standards that support the EU Cyber Resilience Act."
 +++
 
 {{< figure src="/images/piotr-polak-portrait.jpg" alt="Piotr Polak" class="about-portrait" width="600" height="600" >}}
 
-I turn cybersecurity requirements into secure connected products and practical compliance processes.
+My goal is to make IoT and operational technology (OT) devices secure, and to keep them secure over their lifetime.
 
-I work on the security of connected products, from architecture to the processes used to develop and maintain them. My engineering career spans more than 25 years at Philips, NXP and Signify. My current standards work focuses on the EU Cyber Resilience Act (CRA).
+That starts with a security architecture that addresses the identified threats and the risks they create. It also depends on lifecycle processes: secure development, vulnerability handling, incident response and updates. When the architecture and these processes are right, compliance largely follows. It is then about the evidence that both address the risks in the product's context.
+
+In my standards work, I help translate legal obligations into practical requirements for products and for the processes used to develop and maintain them. I also work to make sure that standards specify security functionality that addresses real risks. My current focus is on the standards that support the EU Cyber Resilience Act (CRA) and on the Zigbee and Matter standards of the Connectivity Standards Alliance.
+
+I have worked in engineering for more than 25 years, at Philips, NXP and Signify. My experience covers devices, the security chips in them and the systems around them, including integrating IoT and OT devices and networks with IT networks. It has shown me what it takes to build security into a product and keep it there over its lifetime.
 
 ## What I work on
 
-### Product security in practice
+### Security architecture and risk assessment
 
-I assess security risks, work on product architecture and document how designs meet their requirements. After release, my work includes vulnerability handling and preparation for vulnerability and incident reporting under the CRA.
+I assess threats and security risks for IoT and OT devices, work on the security architecture that addresses them and document how designs meet their security requirements. I work with IoT and OT security standards and guidance, including the IEC 62443 series, EN 303 645, NIST SP 800-82 and UL 2900.
 
-### Product requirements and conformity assessment
+### Security over the product lifetime
+
+My work covers secure development before release, and vulnerability handling, security incident response and the CRA's reporting obligations after it.
+
+### Regulation and conformity assessment
 
 I examine how the CRA and the cybersecurity requirements of the Radio Equipment Directive (RED) apply to connected products. I focus on product classification, the conditions for using each conformity assessment procedure and the transition from RED requirements to the CRA.
 
 ### Talks and webinars
 
-In my talks, I use examples from product engineering to explain how teams assess risks and document design decisions.
+In my talks, I use examples from product engineering to explain how teams assess security risks and document the design decisions that address them.
 
 Past talks and webinars:
 
 {{< talks >}}
 
 {{< callout title="Planning an event or webinar?" >}}
-I give talks and webinars on the CRA, product security and standards. [Email me](mailto:contact@piotrpolak.com) with the topic, audience and date, or connect on [LinkedIn](https://linkedin.com/in/piotrpolak).
+I give talks and webinars on IoT and OT device security, the CRA and standards. [Email me](mailto:contact@piotrpolak.com) with the topic, audience and date, or connect on [LinkedIn](https://linkedin.com/in/piotrpolak).
 {{< /callout >}}
-
-## Engineering and standards experience
-
-### Product security architecture and lifecycle
-
-I have worked with hardware-based security, including secure elements, trusted platform modules and trusted execution environments, and with network access control based on IEEE 802.1X.
-
-### Standards and conformity assessment
-
-I work with the CRA and RED cybersecurity requirements, alongside standards and guidance including the IEC 62443 series, EN 303 645, NIST SP 800-82 and UL 2900.
-
-### Connected product engineering
-
-I have worked on connected lighting and building automation, automotive systems and mobile devices, including wireless connectivity, commissioning and over-the-air updates.
-
-## Selected contributions
-
-- **[EN 18031-1/2/3:2024](https://www.cencenelec.eu/news-events/news/2025/newsletter/ots-59-cybersecurity-standards):** I contributed to the development of these CEN-CENELEC cybersecurity standards supporting conformity assessment under the RED cybersecurity requirements.
-- **[Zigbee Direct](https://csa-iot.org/all-solutions/zigbee/zigbee-direct):** I contributed to this specification, now part of the Zigbee Core specification.
-- **[ITU-T G.9991](https://www.itu.int/rec/T-REC-G.9991/en):** My contributions include enterprise security based on IEEE 802.1X network access control.
-- **[Fairhair](https://openconnectivity.org/developer/specifications/fairhair):** I contributed to this security architecture for IoT in commercial buildings.
 
 ## Current standards work
 
@@ -73,7 +60,28 @@ I act as liaison between CEN-CENELEC JTC 13 working group 9 and ETSI. At ETSI, I
 
 ### Connectivity Standards Alliance
 
-I serve on the Security Advisory Group and the Product Security Working Group Steering Committee. I also act as liaison between the Alliance and CEN-CENELEC.
+I contribute to the security of the Zigbee and Matter standards. I also serve on the Security Advisory Group and the Product Security Working Group Steering Committee, and act as liaison between the Alliance and CEN-CENELEC.
+
+## Engineering experience
+
+### Hardware security
+
+I have used security chips and other hardware-based security to secure devices, including secure elements, trusted platform modules and trusted execution environments.
+
+### Connected devices
+
+I have worked on connected lighting, automotive systems and mobile devices, including wireless connectivity, commissioning and over-the-air updates.
+
+### Systems and networks
+
+I have worked on building automation and on integrating IoT and OT devices and networks with IT networks. I have also worked with network access control based on IEEE 802.1X. As security architect for a range of LiFi products, I developed their security architecture based on ITU-T G.9991.
+
+## Selected contributions
+
+- **[EN 18031-1/2/3:2024](https://www.cencenelec.eu/news-events/news/2025/newsletter/ots-59-cybersecurity-standards):** I contributed to these CEN-CENELEC standards, which support conformity assessment under the RED cybersecurity requirements.
+- **[Zigbee Direct](https://csa-iot.org/all-solutions/zigbee/zigbee-direct):** I contributed to this specification, now part of the Zigbee Core specification.
+- **[ITU-T G.9991](https://www.itu.int/rec/T-REC-G.9991/en):** My contributions to this LiFi standard include enterprise security based on IEEE 802.1X network access control.
+- **[Fairhair](https://openconnectivity.org/developer/specifications/fairhair):** I contributed to this security architecture for IoT in commercial buildings.
 
 ## Publications and patents
 

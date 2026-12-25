@@ -1,5 +1,5 @@
 baseURL = "https://www.piotrpolak.com"
-title = "Piotr Polak | Connected product security and standards"
+title = "Piotr Polak | IoT and OT device security and standards"
 languageCode = "en-us"
 relativeURLs = false
 enableEmoji = true
@@ -56,10 +56,10 @@ copyright = "© 2026 Piotr Polak"
 # Configuration Features
 [params]
   author = "Piotr Polak"                                  # Used for the author meta tag
-  description = "I write about connected product security, from architecture to secure development and maintenance. My current focus is the EU Cyber Resilience Act."      # Your meta description of the site
+  description = "I write about IoT and OT device security, from architecture to updates. My focus is on standards for the EU Cyber Resilience Act, Zigbee and Matter."      # Your meta description of the site
   header_title = "Piotr Polak"               # Your header title
-  header_subtitle = "Connected product security and standards" # Your header subtitle
-  share_title = "Connected product security and the EU Cyber Resilience Act" # Title on the home page's share card
+  header_subtitle = "IoT and OT device security and standards" # Your header subtitle
+  share_title = "Making IoT and OT devices secure and keeping them secure" # Title on the home page's share card
 # home_image = "/images/avatar.png"          # Path to header image starting from the static directory (optional)
   home_image = "/avatar.png"                 # Path to header image starting from the static directory (optional)
   x_handle = "piotrpolak"                    # X account for the "Follow @... for more" button on posts and the About page; empty hides it
