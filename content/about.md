@@ -60,7 +60,7 @@ I act as liaison between CEN-CENELEC JTC 13 working group 9 and ETSI. At ETSI, I
 
 ### Connectivity Standards Alliance
 
-I contribute to the security of the Zigbee and Matter standards. I also serve on the Security Advisory Group and the Product Security Working Group Steering Committee, and act as liaison between the Alliance and CEN-CENELEC.
+I contribute to the security of the Zigbee and Matter standards. I am a member of the Alliance's Security Incident Response Team (CSA SIRT). I also serve on the Security Advisory Group and the Product Security Working Group Steering Committee, and act as liaison between the Alliance and CEN-CENELEC.
 
 ## Engineering experience
 
