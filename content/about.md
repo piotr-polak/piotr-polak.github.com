@@ -12,7 +12,7 @@ description = "I work on security architecture, secure development and standards
 
 I work on making IoT and OT devices secure by design and keeping them secure in the field.
 
-That starts with a security architecture that addresses the identified threats and the risks they create. It also depends on lifecycle processes: secure development, vulnerability handling, incident response and updates. When the architecture and these processes are right, compliance largely follows. It is then about the evidence that both address the risks in the product's context.
+That starts with a security architecture that addresses the identified threats and the risks they create. It also depends on lifecycle processes: secure development, vulnerability handling and incident response. When the architecture and these processes are right, compliance largely follows. It is then about the evidence that both address the risks in the product's context.
 
 In my standards work, I help translate legal obligations into practical requirements for products and for the processes used to develop and maintain them. I also work to make sure that standards specify security functionality that addresses real risks. My current focus is on the standards that support the EU Cyber Resilience Act (CRA) and on the Zigbee and Matter standards of the Connectivity Standards Alliance.
 

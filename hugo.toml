@@ -56,7 +56,7 @@ copyright = "© 2026 Piotr Polak"
 # Configuration Features
 [params]
   author = "Piotr Polak"                                  # Used for the author meta tag
-  description = "I write about IoT and OT device security, from architecture to updates. My focus is on standards for the EU Cyber Resilience Act, Zigbee and Matter."      # Your meta description of the site
+  description = "I write about IoT and OT device security across the product lifecycle. My focus is on standards for the EU Cyber Resilience Act, Zigbee and Matter."      # Your meta description of the site
   header_title = "Piotr Polak"               # Your header title
   header_subtitle = "IoT and OT device security and standards" # Your header subtitle
   share_title = "Making IoT and OT devices secure by design and keeping them secure in the field" # Title on the home page's share card

@@ -1,7 +1,7 @@
 {
     "name": "Piotr Polak",
     "short_name": "Piotr Polak",
-    "description": "I write about IoT and OT device security, from architecture to updates. My focus is on standards for the EU Cyber Resilience Act, Zigbee and Matter.",
+    "description": "I write about IoT and OT device security across the product lifecycle. My focus is on standards for the EU Cyber Resilience Act, Zigbee and Matter.",
     "start_url": "/",
     "display": "browser",
     "background_color": "#f7f5f0",
