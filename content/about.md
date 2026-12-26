@@ -78,6 +78,9 @@ I have worked on building automation and on integrating IoT and OT devices and n
 
 ## Selected contributions
 
+- **[FprEN 40000-1-3](https://standards.cencenelec.eu/ords/f?p=205:110:::::FSP_PROJECT,FSP_LANG_ID:81343,25&cs=15781C8F1FFD5C2E76320E51B347858F5):** I contributed to this CEN-CENELEC horizontal standard for vulnerability handling under the CRA.
+- **[EN IEC 62443-4-1](https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:81487,25&cs=14F38BA6AE92BD8FF392D24ED5CD248BC):** I contributed to the draft CRA amendment to this standard for the secure product development lifecycle.
+- **[EN IEC 62443-4-2](https://standards.cencenelec.eu/ords/f?p=305:110:::::FSP_PROJECT,FSP_LANG_ID:79973,25&cs=12EF1D4DEF8C65FA0FBFEA3BCA78DEE77):** I contributed to the draft CRA amendment to this standard for the technical security requirements of industrial automation and control system components.
 - **[EN 18031-1/2/3:2024](https://www.cencenelec.eu/news-events/news/2025/newsletter/ots-59-cybersecurity-standards):** I contributed to these CEN-CENELEC standards, which support conformity assessment under the RED cybersecurity requirements.
 - **[Zigbee Direct](https://csa-iot.org/all-solutions/zigbee/zigbee-direct):** I contributed to this specification, now part of the Zigbee Core specification.
 - **[ITU-T G.9991](https://www.itu.int/rec/T-REC-G.9991/en):** My contributions to this LiFi standard include enterprise security based on IEEE 802.1X network access control.
